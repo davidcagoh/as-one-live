@@ -9,3 +9,9 @@ class Player(Protocol):
     """Return one word from a pre-round game snapshot."""
 
     def __call__(self, snapshot: dict) -> str | None: ...
+
+
+class TracedPlayer(Player, Protocol):
+    """Player that emits unified decision records for each invocation."""
+
+    decision_history: list[dict]

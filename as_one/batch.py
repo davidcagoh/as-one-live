@@ -29,6 +29,15 @@ from as_one.config import (
 )
 from as_one.players import DEFAULT_MAX_TOKENS, LLMPlayer
 from as_one.players.prompts import ROLE_PROMPTS
+from as_one.trace import (
+    DECISION_TRACE_SCHEMA_VERSION,
+    decision_from_call,
+    decision_record,
+    summarize_decisions,
+    unavailable_compute,
+    unpriced_cost,
+    validate_decision_trace,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = (
@@ -42,6 +51,7 @@ DEFAULT_RESULTS_ROOT = (
 INPUT_PRICE_PER_M = 0.30
 CACHED_PRICE_PER_M = 0.006
 OUTPUT_PRICE_PER_M = 1.20
+PRICING_ID = "ollama-cloud-list-2026-12-05"
 PRICING_NOTE = (
     "Cost uses Ollama Cloud list prices: "
     f"${INPUT_PRICE_PER_M:.3f}/M input, "
@@ -59,8 +69,6 @@ RETRYABLE_ERRORS = (
 
 
 class TrackingPlayer(Protocol):
-    call_history: list[dict]
-
     def __call__(self, snapshot: dict) -> str | None: ...
 
 
@@ -164,15 +172,107 @@ def summarize_calls(calls: list[dict]) -> dict:
     }
 
 
+def result_estimated_cost(result: dict) -> float:
+    if result.get("schema_version") == 2:
+        decision_compute = result.get("decision_compute") or {}
+        return float(decision_compute.get("estimated_cost_usd") or 0)
+    return float((result.get("usage") or {}).get("estimated_cost_usd") or 0)
+
+
+def _decision_summary(decisions: list[dict]) -> tuple[dict, str | None]:
+    try:
+        for decision in decisions:
+            validate_decision_trace(decision)
+    except (TypeError, ValueError) as exc:
+        message = f"{type(exc).__name__}: {exc}"
+        return {"invalid": True, "error": message}, message
+    return summarize_decisions(decisions), None
+
+
+def _history(player: TrackingPlayer, name: str) -> list[dict]:
+    value = getattr(player, name, None)
+    return value if isinstance(value, list) else []
+
+
+def _capture_decisions(
+    player: TrackingPlayer,
+    *,
+    call_history: list[dict],
+    decision_history: list[dict],
+    call_start: int,
+    decision_start: int,
+    started: float,
+    word: str | None,
+    error: str | None,
+    player_name: str,
+    round_number: int,
+    transport_attempt: int,
+) -> list[dict]:
+    new_calls = call_history[call_start:]
+    new_decisions = decision_history[decision_start:]
+    if not new_decisions and new_calls:
+        policy = str(getattr(player, "policy", "default"))
+        model = getattr(player, "model", None)
+        new_decisions = [
+            decision_from_call(
+                call,
+                player=player_name,
+                round_number=round_number,
+                transport_attempt=transport_attempt,
+                policy=policy,
+                model=model,
+                prices=(
+                    INPUT_PRICE_PER_M,
+                    CACHED_PRICE_PER_M,
+                    OUTPUT_PRICE_PER_M,
+                ),
+                pricing_id=PRICING_ID,
+            )
+            for call in new_calls
+        ]
+    if not new_decisions:
+        new_decisions = [decision_record(
+            player=player_name,
+            round_number=round_number,
+            policy=str(getattr(player, "policy", "default")),
+            model=getattr(player, "model", None),
+            transport_attempt=transport_attempt,
+            invalid_attempt=None,
+            raw_action=None,
+            word=word,
+            candidates=None,
+            latency_ms=round((time.perf_counter() - started) * 1000, 3),
+            compute=unavailable_compute("player_did_not_report_compute"),
+            cost=unpriced_cost("player_did_not_report_cost"),
+            diagnostics={"source": "runner_fallback"},
+            error=error,
+        )]
+    for decision in new_decisions:
+        decision["player"] = player_name
+        decision["round"] = round_number
+        decision["transport_attempt"] = transport_attempt
+        if error is not None:
+            decision["error"] = error
+            decision["validity"] = {
+                "status": "not_evaluated",
+                "reasons": [],
+            }
+    return new_decisions
+
+
 def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
-                   player_name: str, round_number: int,
+                   decisions: list[dict], player_name: str, round_number: int,
                    retries: int) -> str | None:
+    call_history = _history(player, "call_history")
+    decision_history = _history(player, "decision_history")
     for attempt in range(1, retries + 1):
-        history_start = len(player.call_history)
+        history_start = len(call_history)
+        decision_start = len(decision_history)
+        started = time.perf_counter()
         try:
             word = player(snapshot)
-        except RETRYABLE_ERRORS:
-            new_calls = player.call_history[history_start:]
+        except RETRYABLE_ERRORS as error:
+            new_calls = call_history[history_start:]
             for call in new_calls:
                 call.update(
                     player=player_name,
@@ -180,13 +280,24 @@ def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
                     transport_attempt=attempt,
                 )
             sink.extend(new_calls)
+            decisions.extend(_capture_decisions(
+                player,
+                call_history=call_history,
+                decision_history=decision_history,
+                call_start=history_start,
+                decision_start=decision_start,
+                started=started,
+                word=None,
+                error=f"{type(error).__name__}: {error}",
+                player_name=player_name,
+                round_number=round_number,
+                transport_attempt=attempt,
+            ))
             if attempt == retries:
                 raise
             time.sleep(min(2 ** (attempt - 1), 4))
             continue
-        new_calls = player.call_history[history_start:]
-        if not new_calls:
-            raise RuntimeError(f"{player_name} did not record call usage")
+        new_calls = call_history[history_start:]
         for call in new_calls:
             call.update(
                 player=player_name,
@@ -194,25 +305,55 @@ def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
                 transport_attempt=attempt,
             )
         sink.extend(new_calls)
+        decisions.extend(_capture_decisions(
+            player,
+            call_history=call_history,
+            decision_history=decision_history,
+            call_start=history_start,
+            decision_start=decision_start,
+            started=started,
+            word=word,
+            error=None,
+            player_name=player_name,
+            round_number=round_number,
+            transport_attempt=attempt,
+        ))
         return word
     raise RuntimeError(f"{player_name} exhausted retries")
 
 
-def call_valid_word(player: TrackingPlayer, snapshot: dict, sink: list[dict],
-                    player_name: str, round_number: int, used: set[str],
-                    retries: int, invalid_retries: int) -> str | None:
+def call_valid_word(
+    player: TrackingPlayer, snapshot: dict, sink: list[dict],
+    decisions: list[dict], player_name: str, round_number: int,
+    used: set[str], retries: int, invalid_retries: int,
+) -> str | None:
     current_snapshot = dict(snapshot)
     for invalid_attempt in range(1, invalid_retries + 1):
+        decision_start = len(decisions)
         word = call_transport(
-            player, current_snapshot, sink, player_name,
+            player, current_snapshot, sink, decisions, player_name,
             round_number, retries,
         )
-        last_call = player.call_history[-1]
+        new_decisions = decisions[decision_start:]
+        new_calls = _history(player, "call_history")
+        last_call = new_calls[-1] if new_calls else None
+        if last_call is None:
+            last_call = {}
         last_call["invalid_attempt"] = invalid_attempt
+        for decision in new_decisions:
+            decision["invalid_attempt"] = invalid_attempt
         if is_valid_word(word, used):
+            new_decisions[-1]["validity"] = {
+                "status": "valid",
+                "reasons": [],
+            }
             return word
         reason = "already used" if word in used else "empty or unparseable"
         last_call["validation_error"] = reason
+        new_decisions[-1]["validity"] = {
+            "status": "invalid",
+            "reasons": [reason],
+        }
         if invalid_attempt == invalid_retries:
             raise RuntimeError(
                 f"{player_name} returned an invalid word "
@@ -237,6 +378,7 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
                 round_cap=int(config["rounds"]))
     player_a, player_b = player_factory()
     calls: list[dict] = []
+    decisions: list[dict] = []
     rounds: list[dict] = []
     error: str | None = None
     try:
@@ -244,12 +386,12 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
             round_number = game.played_rounds + 1
             snapshot = game.snapshot()
             a_word = call_valid_word(
-                player_a, snapshot, calls, "A", round_number,
+                player_a, snapshot, calls, decisions, "A", round_number,
                 game.used_set, int(config["retries"]),
                 int(config["invalid_retries"]),
             )
             b_word = call_valid_word(
-                player_b, snapshot, calls, "B", round_number,
+                player_b, snapshot, calls, decisions, "B", round_number,
                 game.used_set, int(config["retries"]),
                 int(config["invalid_retries"]),
             )
@@ -265,6 +407,9 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
     except Exception as exc:  # noqa: BLE001 - error records are checkpoints
         error = f"{type(exc).__name__}: {exc}"
 
+    decision_compute, trace_error = _decision_summary(decisions)
+    if trace_error:
+        error = trace_error if error is None else f"{error}; {trace_error}"
     if error:
         status = "error"
     elif game.matched:
@@ -273,7 +418,8 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         status = "draw"
     usage = summarize_calls(calls)
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "decision_trace_schema_version": DECISION_TRACE_SCHEMA_VERSION,
         "run_id": run_id,
         "selection_rank": selection_rank,
         "repetition": repetition,
@@ -291,6 +437,8 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         "matched_word": game.log[-1].a_word if game.matched else None,
         "played_rounds": game.played_rounds,
         "rounds": rounds,
+        "decisions": decisions,
+        "decision_compute": decision_compute,
         "calls": calls,
         "usage": usage,
         "error": error,
@@ -301,11 +449,57 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
 
 
 def result_is_complete(result: dict) -> bool:
+    if result.get("schema_version") == 2:
+        return _v2_result_is_complete(result)
     return (
         result.get("schema_version") == 1
         and result.get("status") in {"matched", "draw"}
         and isinstance(result.get("usage"), dict)
     )
+
+
+def _v2_result_is_complete(result: dict) -> bool:
+    if result.get("decision_trace_schema_version") != (
+        DECISION_TRACE_SCHEMA_VERSION
+    ):
+        return False
+    if result.get("status") not in {"matched", "draw"}:
+        return False
+    decisions = _valid_decisions(result.get("decisions"))
+    if decisions is None:
+        return False
+    if result.get("decision_compute") != summarize_decisions(decisions):
+        return False
+    return _decision_round_coverage(
+        decisions, result.get("played_rounds"),
+    )
+
+
+def _valid_decisions(value: object) -> list[dict] | None:
+    if not isinstance(value, list) or not value:
+        return None
+    try:
+        for decision in value:
+            validate_decision_trace(decision)
+    except (TypeError, ValueError):
+        return None
+    return value
+
+
+def _decision_round_coverage(decisions: list[dict], played_rounds: object) -> bool:
+    if type(played_rounds) is not int or played_rounds < 1:
+        return False
+    accepted = {
+        (decision["player"], decision["round"])
+        for decision in decisions
+        if decision["validity"]["status"] == "valid"
+    }
+    required = {
+        (player, round_number)
+        for round_number in range(1, played_rounds + 1)
+        for player in ("A", "B")
+    }
+    return accepted == required
 
 
 def read_result(path: Path) -> dict | None:
@@ -360,7 +554,14 @@ def prepare_manifest(run_dir: Path, run_id: str, dataset_path: Path,
                      ranked: list[dict], config: dict) -> None:
     manifest_path = run_dir / "manifest.json"
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "decision_trace_schema_version": DECISION_TRACE_SCHEMA_VERSION,
+        "pricing_id": PRICING_ID,
+        "pricing_per_million_tokens": {
+            "input": INPUT_PRICE_PER_M,
+            "cached_input": CACHED_PRICE_PER_M,
+            "output": OUTPUT_PRICE_PER_M,
+        },
         "run_id": run_id,
         "created_at": utc_now(),
         "dataset": {
@@ -440,6 +641,8 @@ def build_batch_config(args: argparse.Namespace) -> dict:
             for policy, text in ROLE_PROMPTS.items()
             if policy in {args.player_a_policy, args.player_b_policy}
         },
+        "decision_trace_schema_version": DECISION_TRACE_SCHEMA_VERSION,
+        "pricing_id": PRICING_ID,
     }
 
 
@@ -494,9 +697,7 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     ):
         existing = read_result(path) if path.exists() else None
         if existing and result_is_complete(existing):
-            completed_cost += float(
-                existing["usage"].get("estimated_cost_usd") or 0
-            )
+            completed_cost += result_estimated_cost(existing)
         else:
             pending_jobs.append((rank, repetition, game, path))
     selected_units = len(selected) * (
@@ -545,19 +746,20 @@ def execute_stage(context: StageContext, args: argparse.Namespace) -> None:
                 rank, repetition, game, path = futures.pop(future)
                 result = future.result()
                 atomic_write_json(path, result)
-                completed_cost += result["usage"]["estimated_cost_usd"]
+                result_cost = result_estimated_cost(result)
+                completed_cost += result_cost
                 write_log(
                     context.log_path,
                     f"game={game['gameId']} rank={rank} "
                     f"repetition={repetition} "
                     f"status={result['status']} "
                     f"rounds={result['played_rounds']} "
-                    f"cost={result['usage']['estimated_cost_usd']:.8f}",
+                    f"cost={result_cost:.8f}",
                 )
                 print(
                     f"[{rank}/r{repetition}] {game['gameId']} "
                     f"{result['status']} rounds={result['played_rounds']} "
-                    f"cost=${result['usage']['estimated_cost_usd']:.6f}"
+                    f"cost=${result_cost:.6f}"
                 )
                 if completed_cost > args.max_estimated_cost_usd:
                     raise RuntimeError(
@@ -619,6 +821,11 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
     calls = [
         call for result in complete for call in result.get("calls", [])
     ]
+    decisions = [
+        decision
+        for result in complete
+        for decision in result.get("decisions", [])
+    ]
     usage = summarize_calls(calls)
     rounds = [int(r["played_rounds"]) for r in complete]
     latencies = [
@@ -644,6 +851,9 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         "latency_ms_median": statistics.median(latencies) if latencies else None,
         "latency_ms_p95": percentile(latencies, 0.95),
         "usage": usage,
+        "decision_compute": (
+            summarize_decisions(decisions) if decisions else None
+        ),
         "repetitions": len({
             int(result.get("repetition") or 1) for result in complete
         }),

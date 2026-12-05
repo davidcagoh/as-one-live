@@ -36,6 +36,8 @@ Each run directory contains:
 - `run.log`: chronological stage progress
 - `results/*.json`: one atomic checkpoint per game and stochastic
   repetition
+- `decisions` inside each result: one validated trace per player
+  invocation attempt, with tagged token or runtime compute
 - `summary.json`: aggregate machine-readable results
 - `per_game.csv`: analysis-ready game-level table
 - `report.md`: human-readable report

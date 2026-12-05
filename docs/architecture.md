@@ -48,10 +48,11 @@ class Player(Protocol):
     def __call__(self, snapshot: dict) -> str | None: ...
 ```
 
-Instrumented players such as `LLMPlayer` also expose `call_history`.
-The current batch analytics understand that LLM-specific trace format.
-A future embedding or JEPA player needs an adapter or trace schema
-before it can participate in the same spend report.
+Players may expose `decision_history` using the
+[Unified Decision Trace](decision-trace.md). Each invocation attempt
+records action, validity, latency, tagged compute, tagged cost, optional
+candidates, and diagnostics. `LLMPlayer.call_history` remains a
+compatibility source and is adapted by the batch runner.
 
 ## Batch Data Flow
 
@@ -65,9 +66,11 @@ dataset JSON
   -> summary JSON and Markdown report
 ```
 
-A result record contains the source game metadata, normalized starting
-pair, configuration, rounds, calls, validity outcomes, match result,
-aggregate usage, and rendered board.
+A schema-v2 result record contains the source game metadata, normalized
+starting pair, configuration, committed rounds, per-attempt decisions,
+tagged decision-compute totals, legacy call/usage projections, match
+result, and rendered board. Schema-v1 archives remain readable without
+rewriting.
 
 ## Extension Points
 

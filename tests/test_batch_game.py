@@ -18,6 +18,13 @@ from as_one.batch import (
     run_game_unit,
 )
 from as_one.players import LLMPlayer, build_user_message
+from as_one.trace import (
+    decision_record,
+    runtime_compute,
+    summarize_decisions,
+    token_compute,
+    unpriced_cost,
+)
 
 
 class CostTests(TestCase):
@@ -80,12 +87,22 @@ class GameUnitTests(TestCase):
         self.assertEqual(result["played_rounds"], 1)
         self.assertEqual(result["usage"]["calls"], 2)
         self.assertEqual(result["usage"]["total_tokens"], 240)
+        self.assertEqual(result["schema_version"], 2)
+        self.assertEqual(len(result["decisions"]), 2)
+        self.assertEqual(
+            result["decisions"][0]["compute"]["kind"],
+            "tokens",
+        )
         self.assertTrue(result_is_complete(result))
         summary = build_summary("test-run", [result])
         self.assertEqual(summary["matches"], 1)
         self.assertEqual(summary["usage"]["prompt_tokens"], 200)
         self.assertEqual(summary["per_player"]["A"]["prompt_tokens"], 100)
         self.assertEqual(summary["per_player"]["B"]["prompt_tokens"], 100)
+        self.assertEqual(
+            summary["decision_compute"]["tokens"]["total_tokens"],
+            240,
+        )
 
     def test_invalid_word_is_retried_with_feedback(self) -> None:
         class SequencePlayer(FakePlayer):
@@ -117,6 +134,141 @@ class GameUnitTests(TestCase):
         self.assertEqual(result["repetition"], 2)
         self.assertEqual(result["usage"]["calls"], 3)
         self.assertEqual(result["calls"][0]["validation_error"], "already used")
+        self.assertEqual(len(result["decisions"]), 3)
+        self.assertEqual(
+            result["decisions"][0]["validity"]["status"],
+            "invalid",
+        )
+        self.assertEqual(
+            result["decisions"][1]["validity"]["status"],
+            "valid",
+        )
+
+    def test_mixed_token_and_runtime_players_keep_compute_separate(self) -> None:
+        class RuntimePlayer:
+            def __init__(self) -> None:
+                self.decision_history: list[dict] = []
+
+            def __call__(self, snapshot: dict) -> str:
+                self.decision_history.append(decision_record(
+                    player="B",
+                    round_number=1,
+                    policy="centroid",
+                    model=None,
+                    transport_attempt=1,
+                    invalid_attempt=None,
+                    raw_action="pet",
+                    word="pet",
+                    candidates=None,
+                    latency_ms=2.0,
+                    compute=runtime_compute(2.0, device="cpu"),
+                    cost=unpriced_cost("local_runtime"),
+                ))
+                return "pet"
+
+        game_data = {
+            "gameId": "mixed-game",
+            "player1_first": "dog",
+            "player2_first": "cat",
+            "roundCount": 1,
+            "status": "won",
+        }
+        result = run_game_unit(
+            game_data,
+            "test-run",
+            1,
+            1,
+            {"rounds": 16, "retries": 3, "invalid_retries": 3},
+            lambda: (FakePlayer("pet"), RuntimePlayer()),
+        )
+
+        self.assertTrue(result_is_complete(result))
+        self.assertEqual(result["decisions"][0]["compute"]["kind"], "tokens")
+        self.assertEqual(result["decisions"][1]["compute"]["kind"], "runtime")
+        self.assertNotIn("prompt_tokens", result["decisions"][1]["compute"])
+        self.assertEqual(result["decision_compute"]["tokens"]["total_tokens"], 120)
+        self.assertEqual(result["decision_compute"]["runtime"]["runtime_ms"], 2.0)
+        self.assertEqual(result["decision_compute"]["unpriced_attempts"], 1)
+
+    def test_traced_transport_error_is_preserved_on_retry(self) -> None:
+        class FlakyRuntimePlayer:
+            def __init__(self) -> None:
+                self.calls = 0
+                self.decision_history: list[dict] = []
+
+            def __call__(self, snapshot: dict) -> str:
+                self.calls += 1
+                self.decision_history.append(decision_record(
+                    player="B",
+                    round_number=1,
+                    policy="centroid",
+                    model=None,
+                    transport_attempt=1,
+                    invalid_attempt=None,
+                    raw_action="pet",
+                    word="pet",
+                    candidates=None,
+                    latency_ms=1.0,
+                    compute=runtime_compute(1.0, device="cpu"),
+                    cost=unpriced_cost("local_runtime"),
+                ))
+                if self.calls == 1:
+                    raise RuntimeError("temporary failure")
+                return "pet"
+
+        result = run_game_unit(
+            {
+                "gameId": "retry-trace-game",
+                "player1_first": "dog",
+                "player2_first": "cat",
+                "roundCount": 1,
+                "status": "won",
+            },
+            "test-run",
+            1,
+            1,
+            {"rounds": 16, "retries": 2, "invalid_retries": 3},
+            lambda: (FakePlayer("pet"), FlakyRuntimePlayer()),
+        )
+
+        failed = result["decisions"][1]
+        self.assertEqual(failed["error"], "RuntimeError: temporary failure")
+        self.assertEqual(failed["validity"]["status"], "not_evaluated")
+        self.assertEqual(result["decision_compute"]["errors"], 1)
+        self.assertEqual(result["status"], "matched")
+
+    def test_malformed_trace_returns_error_checkpoint(self) -> None:
+        class MalformedPlayer:
+            def __init__(self) -> None:
+                self.decision_history: list[dict] = []
+
+            def __call__(self, snapshot: dict) -> str:
+                self.decision_history.append({
+                    "player": "B",
+                    "round": 1,
+                    "transport_attempt": 1,
+                    "compute": None,
+                })
+                return "pet"
+
+        result = run_game_unit(
+            {
+                "gameId": "bad-trace-game",
+                "player1_first": "dog",
+                "player2_first": "cat",
+                "roundCount": 1,
+                "status": "won",
+            },
+            "test-run",
+            1,
+            1,
+            {"rounds": 16, "retries": 1, "invalid_retries": 3},
+            lambda: (FakePlayer("pet"), MalformedPlayer()),
+        )
+
+        self.assertEqual(result["status"], "error")
+        self.assertTrue(result["decision_compute"]["invalid"])
+        self.assertFalse(result_is_complete(result))
 
 
 class RepetitionTests(TestCase):
@@ -221,6 +373,7 @@ class LLMUsageTests(TestCase):
         self.assertEqual(call["completion_tokens"], 3)
         self.assertEqual(call["cached_tokens"], 2)
         self.assertTrue(call["usage_present"])
+        self.assertTrue(call["usage_complete"])
 
 
 class ReportTests(TestCase):
@@ -234,6 +387,52 @@ class ReportTests(TestCase):
             "schema_version": 1,
             "status": "draw",
             "usage": {},
+        }))
+        self.assertFalse(result_is_complete({
+            "schema_version": 2,
+            "status": "draw",
+            "decisions": [],
+        }))
+        trace = decision_record(
+            player="A",
+            round_number=1,
+            policy="default",
+            model=None,
+            transport_attempt=1,
+            invalid_attempt=1,
+            raw_action="pet",
+            word="pet",
+            candidates=None,
+            latency_ms=1.0,
+            compute=token_compute(1, 0, 1),
+            cost=unpriced_cost("test"),
+        )
+        trace["validity"] = {"status": "valid", "reasons": []}
+        second_trace = {**trace, "player": "B"}
+        decision_compute = summarize_decisions([trace, second_trace])
+        self.assertTrue(result_is_complete({
+            "schema_version": 2,
+            "decision_trace_schema_version": 1,
+            "status": "matched",
+            "played_rounds": 1,
+            "decision_compute": decision_compute,
+            "decisions": [trace, second_trace],
+        }))
+        self.assertFalse(result_is_complete({
+            "schema_version": 2,
+            "decision_trace_schema_version": 1,
+            "status": "matched",
+            "played_rounds": 1,
+            "decision_compute": decision_compute,
+            "decisions": [trace],
+        }))
+        self.assertFalse(result_is_complete({
+            "schema_version": 2,
+            "decision_trace_schema_version": 1,
+            "status": "matched",
+            "played_rounds": 1,
+            "decision_compute": {},
+            "decisions": [trace, second_trace],
         }))
 
     def test_old_result_config_remains_reportable(self) -> None:

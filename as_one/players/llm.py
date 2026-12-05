@@ -91,6 +91,9 @@ class LLMPlayer:
             completion_tokens=usage.get("completion_tokens", 0),
             cached_tokens=cached,
             usage_present=bool(usage),
+            usage_complete=(
+                "prompt_tokens" in usage and "completion_tokens" in usage
+            ),
         ))
         return word
 

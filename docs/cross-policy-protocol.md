@@ -86,8 +86,10 @@ requires a new run identifier.
 - Invalid-word retries: three, used only after deterministic validation
   fails.
 - Stochastic repetitions are independent run units, not retries.
-- All calls record model, role, round, latency, prompt/cached/completion
-  tokens, usage presence, finish reason, validation outcome, and error.
+- All calls produce a unified decision trace with model, policy, role,
+  round, action, validity, latency, tagged compute, tagged cost, and
+  diagnostics. Token, runtime, unavailable, and unpriced states remain
+  distinct; missing usage is never encoded as zero tokens.
 
 ## Human Data
 
