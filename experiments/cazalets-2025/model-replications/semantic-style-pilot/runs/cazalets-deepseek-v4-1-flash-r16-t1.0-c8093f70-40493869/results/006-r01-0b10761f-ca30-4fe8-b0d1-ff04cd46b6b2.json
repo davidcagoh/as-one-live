@@ -1,0 +1,253 @@
+{
+  "board_markdown": "# Live As One game: hand vs chimera\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hand\n- Player B opens with: chimera\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hand | chimera | starting pair |\n| 2 | myth | palm | no |\n| 3 | tree | legend | no |\n| 4 | map | folklore | no |\n| 5 | story | atlas | no |\n| 6 | book | book | MATCH, game over in 5 rounds |\n\n## Result\n\nMatched on \"book\" in round 5 (5 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "myth",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 536.961,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 155,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "myth"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "palm",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 466.098,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 147,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "palm"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "tree",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 491.334,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 160,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "tree"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "legend",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 429.994,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 152,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "legend"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "map",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 439.493,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 162,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "map"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "folklore",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 791.417,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 154,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "folklore"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "story",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 781.668,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "story"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "atlas",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 538.314,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 159,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "atlas"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "book",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 456.951,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 171,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "book"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "book",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 967.443,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 163,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "book"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "mirror/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:15:44.074803+00:00",
+  "error": null,
+  "game_id": "0b10761f-ca30-4fe8-b0d1-ff04cd46b6b2",
+  "matched_word": "book",
+  "played_rounds": 5,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "myth",
+      "b_valid": true,
+      "b_word": "palm",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "tree",
+      "b_valid": true,
+      "b_word": "legend",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "map",
+      "b_valid": true,
+      "b_word": "folklore",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "story",
+      "b_valid": true,
+      "b_word": "atlas",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "book",
+      "b_valid": true,
+      "b_word": "book",
+      "matched": true,
+      "round": 5
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869",
+  "schema_version": 1,
+  "selection_rank": 6,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "hand",
+    "chimera"
+  ],
+  "starting_pair_original": [
+    "hand",
+    "chimera"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 10,
+    "completion_tokens": 24,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0005058,
+    "latency_ms_mean": 589.9673,
+    "latency_ms_p95": 967.443,
+    "prompt_tokens": 1590,
+    "total_tokens": 1614,
+    "usage_present_calls": 10
+  }
+}

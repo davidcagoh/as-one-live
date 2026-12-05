@@ -21,6 +21,8 @@ analysis = [
 as-one = "as_one.cli:main"
 as-one-batch = "as_one.batch:main"
 as-one-dyads = "as_one.analysis.dyad_trajectories:main"
+as-one-pilot-pairs = "as_one.analysis.semantic_pilot:main"
+as-one-pilot-report = "as_one.analysis.pilot_report:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]

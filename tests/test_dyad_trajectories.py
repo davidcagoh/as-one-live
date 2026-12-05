@@ -6,6 +6,7 @@ from as_one.analysis.dyad_trajectories import (
     analyze_population,
     comparison_rows,
     normalized_vector_map,
+    paired_comparison_rows,
     static_word_vector,
 )
 
@@ -92,3 +93,26 @@ class PopulationMetricTests(TestCase):
         rows = comparison_rows(metrics)
         self.assertEqual(rows[0]["baseline"], "human-human")
         self.assertGreater(rows[0]["difference"], 0)
+
+    def test_paired_comparison_resamples_starting_pairs(self) -> None:
+        metrics = []
+        for pair, control, mirror in (
+            ("dog|cat", 0.8, 0.7),
+            ("hot|ice", 0.9, 0.8),
+        ):
+            metrics.extend([
+                {
+                    "population": "pilot-bridge-bridge",
+                    "starting_pair": pair,
+                    "terminal_collapse_fraction": control,
+                },
+                {
+                    "population": "pilot-mirror-bridge",
+                    "starting_pair": pair,
+                    "terminal_collapse_fraction": mirror,
+                },
+            ])
+        rows = paired_comparison_rows(metrics)
+        self.assertEqual(rows[0]["comparison_type"], "paired")
+        self.assertEqual(rows[0]["baseline_n"], 2)
+        self.assertAlmostEqual(rows[0]["difference"], 0.1)

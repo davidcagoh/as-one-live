@@ -2,3 +2,6 @@ population,games,games_complete,games_excluded_oov,round_pairs,round_pairs_compl
 deepseek-bridge,87,86,1,230,221,0.9608695652173913
 human-bot,193,164,29,1847,1422,0.7698971304818625
 human-human,87,79,8,596,480,0.8053691275167785
+pilot-bridge-bridge,96,96,0,257,257,1.0
+pilot-bridge-mirror,96,96,0,369,369,1.0
+pilot-mirror-bridge,96,96,0,335,335,1.0

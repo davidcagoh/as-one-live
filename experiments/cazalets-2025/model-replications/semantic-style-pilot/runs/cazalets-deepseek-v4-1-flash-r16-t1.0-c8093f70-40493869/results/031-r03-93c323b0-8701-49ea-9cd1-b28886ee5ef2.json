@@ -1,0 +1,247 @@
+{
+  "board_markdown": "# Live As One game: park vs bubble\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: park\n- Player B opens with: bubble\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | park | bubble | starting pair |\n| 2 | gum | water | no |\n| 3 | mint | chewing | no |\n| 4 | teeth | fresh | no |\n| 5 | clean | clean | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"clean\" in round 4 (4 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "gum",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 445.963,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 154,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "gum"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "water",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 448.864,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 146,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "water"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "mint",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 471.134,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 158,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "mint"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "chewing",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1027.002,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 150,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "chewing"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "gum",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 975.588,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 163,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "already used",
+      "word": "gum"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "teeth",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 1202.7,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 184,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "teeth"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "gum",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 459.348,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 155,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "already used",
+      "word": "gum"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "fresh",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 479.041,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 176,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fresh"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "Clean",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 480.029,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 166,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "clean"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "clean",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 431.323,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 158,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "clean"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "mirror/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:19:11.734322+00:00",
+  "error": null,
+  "game_id": "93c323b0-8701-49ea-9cd1-b28886ee5ef2",
+  "matched_word": "clean",
+  "played_rounds": 4,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "gum",
+      "b_valid": true,
+      "b_word": "water",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "mint",
+      "b_valid": true,
+      "b_word": "chewing",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "teeth",
+      "b_valid": true,
+      "b_word": "fresh",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "clean",
+      "b_valid": true,
+      "b_word": "clean",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869",
+  "schema_version": 1,
+  "selection_rank": 31,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "park",
+    "bubble"
+  ],
+  "starting_pair_original": [
+    "park",
+    "bubble"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 10,
+    "completion_tokens": 26,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0005142,
+    "latency_ms_mean": 642.0992,
+    "latency_ms_p95": 1202.7,
+    "prompt_tokens": 1610,
+    "total_tokens": 1636,
+    "usage_present_calls": 10
+  }
+}

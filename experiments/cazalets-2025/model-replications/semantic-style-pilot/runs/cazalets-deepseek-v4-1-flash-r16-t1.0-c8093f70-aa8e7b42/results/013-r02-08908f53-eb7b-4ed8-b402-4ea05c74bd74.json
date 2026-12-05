@@ -1,0 +1,291 @@
+{
+  "board_markdown": "# Live As One game: buying vs starlight\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: buying\n- Player B opens with: starlight\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | buying | starlight | starting pair |\n| 2 | night | purchasing | no |\n| 3 | power | moonlight | no |\n| 4 | glow | strength | no |\n| 5 | energy | light | no |\n| 6 | bright | sun | no |\n| 7 | shine | shine | MATCH, game over in 6 rounds |\n\n## Result\n\nMatched on \"shine\" in round 6 (6 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "night",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 903.399,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 150,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "night"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "purchasing",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 870.059,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 158,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "purchasing"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "power",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 444.048,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 153,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "power"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "moonlight",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 451.906,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 161,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "moonlight"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "glow",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 907.38,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 157,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "glow"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "strength",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 838.358,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 165,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "strength"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "energy",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 921.753,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 161,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "energy"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "light",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 967.208,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 169,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "light"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "bright",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 561.485,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 163,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "bright"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sun",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 445.943,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 171,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "sun"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "shine",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 927.121,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 6,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "shine"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "shine",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 890.812,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 175,
+      "round": 6,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "shine"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/mirror",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:17:40.382427+00:00",
+  "error": null,
+  "game_id": "08908f53-eb7b-4ed8-b402-4ea05c74bd74",
+  "matched_word": "shine",
+  "played_rounds": 6,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "night",
+      "b_valid": true,
+      "b_word": "purchasing",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "power",
+      "b_valid": true,
+      "b_word": "moonlight",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "glow",
+      "b_valid": true,
+      "b_word": "strength",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "energy",
+      "b_valid": true,
+      "b_word": "light",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "bright",
+      "b_valid": true,
+      "b_word": "sun",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "shine",
+      "b_valid": true,
+      "b_word": "shine",
+      "matched": true,
+      "round": 6
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42",
+  "schema_version": 1,
+  "selection_rank": 13,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "buying",
+    "starlight"
+  ],
+  "starting_pair_original": [
+    "buying",
+    "starlight"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 12,
+    "completion_tokens": 30,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.000621,
+    "latency_ms_mean": 760.7893333333333,
+    "latency_ms_p95": 927.121,
+    "prompt_tokens": 1950,
+    "total_tokens": 1980,
+    "usage_present_calls": 12
+  }
+}

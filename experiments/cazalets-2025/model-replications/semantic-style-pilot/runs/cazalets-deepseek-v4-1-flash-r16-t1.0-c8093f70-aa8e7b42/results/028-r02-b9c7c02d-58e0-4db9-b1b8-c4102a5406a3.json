@@ -1,0 +1,177 @@
+{
+  "board_markdown": "# Live As One game: hand vs apple\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hand\n- Player B opens with: apple\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hand | apple | starting pair |\n| 2 | finger | palm | no |\n| 3 | wrist | thumb | no |\n| 4 | arm | arm | MATCH, game over in 3 rounds |\n\n## Result\n\nMatched on \"arm\" in round 3 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "finger",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 971.513,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 145,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "finger"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "palm",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 436.071,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 153,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "palm"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "wrist",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 956.559,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 150,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "wrist"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "thumb",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 984.515,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 158,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "thumb"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "arm",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 962.129,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 154,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "arm"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "arm",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 441.231,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 162,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "arm"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/mirror",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:19:42.394147+00:00",
+  "error": null,
+  "game_id": "b9c7c02d-58e0-4db9-b1b8-c4102a5406a3",
+  "matched_word": "arm",
+  "played_rounds": 3,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "finger",
+      "b_valid": true,
+      "b_word": "palm",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "wrist",
+      "b_valid": true,
+      "b_word": "thumb",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "arm",
+      "b_valid": true,
+      "b_word": "arm",
+      "matched": true,
+      "round": 3
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42",
+  "schema_version": 1,
+  "selection_rank": 28,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "hand",
+    "apple"
+  ],
+  "starting_pair_original": [
+    "hand",
+    "apple"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 6,
+    "completion_tokens": 14,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0002934,
+    "latency_ms_mean": 792.003,
+    "latency_ms_p95": 984.515,
+    "prompt_tokens": 922,
+    "total_tokens": 936,
+    "usage_present_calls": 6
+  }
+}

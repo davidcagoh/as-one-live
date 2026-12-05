@@ -1,0 +1,215 @@
+{
+  "board_markdown": "# Live As One game: galaxy vs vixen\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: galaxy\n- Player B opens with: vixen\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | galaxy | vixen | starting pair |\n| 2 | fox | star | no |\n| 3 | tail | moon | no |\n| 4 | night | wolf | no |\n| 5 | howl | howl | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"howl\" in round 4 (4 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "fox",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 453.792,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 156,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fox"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "star",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 461.469,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 148,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "star"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "tail",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 968.684,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 158,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "tail"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "moon",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 464.403,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 150,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "moon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "night",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 525.034,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 163,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "night"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "wolf",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 773.571,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 155,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "wolf"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "howl",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 560.205,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 166,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "howl"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "howl",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 472.532,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 158,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "howl"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "mirror/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:18:50.198468+00:00",
+  "error": null,
+  "game_id": "d7d8aec3-ceac-449c-9f19-50a2fe88c9ec",
+  "matched_word": "howl",
+  "played_rounds": 4,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "fox",
+      "b_valid": true,
+      "b_word": "star",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "tail",
+      "b_valid": true,
+      "b_word": "moon",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "night",
+      "b_valid": true,
+      "b_word": "wolf",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "howl",
+      "b_valid": true,
+      "b_word": "howl",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869",
+  "schema_version": 1,
+  "selection_rank": 23,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "galaxy",
+    "vixen"
+  ],
+  "starting_pair_original": [
+    "galaxy",
+    "vixen"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 8,
+    "completion_tokens": 19,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.000399,
+    "latency_ms_mean": 584.96125,
+    "latency_ms_p95": 968.684,
+    "prompt_tokens": 1254,
+    "total_tokens": 1273,
+    "usage_present_calls": 8
+  }
+}

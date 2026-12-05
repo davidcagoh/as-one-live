@@ -1,0 +1,214 @@
+{
+  "board_markdown": "# Live As One game: stand vs galaxy\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: stand\n- Player B opens with: galaxy\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | stand | galaxy | starting pair |\n| 2 | star | night | no |\n| 3 | sky | dark | no |\n| 4 | moon | space | no |\n| 5 | orbit | orbit | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"orbit\" in round 4 (4 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "star",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 428.822,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 146,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "star"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "night",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 470.465,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 146,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "night"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sky",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 594.931,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "sky"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "dark",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 508.476,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "dark"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "moon",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1010.442,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 153,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "moon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "space",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 881.379,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 153,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "space"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "orbit",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 753.444,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 158,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "orbit"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "orbit",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 418.358,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 158,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "orbit"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:18:21.457562+00:00",
+  "error": null,
+  "game_id": "165e462e-070a-436a-bd05-312afebb9f21",
+  "matched_word": "orbit",
+  "played_rounds": 4,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "star",
+      "b_valid": true,
+      "b_word": "night",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "sky",
+      "b_valid": true,
+      "b_word": "dark",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "moon",
+      "b_valid": true,
+      "b_word": "space",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "orbit",
+      "b_valid": true,
+      "b_word": "orbit",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-7a06bd27",
+  "schema_version": 1,
+  "selection_rank": 26,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "stand",
+    "galaxy"
+  ],
+  "starting_pair_original": [
+    "stand",
+    "galaxy"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 8,
+    "completion_tokens": 17,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00038399999999999996,
+    "latency_ms_mean": 633.289625,
+    "latency_ms_p95": 1010.442,
+    "prompt_tokens": 1212,
+    "total_tokens": 1229,
+    "usage_present_calls": 8
+  }
+}

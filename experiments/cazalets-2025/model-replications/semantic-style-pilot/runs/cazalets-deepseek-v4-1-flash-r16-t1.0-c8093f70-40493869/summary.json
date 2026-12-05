@@ -1,0 +1,117 @@
+{
+  "draws": 0,
+  "errors": 0,
+  "games_complete": 96,
+  "games_selected": 96,
+  "generated_at": "2026-12-05T16:20:15.657360+00:00",
+  "human_baseline": {
+    "available": false,
+    "games": 96,
+    "in_progress": 0,
+    "won": 0,
+    "won_at_cap_16": 0,
+    "won_rate_at_cap_16": null,
+    "won_rate_raw": null
+  },
+  "latency_ms_mean": 612.4854907216495,
+  "latency_ms_median": 498.935,
+  "latency_ms_p95": 999.362,
+  "match_rate": 1.0,
+  "matches": 96,
+  "per_player": {
+    "A": {
+      "cached_tokens": 0,
+      "calls": 242,
+      "completion_tokens": 565,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.0123705,
+      "latency_ms_mean": 606.3832685950413,
+      "latency_ms_p95": 983.486,
+      "prompt_tokens": 38975,
+      "total_tokens": 39540,
+      "usage_present_calls": 242
+    },
+    "B": {
+      "cached_tokens": 0,
+      "calls": 243,
+      "completion_tokens": 560,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.011836199999999998,
+      "latency_ms_mean": 618.5626008230453,
+      "latency_ms_p95": 1001.324,
+      "prompt_tokens": 37214,
+      "total_tokens": 37774,
+      "usage_present_calls": 243
+    }
+  },
+  "per_repetition": {
+    "1": {
+      "cached_tokens": 0,
+      "calls": 154,
+      "completion_tokens": 349,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.0076125,
+      "latency_ms_mean": 635.276025974026,
+      "latency_ms_p95": 993.982,
+      "prompt_tokens": 23979,
+      "total_tokens": 24328,
+      "usage_present_calls": 154
+    },
+    "2": {
+      "cached_tokens": 0,
+      "calls": 173,
+      "completion_tokens": 402,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.008703599999999999,
+      "latency_ms_mean": 594.2349075144509,
+      "latency_ms_p95": 948.955,
+      "prompt_tokens": 27404,
+      "total_tokens": 27806,
+      "usage_present_calls": 173
+    },
+    "3": {
+      "cached_tokens": 0,
+      "calls": 158,
+      "completion_tokens": 374,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.0078906,
+      "latency_ms_mean": 610.255164556962,
+      "latency_ms_p95": 1012.596,
+      "prompt_tokens": 24806,
+      "total_tokens": 25180,
+      "usage_present_calls": 158
+    }
+  },
+  "pricing_per_million_tokens": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2
+  },
+  "repetitions": 3,
+  "round_distribution": {
+    "1": 46,
+    "2": 15,
+    "3": 8,
+    "4": 13,
+    "5": 7,
+    "6": 2,
+    "7": 3,
+    "9": 1,
+    "10": 1
+  },
+  "rounds_mean": 2.4895833333333335,
+  "rounds_median": 2.0,
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 485,
+    "completion_tokens": 1125,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0242067,
+    "latency_ms_mean": 612.4854907216495,
+    "latency_ms_p95": 999.362,
+    "prompt_tokens": 76189,
+    "total_tokens": 77314,
+    "usage_present_calls": 485
+  }
+}

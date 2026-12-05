@@ -1,0 +1,192 @@
+{
+  "board_markdown": "# Live As One game: hat vs apple\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hat\n- Player B opens with: apple\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hat | apple | starting pair |\n| 2 | head | cap | no |\n| 3 | hair | lid | no |\n| 4 | cover | cover | MATCH, game over in 3 rounds |\n\n## Result\n\nMatched on \"cover\" in round 3 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "head",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 936.612,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 145,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "head"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cap",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 824.503,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 145,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cap"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "hair",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 910.213,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "hair"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "hat",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 987.727,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "already used",
+      "word": "hat"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "lid",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 509.377,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 169,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "lid"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cover",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 543.412,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 153,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cover"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cover",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 443.969,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 153,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cover"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:16:25.530512+00:00",
+  "error": null,
+  "game_id": "910ecf64-5484-48d6-b4cf-bf33ae1c4603",
+  "matched_word": "cover",
+  "played_rounds": 3,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "head",
+      "b_valid": true,
+      "b_word": "cap",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "hair",
+      "b_valid": true,
+      "b_word": "lid",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "cover",
+      "b_valid": true,
+      "b_word": "cover",
+      "matched": true,
+      "round": 3
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-7a06bd27",
+  "schema_version": 1,
+  "selection_rank": 14,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "hat",
+    "apple"
+  ],
+  "starting_pair_original": [
+    "hat",
+    "apple"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 7,
+    "completion_tokens": 14,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0003357,
+    "latency_ms_mean": 736.5447142857142,
+    "latency_ms_p95": 987.727,
+    "prompt_tokens": 1063,
+    "total_tokens": 1077,
+    "usage_present_calls": 7
+  }
+}

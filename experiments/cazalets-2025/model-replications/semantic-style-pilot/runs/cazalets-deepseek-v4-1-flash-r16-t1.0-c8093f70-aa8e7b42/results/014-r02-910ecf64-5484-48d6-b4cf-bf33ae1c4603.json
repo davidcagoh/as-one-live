@@ -1,0 +1,291 @@
+{
+  "board_markdown": "# Live As One game: hat vs apple\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hat\n- Player B opens with: apple\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hat | apple | starting pair |\n| 2 | fruit | head | no |\n| 3 | banana | bowl | no |\n| 4 | peel | split | no |\n| 5 | half | skin | no |\n| 6 | cream | time | no |\n| 7 | ice | ice | MATCH, game over in 6 rounds |\n\n## Result\n\nMatched on \"ice\" in round 6 (6 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "fruit",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 443.11,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 145,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fruit"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "head",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 516.536,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 153,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "head"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "banana",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 784.217,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "banana"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "bowl",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 426.204,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 157,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "bowl"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "peel",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 833.43,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 155,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "peel"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "split",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 809.175,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 163,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "split"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "half",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 442.962,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 158,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "half"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "skin",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 441.096,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 166,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "skin"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cream",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1018.763,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 161,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cream"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "time",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 464.685,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 169,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "time"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ice",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 452.233,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 165,
+      "round": 6,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "ice"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ice",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 868.982,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 173,
+      "round": 6,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "ice"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/mirror",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:17:43.566053+00:00",
+  "error": null,
+  "game_id": "910ecf64-5484-48d6-b4cf-bf33ae1c4603",
+  "matched_word": "ice",
+  "played_rounds": 6,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "fruit",
+      "b_valid": true,
+      "b_word": "head",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "banana",
+      "b_valid": true,
+      "b_word": "bowl",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "peel",
+      "b_valid": true,
+      "b_word": "split",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "half",
+      "b_valid": true,
+      "b_word": "skin",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "cream",
+      "b_valid": true,
+      "b_word": "time",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "ice",
+      "b_valid": true,
+      "b_word": "ice",
+      "matched": true,
+      "round": 6
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42",
+  "schema_version": 1,
+  "selection_rank": 14,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "hat",
+    "apple"
+  ],
+  "starting_pair_original": [
+    "hat",
+    "apple"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 12,
+    "completion_tokens": 27,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0006065999999999999,
+    "latency_ms_mean": 625.1160833333333,
+    "latency_ms_p95": 868.982,
+    "prompt_tokens": 1914,
+    "total_tokens": 1941,
+    "usage_present_calls": 12
+  }
+}

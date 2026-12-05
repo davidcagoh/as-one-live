@@ -278,6 +278,19 @@ def bootstrap_difference(
     return float(left.mean() - right.mean()), float(low), float(high)
 
 
+def paired_bootstrap_difference(
+    differences: list[float], seed: int, repetitions: int = 5000,
+) -> tuple[float, float, float]:
+    rng = np.random.default_rng(seed)
+    values = np.asarray(differences, dtype=float)
+    if not len(values):
+        return float("nan"), float("nan"), float("nan")
+    samples = rng.choice(values, (repetitions, len(values)), replace=True)
+    means = samples.mean(axis=1)
+    low, high = np.quantile(means, [0.025, 0.975])
+    return float(values.mean()), float(low), float(high)
+
+
 def comparison_rows(metrics: list[dict]) -> list[dict]:
     grouped = defaultdict(lambda: defaultdict(list))
     for row in metrics:
@@ -301,6 +314,7 @@ def comparison_rows(metrics: list[dict]) -> list[dict]:
             baseline, contrast, seed,
         )
         rows.append({
+            "comparison_type": "independent",
             "baseline": "human-human",
             "contrast": population,
             "metric": "terminal_collapse_fraction",
@@ -308,6 +322,54 @@ def comparison_rows(metrics: list[dict]) -> list[dict]:
             "contrast_n": len(contrast),
             "baseline_mean": float(np.mean(baseline)),
             "contrast_mean": float(np.mean(contrast)),
+            "difference": difference,
+            "ci_low": low,
+            "ci_high": high,
+        })
+    return rows
+
+
+def paired_comparison_rows(metrics: list[dict]) -> list[dict]:
+    grouped = defaultdict(lambda: defaultdict(list))
+    for row in metrics:
+        value = row["terminal_collapse_fraction"]
+        if value is not None and np.isfinite(float(value)):
+            grouped[row["population"]][row["starting_pair"]].append(float(value))
+    contrasts = (
+        ("pilot-bridge-bridge", "pilot-mirror-bridge"),
+        ("pilot-bridge-bridge", "pilot-bridge-mirror"),
+        ("pilot-mirror-bridge", "pilot-bridge-mirror"),
+    )
+    rows = []
+    for baseline, contrast in contrasts:
+        if baseline not in grouped or contrast not in grouped:
+            continue
+        pairs = sorted(set(grouped[baseline]) & set(grouped[contrast]))
+        differences = [
+            np.mean(grouped[baseline][pair])
+            - np.mean(grouped[contrast][pair])
+            for pair in pairs
+        ]
+        seed = DEFAULT_SEED + int(
+            hashlib.sha256(f"{baseline}|{contrast}".encode()).hexdigest()[:8],
+            16,
+        )
+        difference, low, high = paired_bootstrap_difference(
+            differences, seed,
+        )
+        rows.append({
+            "comparison_type": "paired",
+            "baseline": baseline,
+            "contrast": contrast,
+            "metric": "terminal_collapse_fraction",
+            "baseline_n": len(pairs),
+            "contrast_n": len(pairs),
+            "baseline_mean": float(np.mean([
+                np.mean(grouped[baseline][pair]) for pair in pairs
+            ])),
+            "contrast_mean": float(np.mean([
+                np.mean(grouped[contrast][pair]) for pair in pairs
+            ])),
             "difference": difference,
             "ci_low": low,
             "ci_high": high,
@@ -361,13 +423,14 @@ def write_report(
         "",
         "## Primary descriptive contrast",
         "",
-        "| Contrast | Baseline n | Contrast n | Difference | 95% CI |",
-        "|---|---:|---:|---:|---:|",
+        "| Type | Baseline - contrast | n | Difference | 95% CI |",
+        "|---|---|---:|---:|---:|",
     ])
     for row in comparisons:
         lines.append(
-            f"| human-human - {row['contrast']} | "
-            f"{row['baseline_n']} | {row['contrast_n']} | "
+            f"| {row['comparison_type']} | "
+            f"{row['baseline']} - {row['contrast']} | "
+            f"{row['baseline_n']} | "
             f"{row['difference']:.4f} | "
             f"[{row['ci_low']:.4f}, {row['ci_high']:.4f}] |"
         )
@@ -419,7 +482,7 @@ def analyze_embedding(
         metrics.extend(population_metrics)
         trajectories.extend(population_trajectories)
         coverage.append(population_coverage)
-    comparisons = comparison_rows(metrics)
+    comparisons = comparison_rows(metrics) + paired_comparison_rows(metrics)
     strata = stratum_rows(metrics)
     output_dir = output_root / embedding / mode
     atomic_write_csv(output_dir / "game_metrics.csv", metrics)

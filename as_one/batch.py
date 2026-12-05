@@ -596,14 +596,19 @@ def human_baseline(results: list[dict]) -> dict:
         and int(r.get("source_round_count") or 0) <= 16
         for r in results
     )
+    available = source_won + source_in_progress > 0
     return {
+        "available": available,
         "games": source_games,
         "won": source_won,
         "in_progress": source_in_progress,
         "won_at_cap_16": source_won_at_16,
-        "won_rate_raw": source_won / source_games if source_games else None,
+        "won_rate_raw": (
+            source_won / source_games if available and source_games else None
+        ),
         "won_rate_at_cap_16": (
-            source_won_at_16 / source_games if source_games else None
+            source_won_at_16 / source_games
+            if available and source_games else None
         ),
     }
 
@@ -748,8 +753,15 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
     usage = summary["usage"]
     human = summary["human_baseline"]
     top_games = top_cost_games(results)
+    human_available = human["available"]
+    human_games = human["games"] if human_available else "-"
+    human_won = human["won"] if human_available else "-"
+    human_won_cap = human["won_at_cap_16"] if human_available else "-"
+    human_rate = (
+        f"{human['won_rate_raw']:.1%}" if human_available else "-"
+    )
     lines = [
-        f"# Cazalets Replication: {summary['run_id']}",
+        f"# As One Run: {summary['run_id']}",
         "",
         f"Generated: `{summary['generated_at']}`",
         "",
@@ -757,22 +769,22 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
         "",
         "| Metric | Model | Human baseline |",
         "|---|---:|---:|",
-        f"| Games | {summary['games_complete']} | {human['games']} |",
-        f"| Wins/matches | {summary['matches']} | {human['won']} |",
+        f"| Games | {summary['games_complete']} | {human_games} |",
+        f"| Wins/matches | {summary['matches']} | {human_won} |",
         (
             f"| Wins within 16 rounds | {summary['matches']} | "
-            f"{human['won_at_cap_16']} |"
+            f"{human_won_cap} |"
         ),
         (
             f"| Match rate | {summary['match_rate']:.1%} | "
-            f"{human['won_rate_raw']:.1%} |"
+            f"{human_rate} |"
         ),
         f"| Mean rounds | {summary['rounds_mean']:.2f} | - |",
         "",
         (
             "Human baseline uses the source status as recorded. "
             f"{human['in_progress']} source games remain in progress."
-        ),
+        ) if human_available else "Human baseline: not applicable.",
         "",
         "## Token spend",
         "",

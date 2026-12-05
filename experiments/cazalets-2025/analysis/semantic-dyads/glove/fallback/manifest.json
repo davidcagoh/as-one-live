@@ -19,10 +19,13 @@
   "populations": [
     "deepseek-bridge",
     "human-bot",
-    "human-human"
+    "human-human",
+    "pilot-bridge-bridge",
+    "pilot-bridge-mirror",
+    "pilot-mirror-bridge"
   ],
   "round_cap": 16,
   "schema_version": 1,
   "seed": 20251205,
-  "unique_words": 2186
+  "unique_words": 2325
 }

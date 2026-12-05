@@ -1,0 +1,139 @@
+{
+  "board_markdown": "# Live As One game: tennis vs phenom\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: tennis\n- Player B opens with: phenom\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | tennis | phenom | starting pair |\n| 2 | prodigy | ace | no |\n| 3 | genius | genius | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"genius\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "prodigy",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 498.898,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 148,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "prodigy"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ace",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 864.524,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 156,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "ace"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "genius",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 406.896,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 153,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "genius"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "genius",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 476.141,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 161,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "genius"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/mirror",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:15:52.409899+00:00",
+  "error": null,
+  "game_id": "6dc78f91-5b83-4572-8f74-a0936900cc17",
+  "matched_word": "genius",
+  "played_rounds": 2,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "prodigy",
+      "b_valid": true,
+      "b_word": "ace",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "genius",
+      "b_valid": true,
+      "b_word": "genius",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42",
+  "schema_version": 1,
+  "selection_rank": 7,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "tennis",
+    "phenom"
+  ],
+  "starting_pair_original": [
+    "tennis",
+    "phenom"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 12,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0001998,
+    "latency_ms_mean": 561.61475,
+    "latency_ms_p95": 864.524,
+    "prompt_tokens": 618,
+    "total_tokens": 630,
+    "usage_present_calls": 4
+  }
+}

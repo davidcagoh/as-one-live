@@ -1,0 +1,328 @@
+{
+  "allocation_version": "semantic-dyad-v1",
+  "note": "Held-out human-GPT-4o starting pairs, ordered by the semantic-dyad-v1 hash for provenance. The runner ranks by gameId as usual.",
+  "pairs": [
+    {
+      "gameId": "5f0d3565-5a39-4cb0-ac87-5d124fe27b6e",
+      "player1_first": "pet",
+      "player2_first": "panda",
+      "roundCount": 16,
+      "selection_hash": "007648ec15c83647abb3ce8aa72163754ef872fe252cb34e6ed4b19ceea5ed00",
+      "source_round_count": 11,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "b9c7c02d-58e0-4db9-b1b8-c4102a5406a3",
+      "player1_first": "hand",
+      "player2_first": "apple",
+      "roundCount": 16,
+      "selection_hash": "02f6deaeadb762276a8b0245ad1c07535b7f073e36d40e9e55ce668684343764",
+      "source_round_count": 3,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "421026f1-4328-437c-b679-a33f5b44db04",
+      "player1_first": "blue",
+      "player2_first": "potato",
+      "roundCount": 16,
+      "selection_hash": "039ee10987f1054c682bf8ada674a7fad37113087cfab43584a5da0b14a27cec",
+      "source_round_count": 7,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "6b3d0906-d1a4-4081-94d3-c503e179d17c",
+      "player1_first": "bumble",
+      "player2_first": "banana",
+      "roundCount": 16,
+      "selection_hash": "063af3c6b6d426e34ec7f838b217850f81c4d50447ed8519af559f165e92cddc",
+      "source_round_count": 2,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "c204fbba-dae7-4300-8055-01333f6f2002",
+      "player1_first": "bumble",
+      "player2_first": "cactus",
+      "roundCount": 16,
+      "selection_hash": "070f6f94fb27f396745a7c53010f20108c2a895a5a38abb48cb5b2a6cf534288",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "d7d8aec3-ceac-449c-9f19-50a2fe88c9ec",
+      "player1_first": "galaxy",
+      "player2_first": "vixen",
+      "roundCount": 16,
+      "selection_hash": "09626cf7c9f9b9110431b9187bba28462fcf1e701af19c5e3111bf8ba10db441",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "910ecf64-5484-48d6-b4cf-bf33ae1c4603",
+      "player1_first": "hat",
+      "player2_first": "apple",
+      "roundCount": 16,
+      "selection_hash": "09f110019160252181596f99dc7863f184fcf9a570426e335e59b3af955d0577",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "0b10761f-ca30-4fe8-b0d1-ff04cd46b6b2",
+      "player1_first": "hand",
+      "player2_first": "chimera",
+      "roundCount": 16,
+      "selection_hash": "0a09c54b278934b39ca26d94d07f7a9f1043ea16ff7e6b436a22df43b2b41843",
+      "source_round_count": 5,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "3e034271-a9b8-483a-a661-26622a81a6b7",
+      "player1_first": "cat",
+      "player2_first": "starry",
+      "roundCount": 16,
+      "selection_hash": "0aa4cf63f9f0caf322353d739585a80169bf5d6407ceae3206cca48d72da26a5",
+      "source_round_count": 2,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "2a9f2e6f-f253-406b-9ac9-9a2a5c2a0614",
+      "player1_first": "house",
+      "player2_first": "moonlight",
+      "roundCount": 16,
+      "selection_hash": "0ecedbc1f8d92298bf63d83095fb2101de446547cf71f9e0dcd2321b3c5bf1fe",
+      "source_round_count": 9,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "d279ba2d-9dd1-40cd-b14e-0b0b50d2cf9e",
+      "player1_first": "castle",
+      "player2_first": "celestial",
+      "roundCount": 16,
+      "selection_hash": "0f9ebb1df70f817fd2b62eb2f6816d0a7cbcb84f17c255be34eeb9cbd2e3bf04",
+      "source_round_count": 12,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "165e462e-070a-436a-bd05-312afebb9f21",
+      "player1_first": "stand",
+      "player2_first": "galaxy",
+      "roundCount": 16,
+      "selection_hash": "106bf880a41c0afc2f39b590532a8e8d2e9740c5d3ab9b26783b6b1578f44938",
+      "source_round_count": 3,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "05f426a6-39c3-4096-bda7-5a2c1d6a987d",
+      "player1_first": "rugby",
+      "player2_first": "umbrella",
+      "roundCount": 16,
+      "selection_hash": "108d8b7196f64f742b81525350b0472ffbc06b0f740a7865d41ae3d32980a0e3",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "0c14fb24-479b-4b89-a32c-bb8be5912344",
+      "player1_first": "robot",
+      "player2_first": "sunflower",
+      "roundCount": 16,
+      "selection_hash": "10ac989ee5335bd4afb7fe4c01457a07dddbcf424ccb82fa777788886c56b7bc",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "93c323b0-8701-49ea-9cd1-b28886ee5ef2",
+      "player1_first": "park",
+      "player2_first": "bubble",
+      "roundCount": 16,
+      "selection_hash": "11268cc6716943b774f745c22ba1bde0e43de96899164d9551a07c3eb2693e52",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "5e4d5cfa-79e9-4ce7-bbe7-7653d784c34b",
+      "player1_first": "carpet",
+      "player2_first": "starlight",
+      "roundCount": 16,
+      "selection_hash": "11e6b3f50d61e60c94da9ee68a961a9dfdf0470163110db99f9452560463e913",
+      "source_round_count": 2,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "6dc78f91-5b83-4572-8f74-a0936900cc17",
+      "player1_first": "tennis",
+      "player2_first": "phenom",
+      "roundCount": 16,
+      "selection_hash": "128efc1e0bccc21b95ef1fba929295e03dfefc4bfa74b7d54aa9a13a5f10fe7b",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "9f5e808b-a08c-475e-985c-874e6a884f47",
+      "player1_first": "planet",
+      "player2_first": "butterfly",
+      "roundCount": 16,
+      "selection_hash": "13d639f816a9406edc000f4ac71272b9ba056b9d214d0bef2504ed90e5fdc810",
+      "source_round_count": 9,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "9536a98f-079b-4565-ba30-72bd6a6785a8",
+      "player1_first": "jazz",
+      "player2_first": "quasar",
+      "roundCount": 16,
+      "selection_hash": "14e825fb049ad75f1970ff042cf0972bee9628946d045b99ef6a05ffb37b5fb0",
+      "source_round_count": 8,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "3d02d5d0-f65a-4263-99fe-ce15111381fa",
+      "player1_first": "sand",
+      "player2_first": "galactic",
+      "roundCount": 16,
+      "selection_hash": "150e34ca76e8642a0d379ef6b2998313a68fe996a4ff8ec17537d4ebaaa96422",
+      "source_round_count": 9,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "def6b8fd-148b-4df2-99a4-022fbde78a07",
+      "player1_first": "planet",
+      "player2_first": "nimbus",
+      "roundCount": 16,
+      "selection_hash": "16b3b64edc929e813262db8419b972d814a11ef3b6912f03b91e236286c0ea42",
+      "source_round_count": 11,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "08908f53-eb7b-4ed8-b402-4ea05c74bd74",
+      "player1_first": "buying",
+      "player2_first": "starlight",
+      "roundCount": 16,
+      "selection_hash": "1864fdab84161d4e2e9f75f203dcf379620890b611c0e8d66d2e3ae80f0f13d1",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "c6f02f45-c2b2-4a52-9423-302492f085ae",
+      "player1_first": "tv",
+      "player2_first": "celestial",
+      "roundCount": 16,
+      "selection_hash": "1ca7a34fe68bd5ea38c76920c885d71d675234d9c2984e1508305609efd1bb3d",
+      "source_round_count": 10,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "b90a874b-8079-409c-b6ee-baf4a872061b",
+      "player1_first": "planet",
+      "player2_first": "caterpillar",
+      "roundCount": 16,
+      "selection_hash": "1db938d78d075a6dd5f92485cc37d1f67abd197f02fb7d709af66f27c2d80b1b",
+      "source_round_count": 14,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "712dcb5d-d234-4fcc-8ca4-7d0d7f43ab6a",
+      "player1_first": "dog",
+      "player2_first": "galactic",
+      "roundCount": 16,
+      "selection_hash": "1e022b7bc98f8af9f2dcc79c5c183b39d86244a7f21d6fb189cdf911693a2eda",
+      "source_round_count": 10,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "8d0b34c0-9c1f-47ed-a2c7-ae12e4df9815",
+      "player1_first": "chocolate",
+      "player2_first": "chicago",
+      "roundCount": 16,
+      "selection_hash": "1ff57ca1e7707c962ef3ff8be3a68b3d1f4922d70662b927b7ef48131a08e4f0",
+      "source_round_count": 11,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "d5b6ee45-00b1-4ef0-b16a-0862b1ada68a",
+      "player1_first": "sky",
+      "player2_first": "constellation",
+      "roundCount": 16,
+      "selection_hash": "203a92290fe0e0fb31d4a6515f928ca6a22e81f3b33ea4551f6939303616a931",
+      "source_round_count": 8,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "15edfde5-1d0f-499b-9200-7af0a68b0388",
+      "player1_first": "dog",
+      "player2_first": "potato",
+      "roundCount": 16,
+      "selection_hash": "2464b72abe9003b5938351ac7ebd541b02e9041ee478bc742d3581ad9d89c3a0",
+      "source_round_count": 2,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "296c0cc6-450f-4d05-9f85-6bc06880be26",
+      "player1_first": "family",
+      "player2_first": "kiwi",
+      "roundCount": 16,
+      "selection_hash": "26bbd505dc1819dae48e3f729b600d3c2c8290b2f2258a112692b215b529e3c3",
+      "source_round_count": 5,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "8d080dfa-2b8f-4110-b62e-7b86edea3eb6",
+      "player1_first": "sharp",
+      "player2_first": "starfish",
+      "roundCount": 16,
+      "selection_hash": "27c69e7393f44c8774beef53d719c5a3e4237f7ddff0ec42d1cc4587cf2a438a",
+      "source_round_count": 6,
+      "status": "pilot",
+      "visibility": "bot_shown"
+    },
+    {
+      "gameId": "8e71ea00-6f05-4f5d-9ed6-b79b84c5a080",
+      "player1_first": "turn",
+      "player2_first": "bumble",
+      "roundCount": 16,
+      "selection_hash": "29f8d75710db90127b916a670db293004ebe6095c13bffe84e96ab42880e7fdf",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "human_shown"
+    },
+    {
+      "gameId": "93dc4e9d-8945-4ac3-9558-2d857d1832dd",
+      "player1_first": "car",
+      "player2_first": "quokka",
+      "roundCount": 16,
+      "selection_hash": "2b6c1c2d3f8bf1390dc373296dbb42f0e77030277c3555b25e05c6ec67a342e9",
+      "source_round_count": 16,
+      "status": "pilot",
+      "visibility": "human_shown"
+    }
+  ],
+  "roundCount": 16,
+  "schema_version": 1
+}

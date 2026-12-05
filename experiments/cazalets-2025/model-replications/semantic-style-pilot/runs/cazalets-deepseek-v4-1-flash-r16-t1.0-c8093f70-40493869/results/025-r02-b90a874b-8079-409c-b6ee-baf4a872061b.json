@@ -1,0 +1,253 @@
+{
+  "board_markdown": "# Live As One game: planet vs caterpillar\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: planet\n- Player B opens with: caterpillar\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | planet | caterpillar | starting pair |\n| 2 | butterfly | earth | no |\n| 3 | moon | metamorphosis | no |\n| 4 | change | lunar | no |\n| 5 | phase | cycle | no |\n| 6 | stage | stage | MATCH, game over in 5 rounds |\n\n## Result\n\nMatched on \"stage\" in round 5 (5 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "butterfly",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 428.947,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 156,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "butterfly"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "earth",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 443.134,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 148,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "earth"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "moon",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 430.61,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 159,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "moon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "metamorphosis",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 431.183,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 151,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "metamorphosis"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "change",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 505.765,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 165,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "change"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "lunar",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 431.946,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 157,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "lunar"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "phase",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 486.633,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "phase"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cycle",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 843.798,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 159,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cycle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "stage",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 452.984,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 170,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "stage"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "stage",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 446.669,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 162,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "stage"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "mirror/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:18:54.085012+00:00",
+  "error": null,
+  "game_id": "b90a874b-8079-409c-b6ee-baf4a872061b",
+  "matched_word": "stage",
+  "played_rounds": 5,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "butterfly",
+      "b_valid": true,
+      "b_word": "earth",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "moon",
+      "b_valid": true,
+      "b_word": "metamorphosis",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "change",
+      "b_valid": true,
+      "b_word": "lunar",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "phase",
+      "b_valid": true,
+      "b_word": "cycle",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "stage",
+      "b_valid": true,
+      "b_word": "stage",
+      "matched": true,
+      "round": 5
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869",
+  "schema_version": 1,
+  "selection_rank": 25,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "planet",
+    "caterpillar"
+  ],
+  "starting_pair_original": [
+    "planet",
+    "caterpillar"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 10,
+    "completion_tokens": 26,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0005094,
+    "latency_ms_mean": 490.1669,
+    "latency_ms_p95": 843.798,
+    "prompt_tokens": 1594,
+    "total_tokens": 1620,
+    "usage_present_calls": 10
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:15:00.288454+00:00",
+  "dataset": {
+    "count": 32,
+    "path": "experiments/cazalets-2025/model-replications/semantic-style-pilot/data/pilot-pairs.json",
+    "sha256": "c8093f70f729903c246a078371f0309299c2f5e60e652e1d9372f121e2700139"
+  },
+  "ranked_game_ids": [
+    "296c0cc6-450f-4d05-9f85-6bc06880be26",
+    "d5b6ee45-00b1-4ef0-b16a-0862b1ada68a",
+    "d279ba2d-9dd1-40cd-b14e-0b0b50d2cf9e",
+    "15edfde5-1d0f-499b-9200-7af0a68b0388",
+    "8d080dfa-2b8f-4110-b62e-7b86edea3eb6",
+    "0b10761f-ca30-4fe8-b0d1-ff04cd46b6b2",
+    "6dc78f91-5b83-4572-8f74-a0936900cc17",
+    "0c14fb24-479b-4b89-a32c-bb8be5912344",
+    "3d02d5d0-f65a-4263-99fe-ce15111381fa",
+    "def6b8fd-148b-4df2-99a4-022fbde78a07",
+    "05f426a6-39c3-4096-bda7-5a2c1d6a987d",
+    "c6f02f45-c2b2-4a52-9423-302492f085ae",
+    "08908f53-eb7b-4ed8-b402-4ea05c74bd74",
+    "910ecf64-5484-48d6-b4cf-bf33ae1c4603",
+    "712dcb5d-d234-4fcc-8ca4-7d0d7f43ab6a",
+    "5f0d3565-5a39-4cb0-ac87-5d124fe27b6e",
+    "8d0b34c0-9c1f-47ed-a2c7-ae12e4df9815",
+    "6b3d0906-d1a4-4081-94d3-c503e179d17c",
+    "421026f1-4328-437c-b679-a33f5b44db04",
+    "c204fbba-dae7-4300-8055-01333f6f2002",
+    "5e4d5cfa-79e9-4ce7-bbe7-7653d784c34b",
+    "8e71ea00-6f05-4f5d-9ed6-b79b84c5a080",
+    "d7d8aec3-ceac-449c-9f19-50a2fe88c9ec",
+    "3e034271-a9b8-483a-a661-26622a81a6b7",
+    "b90a874b-8079-409c-b6ee-baf4a872061b",
+    "165e462e-070a-436a-bd05-312afebb9f21",
+    "2a9f2e6f-f253-406b-9ac9-9a2a5c2a0614",
+    "b9c7c02d-58e0-4db9-b1b8-c4102a5406a3",
+    "9f5e808b-a08c-475e-985c-874e6a884f47",
+    "93dc4e9d-8945-4ac3-9558-2d857d1832dd",
+    "93c323b0-8701-49ea-9cd1-b28886ee5ef2",
+    "9536a98f-079b-4565-ba30-72bd6a6785a8"
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-7a06bd27",
+  "schema_version": 1,
+  "selection_rule": "SHA-256(gameId), ascending; stage is a prefix"
+}

@@ -1,0 +1,176 @@
+{
+  "board_markdown": "# Live As One game: chocolate vs chicago\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: chocolate\n- Player B opens with: chicago\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | chocolate | chicago | starting pair |\n| 2 | cake | bar | no |\n| 3 | birthday | pie | no |\n| 4 | candle | candle | MATCH, game over in 3 rounds |\n\n## Result\n\nMatched on \"candle\" in round 3 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cake",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 549.624,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 148,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cake"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "bar",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 510.253,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 148,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "bar"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "birthday",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1007.235,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 150,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "birthday"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "pie",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 904.488,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 150,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "pie"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "candle",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 457.955,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 155,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "candle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "candle",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 435.568,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 155,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "candle"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/bridge",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:18:05.735684+00:00",
+  "error": null,
+  "game_id": "8d0b34c0-9c1f-47ed-a2c7-ae12e4df9815",
+  "matched_word": "candle",
+  "played_rounds": 3,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "cake",
+      "b_valid": true,
+      "b_word": "bar",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "birthday",
+      "b_valid": true,
+      "b_word": "pie",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "candle",
+      "b_valid": true,
+      "b_word": "candle",
+      "matched": true,
+      "round": 3
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-7a06bd27",
+  "schema_version": 1,
+  "selection_rank": 17,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "chocolate",
+    "chicago"
+  ],
+  "starting_pair_original": [
+    "chocolate",
+    "chicago"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 6,
+    "completion_tokens": 15,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0002898,
+    "latency_ms_mean": 644.1871666666667,
+    "latency_ms_p95": 1007.235,
+    "prompt_tokens": 906,
+    "total_tokens": 921,
+    "usage_present_calls": 6
+  }
+}

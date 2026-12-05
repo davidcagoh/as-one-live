@@ -1,0 +1,253 @@
+{
+  "board_markdown": "# Live As One game: tv vs celestial\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: tv\n- Player B opens with: celestial\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | tv | celestial | starting pair |\n| 2 | star | screen | no |\n| 3 | movie | solar | no |\n| 4 | system | film | no |\n| 5 | cinema | camera | no |\n| 6 | lens | lens | MATCH, game over in 5 rounds |\n\n## Result\n\nMatched on \"lens\" in round 5 (5 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "star",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 873.047,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 146,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "star"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "screen",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 432.432,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 154,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "screen"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "movie",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 911.42,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 149,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "movie"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "solar",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 434.248,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 157,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "solar"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "system",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 442.067,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 154,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "system"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "film",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 773.682,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 162,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "film"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "cinema",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 861.417,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 157,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cinema"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "camera",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 791.562,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 165,
+      "round": 4,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "camera"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "lens",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 840.735,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 163,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "lens"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "lens",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 450.572,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 171,
+      "round": 5,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "lens"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "player_a": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "bridge"
+    },
+    "player_b": {
+      "model": "deepseek-v4.1-flash",
+      "policy": "mirror"
+    },
+    "reasoning_effort": "none",
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {
+      "bridge": "283c0cc77bc53a7fe4e751b65b968cff34c0223c5a39a688d51603416305506a",
+      "mirror": "31e6e12242c9da60cafb40fb125a82252820ba76265ecb8d9dc62728942b5a17"
+    },
+    "rounds": 16,
+    "system_prompt_variant": "bridge/mirror",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-05T16:17:35.703446+00:00",
+  "error": null,
+  "game_id": "c6f02f45-c2b2-4a52-9423-302492f085ae",
+  "matched_word": "lens",
+  "played_rounds": 5,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "star",
+      "b_valid": true,
+      "b_word": "screen",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "movie",
+      "b_valid": true,
+      "b_word": "solar",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "system",
+      "b_valid": true,
+      "b_word": "film",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "cinema",
+      "b_valid": true,
+      "b_word": "camera",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "lens",
+      "b_valid": true,
+      "b_word": "lens",
+      "matched": true,
+      "round": 5
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42",
+  "schema_version": 1,
+  "selection_rank": 12,
+  "source_round_count": 16,
+  "source_status": "pilot",
+  "starting_pair": [
+    "tv",
+    "celestial"
+  ],
+  "starting_pair_original": [
+    "tv",
+    "celestial"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 10,
+    "completion_tokens": 25,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0005034,
+    "latency_ms_mean": 681.1182,
+    "latency_ms_p95": 911.42,
+    "prompt_tokens": 1578,
+    "total_tokens": 1603,
+    "usage_present_calls": 10
+  }
+}

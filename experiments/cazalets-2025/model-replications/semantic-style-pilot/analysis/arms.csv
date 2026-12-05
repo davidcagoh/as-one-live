@@ -1,0 +1,4 @@
+arm,run_id,games,matches,match_rate,rounds_mean,rounds_median,calls,prompt_tokens,cached_tokens,completion_tokens,total_tokens,estimated_cost_usd,latency_ms_mean,latency_ms_p95
+mirror/bridge,cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-40493869,96,96,1.0,2.4895833333333335,2.0,485,76189,0,1125,77314,0.0242067,612.4854907216495,999.362
+bridge/bridge,cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-7a06bd27,96,96,1.0,1.6770833333333333,1.0,328,49190,0,761,49951,0.015670200000000002,589.4649481707318,1003.526
+bridge/mirror,cazalets-deepseek-v4-1-flash-r16-t1.0-c8093f70-aa8e7b42,96,96,1.0,2.84375,2.0,552,86979,0,1283,88262,0.0276333,609.3116847826087,971.513
