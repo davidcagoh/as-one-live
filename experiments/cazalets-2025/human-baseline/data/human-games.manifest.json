@@ -1,0 +1,21 @@
+{
+  "excluded_empty_rounds": 7,
+  "excluded_non_human_or_non_english": 194,
+  "filters": {
+    "language": "en",
+    "round_count": "> 0",
+    "trueGameConfig": "human_vs_human"
+  },
+  "first_words_match": true,
+  "included_games": 87,
+  "output": "experiments/cazalets-2025/human-baseline/data/human-games.jsonl",
+  "packet_game_ids_match": true,
+  "packet_sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254",
+  "participant_identifiers_removed": true,
+  "schema_valid": true,
+  "schema_version": 1,
+  "source_commit": "034c478f0db8d2e08d03ba4c93acf003008f6ab0",
+  "source_rows": 288,
+  "source_sha256": "2c63d75a0ac180470dea1d1c9323674abe0f542af2303f85b4d9cf930ac84e7d",
+  "source_url": "https://raw.githubusercontent.com/Finebouche/words_synch_challenge/034c478f0db8d2e08d03ba4c93acf003008f6ab0/benchmark/analysis/data/games.csv"
+}
