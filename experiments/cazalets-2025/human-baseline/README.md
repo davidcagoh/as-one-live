@@ -59,3 +59,15 @@ playable rounds**. A match in round 16 counts as a win.
 - Source round counts from 1 to 180
 
 The file is kept unchanged from the supplied extracted JSON.
+
+## Human-GPT-4o Sequences
+
+`data/human-bot-games.jsonl` contains 193 valid English
+human-`gpt-4o` games from the same source commit. It includes the full
+simultaneous word sequences, source status, bot-shown/human-shown
+visibility condition, and sequence length. Participant identifiers and
+survey answers are removed.
+
+One zero-round record is excluded. Two won records have a source
+`roundCount` that disagrees with their equal sequence lengths; the
+manifest records both mismatches and the analysis uses sequence length.

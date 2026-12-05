@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from as_one.analysis.cazalets_semantic import (
+    extract_human_bot_records,
     extract_records,
     model_sequences,
     parse_word_sequence,
@@ -94,6 +95,73 @@ class ExtractionTests(TestCase):
         self.assertNotIn("player1Id", records[0])
         self.assertEqual(validation["excluded_empty_rounds"], 1)
         self.assertEqual(validation["excluded_non_human_or_non_english"], 1)
+
+
+class HumanBotExtractionTests(TestCase):
+    def test_extracts_valid_sequences_and_flags_round_mismatch(self) -> None:
+        fieldnames = [
+            "gameId", "language", "roundCount", "trueGameConfig", "status",
+            "wordsPlayed1", "wordsPlayed2", "player1Id", "player2Id",
+            "botId", "gameConfigPlayer1", "surveyAnswers1",
+        ]
+        stream = io.StringIO()
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerow({
+            "gameId": "bot-1",
+            "language": "en",
+            "roundCount": "3",
+            "trueGameConfig": "human_vs_bot",
+            "status": "won",
+            "wordsPlayed1": "['Dog', 'pet']",
+            "wordsPlayed2": "['Cat', 'pet']",
+            "player1Id": "private-human",
+            "player2Id": "",
+            "botId": "gpt-4o",
+            "gameConfigPlayer1": "human_vs_bot_(bot_shown)",
+            "surveyAnswers1": "private-survey",
+        })
+        writer.writerow({
+            "gameId": "bot-2",
+            "language": "en",
+            "roundCount": "0",
+            "trueGameConfig": "human_vs_bot",
+            "status": "in_progress",
+            "wordsPlayed1": "[]",
+            "wordsPlayed2": "[]",
+            "player1Id": "private-human-2",
+            "player2Id": "",
+            "botId": "gpt-4o",
+            "gameConfigPlayer1": "human_vs_bot_(human_shown)",
+            "surveyAnswers1": "private-survey-2",
+        })
+        writer.writerow({
+            "gameId": "human-1",
+            "language": "en",
+            "roundCount": "2",
+            "trueGameConfig": "human_vs_human",
+            "status": "won",
+            "wordsPlayed1": "['a', 'b']",
+            "wordsPlayed2": "['c', 'b']",
+            "player1Id": "private-human-3",
+            "player2Id": "private-human-4",
+            "botId": "",
+            "gameConfigPlayer1": "human_vs_human_(human_shown)",
+            "surveyAnswers1": "",
+        })
+        records, validation = extract_human_bot_records(
+            stream.getvalue().encode(),
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["bot_id"], "gpt-4o")
+        self.assertEqual(records[0]["visibility"], "bot_shown")
+        self.assertNotIn("player1Id", records[0])
+        self.assertNotIn("surveyAnswers1", records[0])
+        self.assertEqual(validation["excluded_empty_rounds"], 1)
+        self.assertEqual(
+            validation["excluded_non_human_bot_or_non_english"], 1,
+        )
+        self.assertEqual(len(validation["round_count_mismatches"]), 1)
 
 
 class SemanticMetricTests(TestCase):

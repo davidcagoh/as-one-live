@@ -35,6 +35,14 @@ DEFAULT_MANIFEST = (
 DEFAULT_HUMAN_GAMES = (
     ROOT / "experiments/cazalets-2025/human-baseline/data/human-games.jsonl"
 )
+DEFAULT_HUMAN_BOT_OUTPUT = (
+    ROOT / "experiments/cazalets-2025/human-baseline/data/"
+    "human-bot-games.jsonl"
+)
+DEFAULT_HUMAN_BOT_MANIFEST = (
+    ROOT / "experiments/cazalets-2025/human-baseline/data/"
+    "human-bot-games.manifest.json"
+)
 DEFAULT_MODEL_RUN = (
     ROOT / "experiments/cazalets-2025/model-replications/"
     "deepseek-v4.1-flash-r16-t1-reasoning-none/runs/"
@@ -153,6 +161,91 @@ def extract_records(source: bytes, packet_path: Path) -> tuple[list[dict], dict]
         "schema_valid": True,
         "packet_game_ids_match": True,
         "first_words_match": True,
+        "participant_identifiers_removed": True,
+    }
+    return records, validation
+
+
+def _human_bot_visibility(row: dict) -> str:
+    config = row["gameConfigPlayer1"]
+    if config.endswith("(bot_shown)"):
+        return "bot_shown"
+    if config.endswith("(human_shown)"):
+        return "human_shown"
+    raise ValueError(f"{row['gameId']} has unknown visibility: {config}")
+
+
+def _parse_human_bot_row(row: dict) -> dict:
+    game_id = row["gameId"]
+    source_round_count = int(row["roundCount"])
+    player_a = parse_word_sequence(
+        row["wordsPlayed1"], f"{game_id} human",
+    )
+    player_b = parse_word_sequence(
+        row["wordsPlayed2"], f"{game_id} bot",
+    )
+    if len(player_a) != len(player_b):
+        raise ValueError(
+            f"{game_id} sequence lengths differ: "
+            f"{len(player_a)}/{len(player_b)}"
+        )
+    if not row["botId"]:
+        raise ValueError(f"{game_id} is human_vs_bot without botId")
+    terminal_equal = player_a[-1] == player_b[-1]
+    if terminal_equal != (row["status"] == "won"):
+        raise ValueError(
+            f"{game_id} terminal equality disagrees with "
+            f"status={row['status']}"
+        )
+    return {
+        "schema_version": 1,
+        "game_id": game_id,
+        "source_status": row["status"],
+        "source_round_count": source_round_count,
+        "sequence_length": len(player_a),
+        "language": row["language"],
+        "bot_id": row["botId"],
+        "visibility": _human_bot_visibility(row),
+        "player_a_words": player_a,
+        "player_b_words": player_b,
+    }
+
+
+def extract_human_bot_records(source: bytes) -> tuple[list[dict], dict]:
+    """Extract paired human-GPT-4o sequences without private fields."""
+    reader = csv.DictReader(io.StringIO(source.decode("utf-8-sig")))
+    records = []
+    excluded_empty = 0
+    excluded_other = 0
+    round_count_mismatches = []
+    for row in reader:
+        if row["trueGameConfig"] != "human_vs_bot" or row["language"] != "en":
+            excluded_other += 1
+            continue
+        if int(row["roundCount"]) <= 0:
+            excluded_empty += 1
+            continue
+        record = _parse_human_bot_row(row)
+        if record["sequence_length"] != record["source_round_count"]:
+            round_count_mismatches.append({
+                "game_id": record["game_id"],
+                "source_round_count": record["source_round_count"],
+                "sequence_length": record["sequence_length"],
+            })
+        records.append(record)
+    records.sort(key=lambda game: game["game_id"])
+    game_ids = [game["game_id"] for game in records]
+    if len(game_ids) != len(set(game_ids)):
+        raise ValueError("Duplicate human-bot game IDs")
+    validation = {
+        "source_sha256": sha256_bytes(source),
+        "source_rows": len(records) + excluded_empty + excluded_other,
+        "included_games": len(records),
+        "excluded_empty_rounds": excluded_empty,
+        "excluded_non_human_bot_or_non_english": excluded_other,
+        "round_count_mismatches": round_count_mismatches,
+        "schema_valid": True,
+        "terminal_equality_valid": True,
         "participant_identifiers_removed": True,
     }
     return records, validation
@@ -713,6 +806,30 @@ def extract_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def extract_human_bot_command(args: argparse.Namespace) -> int:
+    source = read_source(
+        Path(args.source_csv) if args.source_csv else None,
+        args.source_url,
+    )
+    records, validation = extract_human_bot_records(source)
+    manifest = {
+        "schema_version": 1,
+        "source_commit": SOURCE_COMMIT,
+        "source_url": args.source_url,
+        **validation,
+        "filters": {
+            "trueGameConfig": "human_vs_bot",
+            "language": "en",
+            "round_count": "> 0",
+        },
+        "output": str(Path(args.output).resolve().relative_to(ROOT)),
+    }
+    atomic_write_jsonl(Path(args.output), records)
+    atomic_write_json(Path(args.manifest), manifest)
+    print(json.dumps(validation, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -723,6 +840,14 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--output", default=str(DEFAULT_OUTPUT))
     extract.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     extract.set_defaults(handler=extract_command)
+    human_bot = subparsers.add_parser("extract-human-bot")
+    human_bot.add_argument("--source-csv")
+    human_bot.add_argument("--source-url", default=SOURCE_URL)
+    human_bot.add_argument("--output", default=str(DEFAULT_HUMAN_BOT_OUTPUT))
+    human_bot.add_argument(
+        "--manifest", default=str(DEFAULT_HUMAN_BOT_MANIFEST),
+    )
+    human_bot.set_defaults(handler=extract_human_bot_command)
     analyze = subparsers.add_parser("analyze")
     analyze.add_argument("--human-games", default=str(DEFAULT_HUMAN_GAMES))
     analyze.add_argument("--run-dir", default=str(DEFAULT_MODEL_RUN))
