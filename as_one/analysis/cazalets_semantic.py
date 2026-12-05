@@ -513,6 +513,7 @@ def write_plots(
     import matplotlib  # noqa: PLC0415
 
     matplotlib.use("Agg")
+    matplotlib.rcParams["svg.hashsalt"] = "as-one-semantic"
     import matplotlib.pyplot as plt  # noqa: PLC0415
     import numpy as np  # noqa: PLC0415
 
@@ -533,7 +534,7 @@ def write_plots(
     axis.grid(alpha=0.25)
     axis.legend()
     fig.tight_layout()
-    fig.savefig(fixed_path, format="svg")
+    fig.savefig(fixed_path, format="svg", metadata={"Date": None})
     clean_generated_text(fixed_path)
     plt.close(fig)
 
@@ -554,7 +555,7 @@ def write_plots(
     axis.grid(alpha=0.25)
     axis.legend()
     fig.tight_layout()
-    fig.savefig(normalized_path, format="svg")
+    fig.savefig(normalized_path, format="svg", metadata={"Date": None})
     clean_generated_text(normalized_path)
     plt.close(fig)
     return [fixed_path, normalized_path]
