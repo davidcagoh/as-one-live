@@ -1,11 +1,24 @@
 .env
 __pycache__/
 *.pyc
+.DS_Store
+.ipynb_checkpoints/
+.mypy_cache/
 .pytest_cache/
+.ruff_cache/
 .venv/
 *.egg-info/
 build/
 dist/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local-only workspace helpers
+Assets
+task-graph.html
+/live-game*.md
+/human-game*.md
 
 # Beads / Dolt files (added by bd init)
 .dolt/
