@@ -1,0 +1,172 @@
+{
+  "board_markdown": "# Live As One game: hot vs rap\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hot\n- Player B opens with: rap\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hot | rap | starting pair |\n| 2 | beef | fire | no |\n| 3 | grill | grill | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"grill\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 1830.477,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 12,
+      "completion_tokens": 294,
+      "content": "beef",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 3351.575,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "beef"
+    },
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 2339.701,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 38,
+      "completion_tokens": 512,
+      "content": "fire",
+      "finish_reason": "length",
+      "invalid_attempt": 2,
+      "latency_ms": 2509.159,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fire"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 281,
+      "content": "grill",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1557.473,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 147,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "grill"
+    },
+    {
+      "cached_tokens": 18,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 2385.522,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 147,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 16,
+      "completion_tokens": 344,
+      "content": "grill",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 1729.288,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 171,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "grill"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 512,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:37:10.722010+00:00",
+  "error": null,
+  "game_id": "5b1ca263-3e3e-4551-8eaf-65838c06b255",
+  "matched_word": "grill",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "beef",
+      "b_valid": true,
+      "b_word": "fire",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "grill",
+      "b_valid": true,
+      "b_word": "grill",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-7356b602",
+  "schema_version": 1,
+  "selection_rank": 4,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "hot",
+    "rap"
+  ],
+  "starting_pair_original": [
+    "hot",
+    "rap"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 112,
+    "calls": 7,
+    "completion_tokens": 2967,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.003852972,
+    "latency_ms_mean": 2243.3135714285713,
+    "latency_ms_p95": 3351.575,
+    "prompt_tokens": 1085,
+    "total_tokens": 4052,
+    "usage_present_calls": 7
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "board_markdown": "# Live As One game: water vs hot\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: water\n- Player B opens with: hot\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | water | hot | starting pair |\n| 2 | steam | steam | MATCH, game over in 1 round |\n\n## Result\n\nMatched on \"steam\" in round 1 (1 played round).\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 80,
+      "content": "steam",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 744.129,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "steam"
+    },
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 78,
+      "content": "steam",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 719.882,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "steam"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:39:15.610371+00:00",
+  "error": null,
+  "game_id": "77a319ec-f198-4d3c-8c11-d0f2d07be788",
+  "matched_word": "steam",
+  "played_rounds": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "steam",
+      "b_valid": true,
+      "b_word": "steam",
+      "matched": true,
+      "round": 1
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-cb34405b",
+  "schema_version": 1,
+  "selection_rank": 7,
+  "source_round_count": 19,
+  "source_status": "won",
+  "starting_pair": [
+    "water",
+    "hot"
+  ],
+  "starting_pair_original": [
+    "water",
+    "hot"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 28,
+    "calls": 2,
+    "completion_tokens": 158,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00026716800000000003,
+    "latency_ms_mean": 732.0055,
+    "latency_ms_p95": 744.129,
+    "prompt_tokens": 286,
+    "total_tokens": 444,
+    "usage_present_calls": 2
+  }
+}

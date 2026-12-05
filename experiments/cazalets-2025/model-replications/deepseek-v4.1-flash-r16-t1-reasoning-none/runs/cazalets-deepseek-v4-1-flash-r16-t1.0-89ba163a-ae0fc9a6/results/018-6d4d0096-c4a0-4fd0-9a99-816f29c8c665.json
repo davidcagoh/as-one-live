@@ -1,0 +1,125 @@
+{
+  "board_markdown": "# Live As One game: cat vs star\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: cat\n- Player B opens with: star\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | cat | star | starting pair |\n| 2 | night | moon | no |\n| 3 | dark | dark | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"dark\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "night",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 875.492,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "night"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "moon",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 455.959,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "moon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "dark",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 861.094,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "dark"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "dark",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 936.699,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "dark"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:40:53.136805+00:00",
+  "error": null,
+  "game_id": "6d4d0096-c4a0-4fd0-9a99-816f29c8c665",
+  "matched_word": "dark",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "night",
+      "b_valid": true,
+      "b_word": "moon",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "dark",
+      "b_valid": true,
+      "b_word": "dark",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 18,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "cat",
+    "star"
+  ],
+  "starting_pair_original": [
+    "cat",
+    "star"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 9,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00015480000000000002,
+    "latency_ms_mean": 782.311,
+    "latency_ms_p95": 936.699,
+    "prompt_tokens": 480,
+    "total_tokens": 489,
+    "usage_present_calls": 4
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "draws": 4,
+  "errors": 0,
+  "games_complete": 7,
+  "games_selected": 7,
+  "generated_at": "2026-12-04T23:35:58.369052+00:00",
+  "human_baseline": {
+    "games": 7,
+    "in_progress": 0,
+    "won": 7,
+    "won_at_cap_16": 5,
+    "won_rate_at_cap_16": 0.7142857142857143,
+    "won_rate_raw": 1.0
+  },
+  "latency_ms_mean": 898.4307674418604,
+  "latency_ms_median": 862.8565,
+  "latency_ms_p95": 1144.472,
+  "match_rate": 0.42857142857142855,
+  "matches": 3,
+  "pricing_per_million_tokens": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2
+  },
+  "rounds_mean": 12.285714285714286,
+  "rounds_median": 16,
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-a5cb7b65",
+  "usage": {
+    "cached_tokens": 2106,
+    "calls": 172,
+    "completion_tokens": 21701,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.032863836,
+    "latency_ms_mean": 898.4307674418604,
+    "latency_ms_p95": 1144.472,
+    "prompt_tokens": 24806,
+    "total_tokens": 46507,
+    "usage_present_calls": 172
+  }
+}

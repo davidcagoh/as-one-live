@@ -1,0 +1,74 @@
+{
+  "draws": 0,
+  "errors": 0,
+  "games_complete": 87,
+  "games_selected": 87,
+  "generated_at": "2026-12-04T23:45:12.393659+00:00",
+  "human_baseline": {
+    "games": 87,
+    "in_progress": 9,
+    "won": 78,
+    "won_at_cap_16": 65,
+    "won_rate_at_cap_16": 0.7471264367816092,
+    "won_rate_raw": 0.896551724137931
+  },
+  "latency_ms_mean": 607.5721591695502,
+  "latency_ms_median": 495.879,
+  "latency_ms_p95": 1027.205,
+  "match_rate": 1.0,
+  "matches": 87,
+  "per_player": {
+    "A": {
+      "cached_tokens": 0,
+      "calls": 146,
+      "completion_tokens": 351,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.005799599999999999,
+      "latency_ms_mean": 596.8822808219178,
+      "latency_ms_p95": 998.276,
+      "prompt_tokens": 17928,
+      "total_tokens": 18279,
+      "usage_present_calls": 146
+    },
+    "B": {
+      "cached_tokens": 0,
+      "calls": 143,
+      "completion_tokens": 338,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.0056493,
+      "latency_ms_mean": 618.4863006993007,
+      "latency_ms_p95": 1091.927,
+      "prompt_tokens": 17479,
+      "total_tokens": 17817,
+      "usage_present_calls": 143
+    }
+  },
+  "pricing_per_million_tokens": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2
+  },
+  "round_distribution": {
+    "1": 54,
+    "2": 23,
+    "3": 6,
+    "4": 1,
+    "5": 1,
+    "8": 2
+  },
+  "rounds_mean": 1.6436781609195403,
+  "rounds_median": 1,
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 289,
+    "completion_tokens": 689,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0114489,
+    "latency_ms_mean": 607.5721591695502,
+    "latency_ms_p95": 1027.205,
+    "prompt_tokens": 35407,
+    "total_tokens": 36096,
+    "usage_present_calls": 289
+  }
+}

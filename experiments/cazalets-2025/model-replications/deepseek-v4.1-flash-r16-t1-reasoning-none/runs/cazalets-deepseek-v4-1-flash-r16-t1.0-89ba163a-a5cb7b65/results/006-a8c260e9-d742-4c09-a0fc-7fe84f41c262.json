@@ -1,0 +1,119 @@
+{
+  "board_markdown": "# Live As One game: dog vs cosmetics\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: dog\n- Player B opens with: cosmetics\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | dog | cosmetics | starting pair |\n| 2 | dog | cosmetics | no (both invalid) |\n| 3 | shampoo | shampoo | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"shampoo\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "attempt": 1,
+      "cached_tokens": 0,
+      "completion_tokens": 128,
+      "content": "",
+      "finish_reason": "length",
+      "latency_ms": 2186.91,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "usage_present": true,
+      "word": null
+    },
+    {
+      "attempt": 1,
+      "cached_tokens": 14,
+      "completion_tokens": 128,
+      "content": "",
+      "finish_reason": "length",
+      "latency_ms": 924.468,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "usage_present": true,
+      "word": null
+    },
+    {
+      "attempt": 1,
+      "cached_tokens": 14,
+      "completion_tokens": 101,
+      "content": "shampoo",
+      "finish_reason": "stop",
+      "latency_ms": 708.33,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 2,
+      "usage_present": true,
+      "word": "shampoo"
+    },
+    {
+      "attempt": 1,
+      "cached_tokens": 0,
+      "completion_tokens": 87,
+      "content": "shampoo",
+      "finish_reason": "stop",
+      "latency_ms": 592.373,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 2,
+      "usage_present": true,
+      "word": "shampoo"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "max_tokens": 128,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:35:43.451255+00:00",
+  "error": null,
+  "game_id": "a8c260e9-d742-4c09-a0fc-7fe84f41c262",
+  "matched_word": "shampoo",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": false,
+      "a_word": "dog",
+      "b_valid": false,
+      "b_word": "cosmetics",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "shampoo",
+      "b_valid": true,
+      "b_word": "shampoo",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-a5cb7b65",
+  "schema_version": 1,
+  "selection_rank": 6,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "dog",
+    "cosmetics"
+  ],
+  "starting_pair_original": [
+    "dog",
+    "cosmetics"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 28,
+    "calls": 4,
+    "completion_tokens": 444,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0006961679999999999,
+    "latency_ms_mean": 1103.02025,
+    "latency_ms_p95": 2186.91,
+    "prompt_tokens": 572,
+    "total_tokens": 1016,
+    "usage_present_calls": 4
+  }
+}

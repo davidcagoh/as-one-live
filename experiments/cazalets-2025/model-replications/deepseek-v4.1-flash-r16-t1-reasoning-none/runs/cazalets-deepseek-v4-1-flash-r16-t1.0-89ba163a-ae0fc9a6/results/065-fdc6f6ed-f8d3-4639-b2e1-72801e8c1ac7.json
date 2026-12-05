@@ -1,0 +1,125 @@
+{
+  "board_markdown": "# Live As One game: sushi vs magic\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: sushi\n- Player B opens with: magic\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | sushi | magic | starting pair |\n| 2 | roll | rice | no |\n| 3 | paper | paper | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"paper\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "roll",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 893.436,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "roll"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "rice",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1025.463,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "rice"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "paper",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 565.112,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "paper"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "paper",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 494.838,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "paper"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:41:27.202660+00:00",
+  "error": null,
+  "game_id": "fdc6f6ed-f8d3-4639-b2e1-72801e8c1ac7",
+  "matched_word": "paper",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "roll",
+      "b_valid": true,
+      "b_word": "rice",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "paper",
+      "b_valid": true,
+      "b_word": "paper",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 65,
+  "source_round_count": 3,
+  "source_status": "won",
+  "starting_pair": [
+    "sushi",
+    "magic"
+  ],
+  "starting_pair_original": [
+    "Sushi",
+    "Magic"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 8,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0001536,
+    "latency_ms_mean": 744.71225,
+    "latency_ms_p95": 1025.463,
+    "prompt_tokens": 480,
+    "total_tokens": 488,
+    "usage_present_calls": 4
+  }
+}

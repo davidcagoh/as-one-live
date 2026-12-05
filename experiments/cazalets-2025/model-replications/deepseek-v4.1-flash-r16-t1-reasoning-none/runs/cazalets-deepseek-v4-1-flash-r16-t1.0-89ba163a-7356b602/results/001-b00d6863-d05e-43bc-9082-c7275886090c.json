@@ -1,0 +1,134 @@
+{
+  "board_markdown": "# Live As One game: dog vs hello\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: dog\n- Player B opens with: hello\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | dog | hello | starting pair |\n| 2 | greeting | greeting | MATCH, game over in 1 round |\n\n## Result\n\nMatched on \"greeting\" in round 1 (1 played round).\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 1730.826,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 12,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 2,
+      "latency_ms": 1714.195,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 38,
+      "completion_tokens": 137,
+      "content": "greeting",
+      "finish_reason": "stop",
+      "invalid_attempt": 3,
+      "latency_ms": 784.379,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "greeting"
+    },
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 1884.94,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 12,
+      "completion_tokens": 500,
+      "content": "greeting",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 1777.269,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "greeting"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 512,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:36:48.803784+00:00",
+  "error": null,
+  "game_id": "b00d6863-d05e-43bc-9082-c7275886090c",
+  "matched_word": "greeting",
+  "played_rounds": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "greeting",
+      "b_valid": true,
+      "b_word": "greeting",
+      "matched": true,
+      "round": 1
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-7356b602",
+  "schema_version": 1,
+  "selection_rank": 1,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "dog",
+    "hello"
+  ],
+  "starting_pair_original": [
+    "dog",
+    "hello"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 90,
+    "calls": 5,
+    "completion_tokens": 2173,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00281724,
+    "latency_ms_mean": 1578.3218,
+    "latency_ms_p95": 1884.94,
+    "prompt_tokens": 787,
+    "total_tokens": 2960,
+    "usage_present_calls": 5
+  }
+}

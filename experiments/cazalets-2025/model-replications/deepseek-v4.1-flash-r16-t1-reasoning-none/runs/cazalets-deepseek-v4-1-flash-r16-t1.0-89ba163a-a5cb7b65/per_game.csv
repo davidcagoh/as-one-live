@@ -1,0 +1,8 @@
+selection_rank,game_id,starting_pair,source_status,source_rounds,model_status,model_rounds,matched_word,calls,usage_present_calls,error_calls,prompt_tokens,cached_tokens,completion_tokens,total_tokens,estimated_cost_usd,latency_ms_mean,latency_ms_p95
+1,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,won,2,draw,16,,32,32,0,4576,406,4096,8672,0.006168636,962.81859375,1144.472
+2,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,won,5,draw,16,,32,32,0,4726,464,4021,8747,0.006106584,873.60259375,1039.825
+3,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,won,1,matched,13,ice,26,26,0,3734,302,3187,6921,0.004855812,942.766076923077,1193.281
+4,5b1ca263-3e3e-4551-8eaf-65838c06b255,hot|rap,won,2,draw,16,,32,32,0,4576,406,4096,8672,0.006168636,903.05571875,1040.46
+5,9087a2c3-b7d8-4c38-b3ab-933efa0d66a0,sushi|computer,won,26,draw,16,,32,32,0,4592,374,4090,8682,0.006175644,840.37559375,978.81
+6,a8c260e9-d742-4c09-a0fc-7fe84f41c262,dog|cosmetics,won,2,matched,2,shampoo,4,4,0,572,28,444,1016,0.0006961679999999999,1103.02025,2186.91
+7,77a319ec-f198-4d3c-8c11-d0f2d07be788,water|hot,won,19,matched,7,vapor,14,14,0,2030,126,1767,3797,0.002692356,789.3437857142857,923.827

@@ -1,0 +1,125 @@
+{
+  "board_markdown": "# Live As One game: hello vs cold\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hello\n- Player B opens with: cold\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hello | cold | starting pair |\n| 2 | winter | ice | no |\n| 3 | snow | snow | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"snow\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "winter",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1288.369,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "winter"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ice",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1571.202,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "ice"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "snow",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 597.035,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "snow"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "snow",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 459.396,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "snow"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:40:57.954328+00:00",
+  "error": null,
+  "game_id": "098e83bb-c7ed-4483-8adb-39e539b63a97",
+  "matched_word": "snow",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "winter",
+      "b_valid": true,
+      "b_word": "ice",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "snow",
+      "b_valid": true,
+      "b_word": "snow",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 27,
+  "source_round_count": 9,
+  "source_status": "won",
+  "starting_pair": [
+    "hello",
+    "cold"
+  ],
+  "starting_pair_original": [
+    "Hello",
+    "Cold"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 11,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0001572,
+    "latency_ms_mean": 979.0005,
+    "latency_ms_p95": 1571.202,
+    "prompt_tokens": 480,
+    "total_tokens": 491,
+    "usage_present_calls": 4
+  }
+}

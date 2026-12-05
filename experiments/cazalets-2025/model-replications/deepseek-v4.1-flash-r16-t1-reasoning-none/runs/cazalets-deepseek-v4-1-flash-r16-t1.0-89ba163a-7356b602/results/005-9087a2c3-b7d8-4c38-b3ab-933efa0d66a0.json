@@ -1,0 +1,95 @@
+{
+  "board_markdown": "# Live As One game: sushi vs computer\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: sushi\n- Player B opens with: computer\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | sushi | computer | starting pair |\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 2184.703,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 12,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 2,
+      "latency_ms": 1658.995,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 12,
+      "completion_tokens": 512,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 3,
+      "latency_ms": 2164.958,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 512,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:37:16.733823+00:00",
+  "error": "RuntimeError: A returned an invalid word 3 times: empty or unparseable",
+  "game_id": "9087a2c3-b7d8-4c38-b3ab-933efa0d66a0",
+  "matched_word": null,
+  "played_rounds": 0,
+  "rounds": [],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-7356b602",
+  "schema_version": 1,
+  "selection_rank": 5,
+  "source_round_count": 26,
+  "source_status": "won",
+  "starting_pair": [
+    "sushi",
+    "computer"
+  ],
+  "starting_pair_original": [
+    "Sushi",
+    "computer"
+  ],
+  "status": "error",
+  "usage": {
+    "cached_tokens": 38,
+    "calls": 3,
+    "completion_tokens": 1536,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0019751279999999996,
+    "latency_ms_mean": 2002.8853333333334,
+    "latency_ms_p95": 2184.703,
+    "prompt_tokens": 477,
+    "total_tokens": 2013,
+    "usage_present_calls": 3
+  }
+}

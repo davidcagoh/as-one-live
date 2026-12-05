@@ -1,0 +1,163 @@
+{
+  "board_markdown": "# Live As One game: one vs nose\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: one\n- Player B opens with: nose\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | one | nose | starting pair |\n| 2 | first | point | no |\n| 3 | second | base | no |\n| 4 | third | third | MATCH, game over in 3 rounds |\n\n## Result\n\nMatched on \"third\" in round 3 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "first",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 818.334,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "first"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "point",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 427.324,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "point"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "second",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 559.171,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "second"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "base",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 408.971,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "base"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "third",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 493.204,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 126,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "third"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "third",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 449.789,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 126,
+      "round": 3,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "third"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:41:40.529303+00:00",
+  "error": null,
+  "game_id": "e376c096-a368-4759-bbdd-57c521238ed8",
+  "matched_word": "third",
+  "played_rounds": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "first",
+      "b_valid": true,
+      "b_word": "point",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "second",
+      "b_valid": true,
+      "b_word": "base",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "third",
+      "b_valid": true,
+      "b_word": "third",
+      "matched": true,
+      "round": 3
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 87,
+  "source_round_count": 3,
+  "source_status": "won",
+  "starting_pair": [
+    "one",
+    "nose"
+  ],
+  "starting_pair_original": [
+    "one",
+    "nose"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 6,
+    "completion_tokens": 12,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.000234,
+    "latency_ms_mean": 526.1321666666666,
+    "latency_ms_p95": 818.334,
+    "prompt_tokens": 732,
+    "total_tokens": 744,
+    "usage_present_calls": 6
+  }
+}

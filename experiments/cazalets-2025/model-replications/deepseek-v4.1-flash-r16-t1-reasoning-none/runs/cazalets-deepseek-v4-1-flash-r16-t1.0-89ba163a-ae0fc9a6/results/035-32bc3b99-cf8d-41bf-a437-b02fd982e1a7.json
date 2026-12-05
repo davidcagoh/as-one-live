@@ -1,0 +1,125 @@
+{
+  "board_markdown": "# Live As One game: bed vs play\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: bed\n- Player B opens with: play\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | bed | play | starting pair |\n| 2 | room | ground | no |\n| 3 | floor | floor | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"floor\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "room",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 432.251,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "room"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ground",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 472.93,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "ground"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "floor",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 833.478,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "floor"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "floor",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 484.179,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "floor"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:41:01.060798+00:00",
+  "error": null,
+  "game_id": "32bc3b99-cf8d-41bf-a437-b02fd982e1a7",
+  "matched_word": "floor",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "room",
+      "b_valid": true,
+      "b_word": "ground",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "floor",
+      "b_valid": true,
+      "b_word": "floor",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 35,
+  "source_round_count": 14,
+  "source_status": "won",
+  "starting_pair": [
+    "bed",
+    "play"
+  ],
+  "starting_pair_original": [
+    "bed",
+    "play"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 8,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0001536,
+    "latency_ms_mean": 555.7094999999999,
+    "latency_ms_p95": 833.478,
+    "prompt_tokens": 480,
+    "total_tokens": 488,
+    "usage_present_calls": 4
+  }
+}

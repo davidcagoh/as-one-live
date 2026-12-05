@@ -1,0 +1,95 @@
+2026-12-04T23:40:12.488385+00:00 stage=dry-v4 selected=7 dataset=87 workers=1
+2026-12-04T23:40:13.482867+00:00 game=b00d6863-d05e-43bc-9082-c7275886090c rank=1 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:14.312889+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:15.216927+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:16.441879+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:17.365437+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:19.251953+00:00 game=a8c260e9-d742-4c09-a0fc-7fe84f41c262 rank=6 status=matched rounds=2 cost=0.00015600
+2026-12-04T23:40:21.238498+00:00 game=77a319ec-f198-4d3c-8c11-d0f2d07be788 rank=7 status=matched rounds=2 cost=0.00015840
+2026-12-04T23:40:21.239367+00:00 stage=dry-v4 complete
+2026-12-04T23:40:34.060998+00:00 stage=canary selected=11 dataset=87 workers=4
+2026-12-04T23:40:34.947729+00:00 game=8245ecd9-8cc6-4143-8285-e38aa8b3a127 rank=8 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:36.207088+00:00 game=41148042-1bae-4cf7-99d6-438766047b34 rank=11 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:36.674183+00:00 game=26db41ac-266c-4f29-96e4-7b7e58b73035 rank=10 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:40:37.312728+00:00 game=e11a4425-d182-46b0-8fd1-39a2186f001b rank=9 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:40:37.313698+00:00 stage=canary complete
+2026-12-04T23:40:48.261023+00:00 stage=half selected=44 dataset=87 workers=4
+2026-12-04T23:40:49.468062+00:00 game=d1fb0c7f-f2e5-4870-a646-2d9aef029c71 rank=13 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:49.679094+00:00 game=5e8c5288-e18f-435f-9e41-979b71936764 rank=15 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:50.006837+00:00 game=09ca5422-e460-4a37-90a4-450f32e92f33 rank=12 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:40:50.406945+00:00 game=78a5854f-88a6-4a52-b3c3-1dbf14f00a52 rank=16 status=matched rounds=1 cost=0.00007920
+2026-12-04T23:40:50.421990+00:00 game=9fc2af40-7b6e-495e-a77c-649a79906d76 rank=14 status=matched rounds=2 cost=0.00016620
+2026-12-04T23:40:51.265505+00:00 game=75eb45d5-8b4d-469f-9c00-a6c5ccf2dcb4 rank=17 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:51.339260+00:00 game=6cc4b675-c1dd-4149-b594-e42b0e6517f4 rank=19 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:52.168012+00:00 game=0722340a-c66f-4ca9-834d-aaf81effba45 rank=21 status=matched rounds=1 cost=0.00008160
+2026-12-04T23:40:53.061652+00:00 game=7ffc5e8a-6bab-4f08-a9eb-6876c49ed777 rank=20 status=matched rounds=2 cost=0.00015720
+2026-12-04T23:40:53.139396+00:00 game=6d4d0096-c4a0-4fd0-9a99-816f29c8c665 rank=18 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:40:53.548989+00:00 game=4ae5323e-b97e-4877-9dd4-3f65312fddad rank=22 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:40:54.037437+00:00 game=89fc8e6e-8bcd-4874-a101-68b33aa4ead9 rank=25 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:54.723218+00:00 game=edc44883-c4d3-4ccd-8f3a-f99c4d99f561 rank=24 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:54.726231+00:00 game=17e398fc-3be6-4827-93f3-7e14027db3be rank=26 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:40:55.744968+00:00 game=cd928747-0ce3-41d7-b82d-ec91ecd408aa rank=29 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:40:55.750302+00:00 game=012a210d-babb-478a-a927-4d59eaa427f2 rank=23 status=matched rounds=3 cost=0.00023640
+2026-12-04T23:40:57.481774+00:00 game=59f3d2e9-47a5-418d-8df5-ee8b01054ad2 rank=31 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:57.964721+00:00 game=098e83bb-c7ed-4483-8adb-39e539b63a97 rank=27 status=matched rounds=2 cost=0.00015720
+2026-12-04T23:40:58.735856+00:00 game=7cde2837-b2a3-4cbf-87d8-4969b3380862 rank=32 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:40:58.837295+00:00 game=bb0d53ce-ef3d-418f-affe-093acbf5e5e0 rank=30 status=matched rounds=2 cost=0.00015720
+2026-12-04T23:40:59.676656+00:00 game=10bc8b34-0f3c-4e3a-894a-28d3d7e20bac rank=34 status=matched rounds=1 cost=0.00007920
+2026-12-04T23:41:00.512205+00:00 game=3fb8cca3-2d3e-4660-88be-c4f7e83755fc rank=36 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:01.063723+00:00 game=32bc3b99-cf8d-41bf-a437-b02fd982e1a7 rank=35 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:02.473044+00:00 game=f4c0f537-f9a3-456f-8b2f-9c74da42af06 rank=28 status=matched rounds=4 cost=0.00032340
+2026-12-04T23:41:02.680671+00:00 game=439c8c2d-b0ce-4ca0-845b-274bb4d4be45 rank=38 status=matched rounds=1 cost=0.00007920
+2026-12-04T23:41:03.731548+00:00 game=dba2a937-d307-42dc-abd4-77b57dd28ab3 rank=33 status=matched rounds=5 cost=0.00045300
+2026-12-04T23:41:03.734326+00:00 game=1ea65b82-b50f-44c2-8676-b50e803fa378 rank=37 status=matched rounds=3 cost=0.00023880
+2026-12-04T23:41:03.737279+00:00 game=3a5cb534-d535-41ae-a981-6f1febc99ff7 rank=40 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:04.387612+00:00 game=81800cbf-defb-4139-90d0-1d1c49a0822a rank=39 status=matched rounds=1 cost=0.00007680
+2026-12-04T23:41:04.557203+00:00 game=f8b86715-87b2-4ef7-a2da-829291f3626d rank=42 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:04.952756+00:00 game=00f3f3d6-9b0c-44a1-a2fc-4132d83e3f9f rank=41 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:05.344990+00:00 game=08637c26-01ec-4bdc-b3fe-f3c8465fd900 rank=44 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:05.525554+00:00 game=72320000-69ae-411e-9dc7-2454d0da4ede rank=43 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:05.525994+00:00 stage=half complete
+2026-12-04T23:41:16.542914+00:00 stage=full selected=87 dataset=87 workers=4
+2026-12-04T23:41:17.557120+00:00 game=0ed20aad-accb-482c-8eb1-f84e9b7c380c rank=47 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:18.555034+00:00 game=9e9fc04b-1679-44d1-baf3-926b31288602 rank=46 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:18.835396+00:00 game=59ea4a7f-61ca-4861-9876-a72d79182b59 rank=45 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:18.975496+00:00 game=5bed4812-f5b2-40a6-96bb-1c505810ae35 rank=49 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:19.394555+00:00 game=9e8c2131-984d-4ed4-8514-699102f38b7f rank=50 status=matched rounds=1 cost=0.00007920
+2026-12-04T23:41:19.457989+00:00 game=5e56c5d0-f773-48c1-8abb-94b198ef2489 rank=48 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:19.807203+00:00 game=87c3d560-e9ae-4f81-ad67-d142d086a9bc rank=51 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:20.350431+00:00 game=f59d8ee5-3eaa-4a6a-95e5-6dee6784f82e rank=53 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:20.994236+00:00 game=92266ba6-f5ef-4c59-a643-af6eb30439f9 rank=52 status=matched rounds=1 cost=0.00008040
+2026-12-04T23:41:21.004934+00:00 game=df54a253-6457-4646-bb1a-7ceea640508f rank=55 status=matched rounds=1 cost=0.00007680
+2026-12-04T23:41:21.554991+00:00 game=1cbe65c5-27b4-4295-9f87-03eeb5d8b583 rank=56 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:22.199825+00:00 game=7c1007d1-1ccc-4c91-92db-1213ab809f91 rank=54 status=matched rounds=2 cost=0.00015600
+2026-12-04T23:41:22.447441+00:00 game=3b1759e7-fff3-42c2-b7e5-e33dc6afe250 rank=58 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:22.471465+00:00 game=0a32afb4-8952-45e0-8935-1a0a8974da93 rank=59 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:23.295077+00:00 game=1c2e3821-63b1-4f67-995d-6b11ae60340d rank=57 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:41:24.135283+00:00 game=6f258f82-b8b4-4bf8-818b-8013c4fb38dd rank=63 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:24.221603+00:00 game=44260898-b476-49bc-b78a-0a6270cda90f rank=61 status=matched rounds=2 cost=0.00015480
+2026-12-04T23:41:24.740645+00:00 game=08cee6d5-9e92-4cc2-a219-ab83d72b446a rank=62 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:26.539295+00:00 game=7969d90a-2b20-46be-b2bf-09e4c5f8c181 rank=66 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:26.977887+00:00 game=31041bfd-3896-40e7-8b34-4ec0162a6ce5 rank=64 status=matched rounds=3 cost=0.00024060
+2026-12-04T23:41:27.204870+00:00 game=fdc6f6ed-f8d3-4639-b2e1-72801e8c1ac7 rank=65 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:27.919175+00:00 game=64bdca10-9682-439a-8460-ca3a5bcfe878 rank=68 status=matched rounds=1 cost=0.00007740
+2026-12-04T23:41:28.308550+00:00 game=b5c3df59-4f57-4a95-bbc8-998e04170198 rank=69 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:29.149665+00:00 game=01f85cea-1d95-4352-b4da-01cc7c52c7ec rank=71 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:29.157607+00:00 game=b8fd482b-e3c3-45f0-8188-52ee2a9599bf rank=70 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:29.342409+00:00 game=13358abf-ff6a-4e8b-9f17-7442f3125cfc rank=67 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:30.004382+00:00 game=fe4e1337-f18d-4897-ae56-25b9c84c6081 rank=72 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:30.228086+00:00 game=a2215548-f30b-429a-b4e5-ae9480352275 rank=73 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:30.952906+00:00 game=ae23b63a-d646-455c-9702-4ab5e2d786e3 rank=75 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:31.910648+00:00 game=fed80256-ac46-49ad-87a5-30693385857a rank=60 status=matched rounds=8 cost=0.00076170
+2026-12-04T23:41:31.997307+00:00 game=c77e7ea2-cf48-4c59-ba03-c915d3a54571 rank=74 status=matched rounds=2 cost=0.00015360
+2026-12-04T23:41:33.324911+00:00 game=ecd2b3a5-4c3d-40e2-bef2-997e509a7793 rank=78 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:33.834514+00:00 game=62b174ae-81c3-4dd2-b03c-ffeb69e70753 rank=77 status=matched rounds=2 cost=0.00015840
+2026-12-04T23:41:34.737065+00:00 game=4a7bc677-4617-4900-bf74-3de8ba1e95ae rank=81 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:34.748928+00:00 game=148b26e9-55d8-4b6c-ac2e-668e125846c0 rank=79 status=matched rounds=2 cost=0.00016020
+2026-12-04T23:41:35.664928+00:00 game=f0b9ec29-e095-49cd-a94b-ae3acddb3e8a rank=83 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:36.418232+00:00 game=1ecbfec5-2aa8-48d9-acf9-e59e225bb18a rank=80 status=matched rounds=3 cost=0.00028320
+2026-12-04T23:41:36.622237+00:00 game=19297458-6995-4f82-90de-f55db2139773 rank=84 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:37.371198+00:00 game=68c56163-7bbb-4d76-9bf8-b77a4132f4e8 rank=85 status=matched rounds=1 cost=0.00007560
+2026-12-04T23:41:38.172444+00:00 game=dbd35ab2-3dd9-4a5d-a8d2-655de7e80fc2 rank=86 status=matched rounds=1 cost=0.00007800
+2026-12-04T23:41:38.337729+00:00 game=1eedc07e-2c63-4f4c-b530-21d9a03eb23b rank=82 status=matched rounds=3 cost=0.00023400
+2026-12-04T23:41:40.083140+00:00 game=73b891c6-078c-4c88-9e31-791695b253f7 rank=76 status=matched rounds=8 cost=0.00070800
+2026-12-04T23:41:40.532461+00:00 game=e376c096-a368-4759-bbdd-57c521238ed8 rank=87 status=matched rounds=3 cost=0.00023400
+2026-12-04T23:41:40.534058+00:00 stage=full complete

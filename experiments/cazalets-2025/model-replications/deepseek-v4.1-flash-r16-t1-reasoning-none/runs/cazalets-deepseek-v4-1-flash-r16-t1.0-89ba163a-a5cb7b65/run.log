@@ -1,0 +1,9 @@
+2026-12-04T23:33:19.935839+00:00 stage=dry selected=7 dataset=87 workers=1
+2026-12-04T23:33:50.749661+00:00 game=b00d6863-d05e-43bc-9082-c7275886090c rank=1 status=draw rounds=16 cost=0.00616864
+2026-12-04T23:34:18.712770+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 status=draw rounds=16 cost=0.00610658
+2026-12-04T23:34:43.233897+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 status=matched rounds=13 cost=0.00485581
+2026-12-04T23:35:12.138592+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 status=draw rounds=16 cost=0.00616864
+2026-12-04T23:35:39.038001+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 status=draw rounds=16 cost=0.00617564
+2026-12-04T23:35:43.453927+00:00 game=a8c260e9-d742-4c09-a0fc-7fe84f41c262 rank=6 status=matched rounds=2 cost=0.00069617
+2026-12-04T23:35:54.509896+00:00 game=77a319ec-f198-4d3c-8c11-d0f2d07be788 rank=7 status=matched rounds=7 cost=0.00269236
+2026-12-04T23:35:54.510915+00:00 stage=dry complete

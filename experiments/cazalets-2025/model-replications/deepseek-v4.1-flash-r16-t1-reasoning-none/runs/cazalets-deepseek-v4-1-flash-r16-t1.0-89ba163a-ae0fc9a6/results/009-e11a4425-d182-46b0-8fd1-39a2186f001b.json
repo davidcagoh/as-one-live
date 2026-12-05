@@ -1,0 +1,125 @@
+{
+  "board_markdown": "# Live As One game: love vs model\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: love\n- Player B opens with: model\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | love | model | starting pair |\n| 2 | role | fashion | no |\n| 3 | style | style | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"style\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "role",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 461.288,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "role"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "fashion",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1701.159,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 118,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fashion"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "style",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 401.881,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "style"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "style",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 684.011,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 122,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "style"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:40:37.310490+00:00",
+  "error": null,
+  "game_id": "e11a4425-d182-46b0-8fd1-39a2186f001b",
+  "matched_word": "style",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "role",
+      "b_valid": true,
+      "b_word": "fashion",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "style",
+      "b_valid": true,
+      "b_word": "style",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 9,
+  "source_round_count": 33,
+  "source_status": "won",
+  "starting_pair": [
+    "love",
+    "model"
+  ],
+  "starting_pair_original": [
+    "love",
+    "model"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 4,
+    "completion_tokens": 9,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00015480000000000002,
+    "latency_ms_mean": 812.08475,
+    "latency_ms_p95": 1701.159,
+    "prompt_tokens": 480,
+    "total_tokens": 489,
+    "usage_present_calls": 4
+  }
+}

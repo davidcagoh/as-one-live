@@ -1,0 +1,140 @@
+{
+  "board_markdown": "# Live As One game: sushi vs computer\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: sushi\n- Player B opens with: computer\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | sushi | computer | starting pair |\n| 2 | menu | server | no |\n| 3 | restaurant | restaurant | MATCH, game over in 2 rounds |\n\n## Result\n\nMatched on \"restaurant\" in round 2 (2 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 2048,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 5635.592,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 38,
+      "completion_tokens": 376,
+      "content": "menu",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 1697.551,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "menu"
+    },
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 250,
+      "content": "server",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1221.797,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "server"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 991,
+      "content": "restaurant",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 3121.402,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 147,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "restaurant"
+    },
+    {
+      "cached_tokens": 18,
+      "completion_tokens": 997,
+      "content": "restaurant",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 3118.171,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 147,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "restaurant"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:39:12.319640+00:00",
+  "error": null,
+  "game_id": "9087a2c3-b7d8-4c38-b3ab-933efa0d66a0",
+  "matched_word": "restaurant",
+  "played_rounds": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "menu",
+      "b_valid": true,
+      "b_word": "server",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "restaurant",
+      "b_valid": true,
+      "b_word": "restaurant",
+      "matched": true,
+      "round": 2
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-cb34405b",
+  "schema_version": 1,
+  "selection_rank": 5,
+  "source_round_count": 26,
+  "source_status": "won",
+  "starting_pair": [
+    "sushi",
+    "computer"
+  ],
+  "starting_pair_original": [
+    "Sushi",
+    "computer"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 84,
+    "calls": 5,
+    "completion_tokens": 4662,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0057938040000000005,
+    "latency_ms_mean": 2958.9026,
+    "latency_ms_p95": 5635.592,
+    "prompt_tokens": 747,
+    "total_tokens": 5409,
+    "usage_present_calls": 5
+  }
+}

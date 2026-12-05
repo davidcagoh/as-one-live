@@ -1,0 +1,36 @@
+{
+  "experiment_id": "cazalets-2025/deepseek-v4.1-flash-r16-t1-reasoning-none",
+  "protocol": "../../protocol.md",
+  "dataset": {
+    "path": "../../human-baseline/data/human-first-word-pairs.json",
+    "sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254"
+  },
+  "game": {
+    "initialization": "fixed_source_first_words",
+    "round_cap": 16,
+    "win_at_cap": true
+  },
+  "players": {
+    "a": {
+      "type": "llm",
+      "model": "deepseek-v4.1-flash",
+      "provider": "ollama-cloud"
+    },
+    "b": {
+      "type": "llm",
+      "model": "deepseek-v4.1-flash",
+      "provider": "ollama-cloud"
+    }
+  },
+  "decoding": {
+    "temperature": 1.0,
+    "reasoning_effort": "none",
+    "max_tokens": 2048
+  },
+  "validity": {
+    "transport_retries": 3,
+    "invalid_word_retries": 3,
+    "feedback_after_invalid": true
+  },
+  "latest_run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6"
+}

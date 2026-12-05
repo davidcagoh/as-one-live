@@ -1,0 +1,150 @@
+{
+  "board_markdown": "# Live As One game: hot vs rap\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: hot\n- Player B opens with: rap\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hot | rap | starting pair |\n| 2 | sheet | fire | no |\n",
+  "calls": [
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 2048,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 7521.685,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 38,
+      "completion_tokens": 636,
+      "content": "sheet",
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 2538.024,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 167,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "sheet"
+    },
+    {
+      "cached_tokens": 14,
+      "completion_tokens": 377,
+      "content": "fire",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1778.614,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 143,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "fire"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 1,
+      "latency_ms": 5525.997,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 147,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 16,
+      "completion_tokens": 2048,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 2,
+      "latency_ms": 5575.59,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 171,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    },
+    {
+      "cached_tokens": 42,
+      "completion_tokens": 2048,
+      "content": "",
+      "finish_reason": "length",
+      "invalid_attempt": 3,
+      "latency_ms": 5668.656,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 171,
+      "round": 2,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "validation_error": "empty or unparseable",
+      "word": null
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:38:57.522069+00:00",
+  "error": "RuntimeError: A returned an invalid word 3 times: empty or unparseable",
+  "game_id": "5b1ca263-3e3e-4551-8eaf-65838c06b255",
+  "matched_word": null,
+  "played_rounds": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "sheet",
+      "b_valid": true,
+      "b_word": "fire",
+      "matched": false,
+      "round": 1
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-cb34405b",
+  "schema_version": 1,
+  "selection_rank": 4,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "hot",
+    "rap"
+  ],
+  "starting_pair_original": [
+    "hot",
+    "rap"
+  ],
+  "status": "error",
+  "usage": {
+    "cached_tokens": 124,
+    "calls": 6,
+    "completion_tokens": 9205,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.011292144,
+    "latency_ms_mean": 4768.094333333333,
+    "latency_ms_p95": 7521.685,
+    "prompt_tokens": 942,
+    "total_tokens": 10147,
+    "usage_present_calls": 6
+  }
+}

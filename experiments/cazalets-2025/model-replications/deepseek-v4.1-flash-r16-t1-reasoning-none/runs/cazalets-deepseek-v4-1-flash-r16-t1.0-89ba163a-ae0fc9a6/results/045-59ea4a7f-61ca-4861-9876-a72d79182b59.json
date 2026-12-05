@@ -1,0 +1,87 @@
+{
+  "board_markdown": "# Live As One game: make-up vs blanket\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: make-up\n- Player B opens with: blanket\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | make-up | blanket | starting pair |\n| 2 | cover | cover | MATCH, game over in 1 round |\n\n## Result\n\nMatched on \"cover\" in round 1 (1 played round).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cover",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1009.277,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "prompt_tokens": 121,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cover"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "cover",
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1277.431,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "prompt_tokens": 121,
+      "round": 1,
+      "transport_attempt": 1,
+      "usage_present": true,
+      "word": "cover"
+    }
+  ],
+  "config": {
+    "base_url": "https://ollama.com/v1",
+    "invalid_retries": 3,
+    "max_tokens": 2048,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "none",
+    "retries": 3,
+    "rounds": 16,
+    "system_prompt_variant": "identical",
+    "temperature": 1.0
+  },
+  "created_at": "2026-12-04T23:41:18.832174+00:00",
+  "error": null,
+  "game_id": "59ea4a7f-61ca-4861-9876-a72d79182b59",
+  "matched_word": "cover",
+  "played_rounds": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "cover",
+      "b_valid": true,
+      "b_word": "cover",
+      "matched": true,
+      "round": 1
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6",
+  "schema_version": 1,
+  "selection_rank": 45,
+  "source_round_count": 4,
+  "source_status": "won",
+  "starting_pair": [
+    "make-up",
+    "blanket"
+  ],
+  "starting_pair_original": [
+    "Make-up",
+    "Blanket"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 2,
+    "completion_tokens": 4,
+    "error_calls": 0,
+    "estimated_cost_usd": 7.74e-05,
+    "latency_ms_mean": 1143.354,
+    "latency_ms_p95": 1277.431,
+    "prompt_tokens": 242,
+    "total_tokens": 246,
+    "usage_present_calls": 2
+  }
+}
