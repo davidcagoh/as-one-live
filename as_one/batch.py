@@ -400,6 +400,12 @@ def build_batch_config(args: argparse.Namespace) -> dict:
         raise ValueError("workers and retries must be positive")
     if args.repetitions < 1:
         raise ValueError("repetitions must be positive")
+    if args.repetition_limit is not None and not (
+        1 <= args.repetition_limit <= args.repetitions
+    ):
+        raise ValueError(
+            "repetition-limit must be between 1 and repetitions"
+        )
     if args.player_a_policy not in {"default", *ROLE_PROMPTS}:
         raise ValueError(f"Unknown player policy: {args.player_a_policy}")
     if args.player_b_policy not in {"default", *ROLE_PROMPTS}:
@@ -439,8 +445,10 @@ def build_batch_config(args: argparse.Namespace) -> dict:
 
 def build_game_units(
     games: list[dict], repetitions: int, results_dir: Path,
+    repetition_limit: int | None = None,
 ) -> list[tuple[int, int, dict, Path]]:
     """Expand starting pairs into checkpointed stochastic game units."""
+    execution_limit = repetition_limit or repetitions
     return [
         (
             rank,
@@ -451,7 +459,7 @@ def build_game_units(
             ),
         )
         for rank, game in enumerate(games, start=1)
-        for repetition in range(1, repetitions + 1)
+        for repetition in range(1, execution_limit + 1)
     ]
 
 
@@ -475,13 +483,14 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     write_log(
         log_path,
         f"stage={args.stage_label} pairs={len(selected)} "
-        f"repetitions={args.repetitions} "
+        f"target_repetitions={args.repetitions} "
+        f"execution_repetitions={args.repetition_limit or args.repetitions} "
         f"dataset={len(games)} workers={args.workers}",
     )
     pending_jobs: list[tuple[int, int, dict, Path]] = []
     completed_cost = 0.0
     for rank, repetition, game, path in build_game_units(
-        selected, args.repetitions, results_dir,
+        selected, args.repetitions, results_dir, args.repetition_limit,
     ):
         existing = read_result(path) if path.exists() else None
         if existing and result_is_complete(existing):
@@ -490,7 +499,9 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
             )
         else:
             pending_jobs.append((rank, repetition, game, path))
-    selected_units = len(selected) * args.repetitions
+    selected_units = len(selected) * (
+        args.repetition_limit or args.repetitions
+    )
     print(
         f"run={run_id} stage={args.stage_label} "
         f"pairs={len(selected)} units={selected_units} "
@@ -864,6 +875,10 @@ def build_parser() -> argparse.ArgumentParser:
         default="default",
     )
     run.add_argument("--repetitions", type=int, default=1)
+    run.add_argument(
+        "--repetition-limit", type=int,
+        help="Execute only this many of the frozen repetitions.",
+    )
     run.set_defaults(handler=run_stage)
     report = subparsers.add_parser("report")
     report.add_argument("--results-root", default=str(DEFAULT_RESULTS_ROOT))

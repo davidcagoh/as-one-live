@@ -133,12 +133,17 @@ class RepetitionTests(TestCase):
         self.assertEqual(
             units[1][3].name, "001-r02-game-1.json",
         )
+        limited = build_game_units(
+            [{"gameId": "game-1"}], 3, Path("results"), 1,
+        )
+        self.assertEqual(len(limited), 1)
 
     def test_config_hashes_role_prompts_and_repetitions(self) -> None:
         args = Namespace(
             workers=1,
             retries=3,
             repetitions=3,
+            repetition_limit=None,
             player_a_policy="mirror",
             player_b_policy="bridge",
             player_a_model=None,
