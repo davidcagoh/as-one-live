@@ -19,6 +19,10 @@ as_one/
 Root `run_game.py` and `batch_game.py` are compatibility wrappers. New
 code should import from `as_one`, not from the wrappers.
 
+The shared protocol is defined in
+[Cross-Policy Protocol](cross-policy-protocol.md). Claim status is
+defined in [Research Claim Register](research-claims.md).
+
 ## Game Boundary
 
 `Game` owns rules and state. It has no networking or model dependency.
