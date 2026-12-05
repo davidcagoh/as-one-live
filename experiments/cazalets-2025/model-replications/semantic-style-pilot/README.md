@@ -70,3 +70,7 @@ Cross-embedding analysis is under
 [`../../../analysis/semantic-dyads/`](../../../analysis/semantic-dyads/).
 Outcome and spend aggregation is under
 [`analysis/report.md`](analysis/report.md).
+
+The frozen promotion rule did not pass. C2 remains exploratory and
+weakened; see the
+[pilot decision](../../../../docs/evidence/2026-12-05-semantic-dyad-pilot-decision.md).

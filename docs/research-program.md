@@ -84,6 +84,8 @@ Implemented and evaluated:
 - Human-GPT-4o Cazalets sequences, pending extraction and validation
 - Identical DeepSeek-V4.1-Flash self-play on Cazalets first-word pairs
 - Exploratory MiniLM semantic trajectories
+- Cross-embedding semantic dyad analysis
+- Staged DeepSeek mirror/bridge pilot
 
 Not yet operationalized:
 
@@ -101,3 +103,5 @@ mirror/bridge pilot pass the registered gate.
 The frozen comparison design, exclusions, statistical procedure, and
 pilot budget are in
 [Semantic Dyad Preregistration](preregistration-semantic-dyad.md).
+The pilot did not meet the C2 promotion threshold; see
+[Semantic Dyad Pilot Decision](evidence/2026-12-05-semantic-dyad-pilot-decision.md).

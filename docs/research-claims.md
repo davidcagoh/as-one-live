@@ -33,7 +33,7 @@ state which factors were held fixed.
 
 ### C2: Convergence style depends on the dyad
 
-- **Status:** Exploratory. Do not cite as a finding yet.
+- **Status:** Exploratory and weakened. Do not cite as a finding yet.
 - **Claim:** Under the same 16-round game, dyad composition changes the
   semantic path to convergence. Human-human pairs tend to retain
   semantic separation until a late terminal match; human-GPT-4o and
@@ -47,7 +47,8 @@ state which factors were held fixed.
   rates, and cost. These are not combined into one semantic score.
 - **Current evidence:**
   [MiniLM exploratory analysis](../experiments/cazalets-2025/analysis/semantic-trajectories/findings.md)
-  and [cross-embedding sensitivity](evidence/2026-12-05-semantic-dyad-embedding-sensitivity.md).
+  [cross-embedding sensitivity](evidence/2026-12-05-semantic-dyad-embedding-sensitivity.md),
+  and the [pilot decision](evidence/2026-12-05-semantic-dyad-pilot-decision.md).
 - **Required controls:** Source-compatible Word2Vec and GloVe
   replication, MiniLM sign check, 16-round censoring, exact-match zero
   handling, OOV reporting, matched-length stratification, Cazalets
@@ -61,6 +62,9 @@ state which factors were held fixed.
   effect disappears after conditioning on match timing, exists only
   under identical self-play, reverses across both source embeddings, or
   has fewer than 16 analyzable matches in every pilot arm.
+- **Latest decision:** The mirror/bridge pilot passed operational and
+  long-game gates but failed the cross-embedding and arm-contrast
+  promotion rules. C2 is weakened, not promoted.
 
 ### C3: Explicit embedding-space policies can play As One viably
 
