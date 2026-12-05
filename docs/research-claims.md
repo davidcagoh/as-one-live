@@ -65,6 +65,10 @@ state which factors were held fixed.
 - **Latest decision:** The mirror/bridge pilot passed operational and
   long-game gates but failed the cross-embedding and arm-contrast
   promotion rules. C2 is weakened, not promoted.
+- **Trajectory-shape v2:** The proposed whole-path late-retention
+  endpoint failed its predeclared synthetic length-invariance gate.
+  No fresh LLM run was launched. See
+  [metric qualification](evidence/2026-12-05-trajectory-shape-metric-qualification.md).
 
 ### C3: Explicit embedding-space policies can play As One viably
 

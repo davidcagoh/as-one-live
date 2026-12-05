@@ -1,0 +1,10 @@
+measurement,value
+area_effect_noise_free,0.4375000000000001
+area_effect_noise,0.4381338495939676
+area_effect_range,0.09677384601885997
+area_length_correlation,-0.4650686259091447
+area_auc,0.99999
+largest_drop_auc,0.999907
+path_efficiency_auc,0.96505325
+paired_difference_sd,0.12453708235921317
+power_at_0_10,0.9999959745429707

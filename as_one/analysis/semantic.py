@@ -69,6 +69,63 @@ def nonterminal_mean_ratio(
     return float(nonterminal.mean() / values[0])
 
 
+def normalized_pre_match_curve(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+    points: int = 11,
+) -> np.ndarray | None:
+    """Return the matched game's start-to-last-nonmatch distance curve."""
+    values = zero_exact_match_distances(pairs, distances)
+    if len(values) < 4 or pairs[-1][0] != pairs[-1][1]:
+        return None
+    if values[0] <= 1e-12:
+        return None
+    return interpolate_trajectory(values[:-1] / values[0], points)
+
+
+def late_retention_area(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+    points: int = 11,
+) -> float | None:
+    """Integrate normalized separation over pre-match game progress."""
+    curve = normalized_pre_match_curve(pairs, distances, points)
+    if curve is None:
+        return None
+    return float(np.trapezoid(curve, dx=1 / (points - 1)))
+
+
+def largest_drop_share(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+) -> float | None:
+    """Return the largest positive drop's share of all positive drops."""
+    values = zero_exact_match_distances(pairs, distances)
+    if len(values) < 4 or pairs[-1][0] != pairs[-1][1]:
+        return None
+    drops = np.maximum(values[:-1] - values[1:], 0)
+    total = float(drops.sum())
+    if total <= 1e-12:
+        return None
+    return float(drops.max() / total)
+
+
+def path_efficiency(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+) -> float | None:
+    """Return net reduction divided by total variation."""
+    values = zero_exact_match_distances(pairs, distances)
+    if len(values) < 4 or values[0] <= 1e-12:
+        return None
+    normalized = values / values[0]
+    total_variation = float(np.abs(np.diff(normalized)).sum())
+    if total_variation <= 1e-12:
+        return None
+    net_reduction = abs(float(normalized[0] - normalized[-1]))
+    return net_reduction / total_variation
+
+
 def mirroring_distances(
     player_a: np.ndarray,
     player_b: np.ndarray,

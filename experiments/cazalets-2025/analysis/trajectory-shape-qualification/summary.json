@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "area_discrimination": true,
+    "area_effect_noise": true,
+    "area_effect_noise_free": true,
+    "area_length_bias": false,
+    "area_length_stable": true,
+    "largest_drop_discrimination": true,
+    "path_efficiency_discrimination": true,
+    "power_at_0_10": true
+  },
+  "measurements": {
+    "area_auc": 0.99999,
+    "area_effect_by_length": {
+      "16": 0.4659084196309804,
+      "4": 0.36913457361212043,
+      "8": 0.43220458168131193
+    },
+    "area_effect_noise": 0.4381338495939676,
+    "area_effect_noise_free": 0.4375000000000001,
+    "area_effect_range": 0.09677384601885997,
+    "area_length_correlation": -0.4650686259091447,
+    "largest_drop_auc": 0.999907,
+    "paired_difference_sd": 0.12453708235921317,
+    "path_efficiency_auc": 0.96505325,
+    "power_at_0_10": 0.9999959745429707
+  },
+  "qualified": false,
+  "samples_per_scenario": 2000,
+  "seed": 20251205,
+  "thresholds": {
+    "area_auc_min": 0.8,
+    "area_effect_noise_free_min": 0.2,
+    "area_effect_noise_min": 0.15,
+    "largest_drop_auc_min": 0.75,
+    "length_correlation_abs_max": 0.2,
+    "length_effect_range_max": 0.1,
+    "path_efficiency_auc_min": 0.75,
+    "power_at_0_10_min": 0.8
+  }
+}

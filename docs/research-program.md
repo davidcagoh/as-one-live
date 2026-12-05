@@ -105,3 +105,6 @@ pilot budget are in
 [Semantic Dyad Preregistration](preregistration-semantic-dyad.md).
 The pilot did not meet the C2 promotion threshold; see
 [Semantic Dyad Pilot Decision](evidence/2026-12-05-semantic-dyad-pilot-decision.md).
+The whole-path replacement endpoint then failed synthetic
+length-invariance qualification, so the planned v2 LLM run was stopped
+before allocation.

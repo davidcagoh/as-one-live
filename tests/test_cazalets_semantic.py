@@ -15,9 +15,13 @@ from as_one.analysis.cazalets_semantic import (
 )
 from as_one.analysis.semantic import (
     balancing_distances,
+    largest_drop_share,
+    late_retention_area,
     mirroring_distances,
     nonterminal_mean_ratio,
+    normalized_pre_match_curve,
     pair_distances,
+    path_efficiency,
     summarize_trajectory,
     terminal_collapse_fraction,
     zero_exact_match_distances,
@@ -203,6 +207,26 @@ class SemanticMetricTests(TestCase):
         self.assertIsNone(terminal_collapse_fraction(
             pairs, np.array([0.8, 0.7, 0.0]),
         ))
+
+    def test_whole_path_shape_metrics(self) -> None:
+        pairs = [("a", "b")] * 4 + [("same", "same")]
+        abrupt = np.array([1.0, 1.0, 1.0, 1.0, 0.0])
+        gradual = np.array([1.0, 0.75, 0.5, 0.25, 0.0])
+        self.assertEqual(
+            normalized_pre_match_curve(pairs, abrupt).shape, (11,),
+        )
+        self.assertGreater(
+            late_retention_area(pairs, abrupt),
+            late_retention_area(pairs, gradual),
+        )
+        self.assertGreater(
+            largest_drop_share(pairs, abrupt),
+            largest_drop_share(pairs, gradual),
+        )
+        self.assertAlmostEqual(path_efficiency(pairs, gradual), 1.0)
+
+        wandering = np.array([1.0, 0.4, 0.9, 0.3, 0.0])
+        self.assertLess(path_efficiency(pairs, wandering), 1.0)
 
     def test_model_sequence_prepends_starting_pair(self) -> None:
         with TemporaryDirectory() as directory:
