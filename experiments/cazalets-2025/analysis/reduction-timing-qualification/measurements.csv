@@ -1,0 +1,9 @@
+measurement,value
+effect_no_noise,0.9990171351977917
+effect_noise,0.8114997604309222
+effect_range,0.272779762132909
+late_length_correlation,0.16325346961548196
+uniform_length_correlation,0.7239938506086173
+null_mean,-0.002290307824898955
+auc,0.999911
+power,0.9960115372039862

@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "discrimination": true,
+    "effect_noise": true,
+    "effect_noise_free": true,
+    "late_length_bias": true,
+    "length_stable": false,
+    "null_center": true,
+    "power_at_0_10": true,
+    "uniform_length_bias": false
+  },
+  "measurements": {
+    "auc": 0.999911,
+    "effect_no_noise": 0.9990171351977917,
+    "effect_noise": 0.8114997604309222,
+    "effect_range": 0.272779762132909,
+    "effects_by_length": {
+      "16": 0.5411133791963669,
+      "4": 0.8138931413292759,
+      "8": 0.6940825081222989
+    },
+    "late_length_correlation": 0.16325346961548196,
+    "null_mean": -0.002290307824898955,
+    "power": 0.9960115372039862,
+    "uniform_length_correlation": 0.7239938506086173
+  },
+  "qualified": false,
+  "samples_per_scenario": 1000,
+  "seed": 20251205,
+  "shuffles_per_game": 200,
+  "thresholds": {
+    "auc_min": 0.8,
+    "effect_noise_free_min": 0.2,
+    "effect_noise_min": 0.15,
+    "length_correlation_abs_max": 0.2,
+    "length_effect_range_max": 0.1,
+    "null_center_abs_max": 0.05,
+    "power_at_0_10_min": 0.8
+  }
+}

@@ -24,6 +24,7 @@ as-one-dyads = "as_one.analysis.dyad_trajectories:main"
 as-one-pilot-pairs = "as_one.analysis.semantic_pilot:main"
 as-one-pilot-report = "as_one.analysis.pilot_report:main"
 as-one-shape-qualification = "as_one.analysis.trajectory_qualification:main"
+as-one-timing-qualification = "as_one.analysis.reduction_timing_qualification:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]

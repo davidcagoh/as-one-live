@@ -15,6 +15,7 @@ from as_one.analysis.cazalets_semantic import (
 )
 from as_one.analysis.semantic import (
     balancing_distances,
+    calibrated_timing_index,
     largest_drop_share,
     late_retention_area,
     mirroring_distances,
@@ -22,6 +23,7 @@ from as_one.analysis.semantic import (
     normalized_pre_match_curve,
     pair_distances,
     path_efficiency,
+    reduction_timing_index,
     summarize_trajectory,
     terminal_collapse_fraction,
     zero_exact_match_distances,
@@ -227,6 +229,16 @@ class SemanticMetricTests(TestCase):
 
         wandering = np.array([1.0, 0.4, 0.9, 0.3, 0.0])
         self.assertLess(path_efficiency(pairs, wandering), 1.0)
+
+    def test_reduction_timing_index_extremes_and_calibration(self) -> None:
+        pairs = [("a", "b")] * 4 + [("same", "same")]
+        late = np.array([1.0, 1.0, 1.0, 1.0, 0.0])
+        uniform = np.array([1.0, 0.75, 0.5, 0.25, 0.0])
+        self.assertAlmostEqual(reduction_timing_index(pairs, late), 1.0)
+        self.assertAlmostEqual(reduction_timing_index(pairs, uniform), 0.0)
+        self.assertAlmostEqual(
+            calibrated_timing_index(0.7, [0.2, 0.3, 0.4]), 0.4,
+        )
 
     def test_model_sequence_prepends_starting_pair(self) -> None:
         with TemporaryDirectory() as directory:

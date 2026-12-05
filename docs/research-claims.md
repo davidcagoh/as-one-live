@@ -69,6 +69,11 @@ state which factors were held fixed.
   endpoint failed its predeclared synthetic length-invariance gate.
   No fresh LLM run was launched. See
   [metric qualification](evidence/2026-12-05-trajectory-shape-metric-qualification.md).
+- **Reduction-timing v3:** The shuffle-calibrated timing index passed
+  discrimination, null-centering, and power checks but failed
+  cross-length stability. No pairs were allocated and no LLM calls were
+  made. See
+  [timing qualification](evidence/2026-12-05-reduction-timing-qualification.md).
 
 ### C3: Explicit embedding-space policies can play As One viably
 

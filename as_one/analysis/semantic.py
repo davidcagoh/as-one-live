@@ -126,6 +126,38 @@ def path_efficiency(
     return net_reduction / total_variation
 
 
+def reduction_timing_index(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+) -> float | None:
+    """Locate positive semantic reductions relative to uniform timing."""
+    values = zero_exact_match_distances(pairs, distances)
+    if len(values) < 4 or pairs[-1][0] != pairs[-1][1]:
+        return None
+    drops = np.maximum(values[:-1] - values[1:], 0)
+    total = float(drops.sum())
+    if total <= 1e-12:
+        return None
+    transitions = len(values) - 1
+    times = np.arange(1, transitions + 1) / transitions
+    centroid = float((times * drops).sum() / total)
+    uniform = (transitions + 1) / (2 * transitions)
+    return (centroid - uniform) / (1 - uniform)
+
+
+def calibrated_timing_index(
+    observed: float,
+    shuffled: list[float],
+) -> float:
+    """Subtract the within-game shuffled-timing baseline."""
+    finite = [
+        float(value) for value in shuffled if np.isfinite(float(value))
+    ]
+    if not finite:
+        raise ValueError("Shuffled timing sample cannot be empty")
+    return float(observed - np.median(finite))
+
+
 def mirroring_distances(
     player_a: np.ndarray,
     player_b: np.ndarray,
