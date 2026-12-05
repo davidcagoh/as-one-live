@@ -19,13 +19,17 @@ class LLMPlayer:
     def __init__(self, base_url: str, api_key: str, model: str,
                  extra_system: str = "", temperature: float = 0.0,
                  max_tokens: int = DEFAULT_MAX_TOKENS,
-                 reasoning_effort: str | None = None):
+                 reasoning_effort: str | None = None,
+                 role: str | None = None,
+                 policy: str = "default"):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.reasoning_effort = reasoning_effort
+        self.role = role
+        self.policy = policy
         self.system = DEFAULT_RULES
         self.call_history: list[dict] = []
         if extra_system:
@@ -37,7 +41,9 @@ class LLMPlayer:
             "model": self.model,
             "messages": [
                 {"role": "system", "content": self.system},
-                {"role": "user", "content": build_user_message(snapshot)},
+                {"role": "user", "content": build_user_message(
+                    snapshot, role=self.role, policy=self.policy,
+                )},
             ],
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,

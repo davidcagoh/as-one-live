@@ -57,9 +57,10 @@ before it can participate in the same spend report.
 
 ```text
 dataset JSON
-  -> manifest with dataset/config hashes
+  -> manifest with dataset/config/prompt hashes
   -> stable game ordering by SHA-256(gameId)
-  -> one atomic result JSON per game
+  -> repetition-expanded game units
+  -> one atomic result JSON per game and repetition
   -> per-game CSV
   -> summary JSON and Markdown report
 ```

@@ -1,13 +1,18 @@
 import io
 import json
+from argparse import Namespace
+from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
 from as_one.batch import (
     DEFAULT_DATASET,
+    build_batch_config,
+    build_game_units,
     build_summary,
     estimate_cost,
     load_dataset,
+    per_game_row,
     rank_games,
     result_is_complete,
     run_game_unit,
@@ -66,6 +71,7 @@ class GameUnitTests(TestCase):
             game_data,
             "test-run",
             1,
+            1,
             config,
             lambda: (FakePlayer("pet"), FakePlayer("pet")),
         )
@@ -103,12 +109,55 @@ class GameUnitTests(TestCase):
             game_data,
             "test-run",
             1,
+            2,
             config,
             lambda: (SequencePlayer(["dog", "pet"]), FakePlayer("pet")),
         )
         self.assertEqual(result["status"], "matched")
+        self.assertEqual(result["repetition"], 2)
         self.assertEqual(result["usage"]["calls"], 3)
         self.assertEqual(result["calls"][0]["validation_error"], "already used")
+
+
+class RepetitionTests(TestCase):
+    def test_expands_each_pair_into_checkpointed_repetitions(self) -> None:
+        units = build_game_units(
+            [{"gameId": "game-1"}, {"gameId": "game-2"}],
+            2,
+            Path("results"),
+        )
+        self.assertEqual(
+            [(rank, repetition) for rank, repetition, _, _ in units],
+            [(1, 1), (1, 2), (2, 1), (2, 2)],
+        )
+        self.assertEqual(
+            units[1][3].name, "001-r02-game-1.json",
+        )
+
+    def test_config_hashes_role_prompts_and_repetitions(self) -> None:
+        args = Namespace(
+            workers=1,
+            retries=3,
+            repetitions=3,
+            player_a_policy="mirror",
+            player_b_policy="bridge",
+            player_a_model=None,
+            player_b_model=None,
+            model="deepseek-v4.1-flash",
+            base_url="https://ollama.com/v1",
+            temperature=1.0,
+            rounds=16,
+            max_tokens=2048,
+            reasoning_effort="none",
+            invalid_retries=3,
+        )
+        config = build_batch_config(args)
+        self.assertEqual(config["repetitions"], 3)
+        self.assertEqual(config["player_a"]["policy"], "mirror")
+        self.assertEqual(config["player_b"]["policy"], "bridge")
+        self.assertEqual(
+            set(config["role_prompt_sha256"]), {"mirror", "bridge"},
+        )
 
 
 class PromptTests(TestCase):
@@ -119,6 +168,22 @@ class PromptTests(TestCase):
             "retry_hint": "Choose a different new word.",
         })
         self.assertTrue(message.endswith("Choose a different new word."))
+
+    def test_role_prompts_expose_own_and_partner_words(self) -> None:
+        snapshot = {
+            "words_in_play": ("dog", "cat"),
+            "used": ["dog", "cat"],
+        }
+        mirror = build_user_message(
+            snapshot, role="A", policy="mirror",
+        )
+        bridge = build_user_message(
+            snapshot, role="B", policy="bridge",
+        )
+        self.assertIn('Your current word is "dog"', mirror)
+        self.assertIn('partner\'s current word is "cat"', mirror)
+        self.assertIn('Your current word is "cat"', bridge)
+        self.assertIn('partner\'s current word is "dog"', bridge)
 
 
 class LLMUsageTests(TestCase):
@@ -165,3 +230,16 @@ class ReportTests(TestCase):
             "status": "draw",
             "usage": {},
         }))
+
+    def test_old_result_config_remains_reportable(self) -> None:
+        row = per_game_row({
+            "selection_rank": 1,
+            "game_id": "game-1",
+            "starting_pair": ["dog", "cat"],
+            "status": "matched",
+            "played_rounds": 1,
+            "usage": {},
+            "config": {"model": "old-model", "system_prompt_variant": "identical"},
+        })
+        self.assertEqual(row["player_a_model"], "old-model")
+        self.assertEqual(row["repetition"], 1)

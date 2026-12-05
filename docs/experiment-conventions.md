@@ -31,12 +31,18 @@ decoding, prompt family, round policy, or validity policy changes.
 
 Each run directory contains:
 
-- `manifest.json`: dataset hash, player configuration, selection order
+- `manifest.json`: dataset hash, exact role models/policies/prompt hashes,
+  repetition count, and selection order
 - `run.log`: chronological stage progress
-- `results/*.json`: one atomic checkpoint per game
+- `results/*.json`: one atomic checkpoint per game and stochastic
+  repetition
 - `summary.json`: aggregate machine-readable results
 - `per_game.csv`: analysis-ready game-level table
 - `report.md`: human-readable report
+
+Checkpoint names include the stable selection rank, repetition, and
+source `gameId`. The manifest's dataset/config hashes, prompt hashes,
+and repetition count all participate in run identity.
 
 ## Stage Gates
 

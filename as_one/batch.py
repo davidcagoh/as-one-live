@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
-from as_one import Game, is_valid_word
+from as_one import DEFAULT_RULES, Game, is_valid_word
 from as_one.config import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
@@ -28,6 +28,7 @@ from as_one.config import (
     resolve_api_key,
 )
 from as_one.players import DEFAULT_MAX_TOKENS, LLMPlayer
+from as_one.players.prompts import ROLE_PROMPTS
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = (
@@ -229,7 +230,8 @@ def call_valid_word(player: TrackingPlayer, snapshot: dict, sink: list[dict],
 
 
 def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
-                  config: dict, player_factory: PlayerFactory) -> dict:
+                  repetition: int, config: dict,
+                  player_factory: PlayerFactory) -> dict:
     starting_pair = normalized_pair(game_data)
     game = Game(starting_pair=starting_pair,
                 round_cap=int(config["rounds"]))
@@ -274,6 +276,7 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         "schema_version": 1,
         "run_id": run_id,
         "selection_rank": selection_rank,
+        "repetition": repetition,
         "created_at": utc_now(),
         "game_id": game_data["gameId"],
         "source_status": game_data.get("status"),
@@ -315,21 +318,28 @@ def read_result(path: Path) -> dict | None:
 
 def build_player_factory(config: dict, api_key: str) -> PlayerFactory:
     def factory() -> tuple[TrackingPlayer, TrackingPlayer]:
-        options = {
-            "base_url": config["base_url"],
-            "api_key": api_key,
-            "model": config["model"],
-            "temperature": float(config["temperature"]),
-            "max_tokens": int(config["max_tokens"]),
-            "reasoning_effort": config["reasoning_effort"],
-        }
-        return LLMPlayer(**options), LLMPlayer(**options)
+        def player(role: str) -> LLMPlayer:
+            role_config = config[f"player_{role.lower()}"]
+            return LLMPlayer(
+                base_url=config["base_url"],
+                api_key=api_key,
+                model=role_config["model"],
+                temperature=float(config["temperature"]),
+                max_tokens=int(config["max_tokens"]),
+                reasoning_effort=config["reasoning_effort"],
+                role=role,
+                policy=role_config["policy"],
+            )
+        return player("A"), player("B")
 
     return factory
 
 
 def build_run_id(dataset_hash: str, config: dict) -> str:
-    model = "".join(char if char.isalnum() else "-" for char in config["model"])
+    model = "".join(
+        char if char.isalnum() else "-"
+        for char in config["player_a"]["model"]
+    )
     config_hash = hashlib.sha256(
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:8]
@@ -379,9 +389,70 @@ class StageContext:
     factory: PlayerFactory
     results_dir: Path
     log_path: Path
-    pending_jobs: list[tuple[int, dict, Path]]
+    pending_jobs: list[tuple[int, int, dict, Path]]
     completed_cost: float
     selected_count: int
+
+
+def build_batch_config(args: argparse.Namespace) -> dict:
+    """Validate and freeze the exact player and run configuration."""
+    if args.workers < 1 or args.retries < 1:
+        raise ValueError("workers and retries must be positive")
+    if args.repetitions < 1:
+        raise ValueError("repetitions must be positive")
+    if args.player_a_policy not in {"default", *ROLE_PROMPTS}:
+        raise ValueError(f"Unknown player policy: {args.player_a_policy}")
+    if args.player_b_policy not in {"default", *ROLE_PROMPTS}:
+        raise ValueError(f"Unknown player policy: {args.player_b_policy}")
+    player_a_model = args.player_a_model or args.model
+    player_b_model = args.player_b_model or args.model
+    return {
+        "base_url": args.base_url,
+        "player_a": {
+            "model": player_a_model,
+            "policy": args.player_a_policy,
+        },
+        "player_b": {
+            "model": player_b_model,
+            "policy": args.player_b_policy,
+        },
+        "temperature": args.temperature,
+        "rounds": args.rounds,
+        "max_tokens": args.max_tokens,
+        "reasoning_effort": args.reasoning_effort,
+        "retries": args.retries,
+        "invalid_retries": args.invalid_retries,
+        "repetitions": args.repetitions,
+        "system_prompt_variant": (
+            f"{args.player_a_policy}/{args.player_b_policy}"
+        ),
+        "base_system_prompt_sha256": hashlib.sha256(
+            DEFAULT_RULES.encode()
+        ).hexdigest(),
+        "role_prompt_sha256": {
+            policy: hashlib.sha256(text.encode()).hexdigest()
+            for policy, text in ROLE_PROMPTS.items()
+            if policy in {args.player_a_policy, args.player_b_policy}
+        },
+    }
+
+
+def build_game_units(
+    games: list[dict], repetitions: int, results_dir: Path,
+) -> list[tuple[int, int, dict, Path]]:
+    """Expand starting pairs into checkpointed stochastic game units."""
+    return [
+        (
+            rank,
+            repetition,
+            game,
+            results_dir / (
+                f"{rank:03d}-r{repetition:02d}-{game['gameId']}.json"
+            ),
+        )
+        for rank, game in enumerate(games, start=1)
+        for repetition in range(1, repetitions + 1)
+    ]
 
 
 def prepare_stage(args: argparse.Namespace) -> StageContext:
@@ -389,21 +460,9 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     _, games = load_dataset(dataset_path)
     ranked = rank_games(games)
     selected = ranked[:args.limit]
-    if args.workers < 1 or args.retries < 1:
-        raise ValueError("workers and retries must be positive")
     load_env_file(ROOT / ".env")
     api_key = resolve_api_key(args.api_key, args.base_url)
-    config = {
-        "base_url": args.base_url,
-        "model": args.model,
-        "temperature": args.temperature,
-        "rounds": args.rounds,
-        "max_tokens": args.max_tokens,
-        "reasoning_effort": args.reasoning_effort,
-        "retries": args.retries,
-        "invalid_retries": args.invalid_retries,
-        "system_prompt_variant": "identical",
-    }
+    config = build_batch_config(args)
     dataset_hash = sha256_file(dataset_path)
     run_id = args.run_id or build_run_id(dataset_hash, config)
     run_dir = Path(args.results_root).resolve() / run_id
@@ -415,23 +474,27 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     log_path = run_dir / "run.log"
     write_log(
         log_path,
-        f"stage={args.stage_label} selected={len(selected)} "
+        f"stage={args.stage_label} pairs={len(selected)} "
+        f"repetitions={args.repetitions} "
         f"dataset={len(games)} workers={args.workers}",
     )
-    pending_jobs: list[tuple[int, dict, Path]] = []
+    pending_jobs: list[tuple[int, int, dict, Path]] = []
     completed_cost = 0.0
-    for rank, game in enumerate(selected, start=1):
-        path = results_dir / f"{rank:03d}-{game['gameId']}.json"
+    for rank, repetition, game, path in build_game_units(
+        selected, args.repetitions, results_dir,
+    ):
         existing = read_result(path) if path.exists() else None
         if existing and result_is_complete(existing):
             completed_cost += float(
                 existing["usage"].get("estimated_cost_usd") or 0
             )
         else:
-            pending_jobs.append((rank, game, path))
+            pending_jobs.append((rank, repetition, game, path))
+    selected_units = len(selected) * args.repetitions
     print(
         f"run={run_id} stage={args.stage_label} "
-        f"selected={len(selected)} pending={len(pending_jobs)}"
+        f"pairs={len(selected)} units={selected_units} "
+        f"pending={len(pending_jobs)}"
     )
     return StageContext(
         run_id=run_id,
@@ -441,7 +504,7 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
         log_path=log_path,
         pending_jobs=pending_jobs,
         completed_cost=completed_cost,
-        selected_count=len(selected),
+        selected_count=selected_units,
     )
 
 
@@ -449,18 +512,18 @@ def execute_stage(context: StageContext, args: argparse.Namespace) -> None:
     completed_cost = context.completed_cost
     factory = context.factory
     iterator = iter(context.pending_jobs)
-    futures: dict[Future, tuple[int, dict, Path]] = {}
+    futures: dict[Future, tuple[int, int, dict, Path]] = {}
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         def submit_next() -> bool:
             try:
-                rank, game, path = next(iterator)
+                rank, repetition, game, path = next(iterator)
             except StopIteration:
                 return False
             future = executor.submit(
                 run_game_unit, game, context.run_id, rank,
-                context.config, factory,
+                repetition, context.config, factory,
             )
-            futures[future] = (rank, game, path)
+            futures[future] = (rank, repetition, game, path)
             return True
 
         for _ in range(args.workers):
@@ -468,19 +531,20 @@ def execute_stage(context: StageContext, args: argparse.Namespace) -> None:
         while futures:
             done, _ = wait(futures, return_when=FIRST_COMPLETED)
             for future in done:
-                rank, game, path = futures.pop(future)
+                rank, repetition, game, path = futures.pop(future)
                 result = future.result()
                 atomic_write_json(path, result)
                 completed_cost += result["usage"]["estimated_cost_usd"]
                 write_log(
                     context.log_path,
                     f"game={game['gameId']} rank={rank} "
+                    f"repetition={repetition} "
                     f"status={result['status']} "
                     f"rounds={result['played_rounds']} "
                     f"cost={result['usage']['estimated_cost_usd']:.8f}",
                 )
                 print(
-                    f"[{rank}/{context.selected_count}] {game['gameId']} "
+                    f"[{rank}/r{repetition}] {game['gameId']} "
                     f"{result['status']} rounds={result['played_rounds']} "
                     f"cost=${result['usage']['estimated_cost_usd']:.6f}"
                 )
@@ -564,6 +628,20 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         "latency_ms_median": statistics.median(latencies) if latencies else None,
         "latency_ms_p95": percentile(latencies, 0.95),
         "usage": usage,
+        "repetitions": len({
+            int(result.get("repetition") or 1) for result in complete
+        }),
+        "per_repetition": {
+            str(repetition): summarize_calls([
+                call
+                for result in complete
+                if int(result.get("repetition") or 1) == repetition
+                for call in result.get("calls", [])
+            ])
+            for repetition in sorted({
+                int(result.get("repetition") or 1) for result in complete
+            })
+        },
         "per_player": {
             player: summarize_calls([
                 call for call in calls if call.get("player") == player
@@ -583,10 +661,21 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
 
 def per_game_row(result: dict) -> dict:
     usage = result["usage"]
+    config = result["config"]
+    player_a = config.get("player_a", {
+        "model": config.get("model", ""),
+        "policy": config.get("system_prompt_variant", "identical"),
+    })
+    player_b = config.get("player_b", player_a)
     return {
         "selection_rank": result["selection_rank"],
+        "repetition": result.get("repetition", 1),
         "game_id": result["game_id"],
         "starting_pair": "|".join(result["starting_pair"]),
+        "player_a_model": player_a["model"],
+        "player_a_policy": player_a["policy"],
+        "player_b_model": player_b["model"],
+        "player_b_policy": player_b["policy"],
         "source_status": result.get("source_status"),
         "source_rounds": result.get("source_round_count"),
         "model_status": result["status"],
@@ -611,6 +700,37 @@ def top_cost_games(results: list[dict]) -> list[dict]:
         key=lambda result: result["usage"].get("estimated_cost_usd", 0),
         reverse=True,
     )[:5]
+
+
+def spend_lines(summary: dict) -> list[str]:
+    lines = [
+        "## Player spend",
+        "",
+        "| Player | Calls | Prompt | Cached | Completion | Cost |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for player in ("A", "B"):
+        usage = summary["per_player"][player]
+        lines.append(
+            f"| {player} | {usage['calls']} | "
+            f"{usage['prompt_tokens']:,} | {usage['cached_tokens']:,} | "
+            f"{usage['completion_tokens']:,} | "
+            f"${usage['estimated_cost_usd']:.6f} |"
+        )
+    lines.extend([
+        "",
+        "## Repetition spend",
+        "",
+        "| Repetition | Calls | Tokens | Cost |",
+        "|---|---:|---:|---:|",
+    ])
+    for repetition, usage in summary["per_repetition"].items():
+        lines.append(
+            f"| {repetition} | {usage['calls']} | "
+            f"{usage['total_tokens']:,} | "
+            f"${usage['estimated_cost_usd']:.6f} |"
+        )
+    return lines
 
 
 def report_lines(summary: dict, results: list[dict]) -> list[str]:
@@ -656,20 +776,8 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
         f"| Mean latency | {summary['latency_ms_mean']:.1f} ms |",
         f"| p95 latency | {summary['latency_ms_p95']:.1f} ms |",
         "",
-        "## Player spend",
-        "",
-        "| Player | Calls | Prompt | Cached | Completion | Cost |",
-        "|---|---:|---:|---:|---:|---:|",
     ]
-    for player in ("A", "B"):
-        player_usage = summary["per_player"][player]
-        lines.append(
-            f"| {player} | {player_usage['calls']} | "
-            f"{player_usage['prompt_tokens']:,} | "
-            f"{player_usage['cached_tokens']:,} | "
-            f"{player_usage['completion_tokens']:,} | "
-            f"${player_usage['estimated_cost_usd']:.6f} |"
-        )
+    lines.extend(spend_lines(summary))
     lines.extend([
         "",
         "## Highest-cost games",
@@ -745,6 +853,17 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--base-url", default=DEFAULT_BASE_URL)
     run.add_argument("--api-key")
     run.add_argument("--model", default=DEFAULT_MODEL)
+    run.add_argument("--player-a-model")
+    run.add_argument("--player-b-model")
+    run.add_argument(
+        "--player-a-policy", choices=["default", *ROLE_PROMPTS],
+        default="default",
+    )
+    run.add_argument(
+        "--player-b-policy", choices=["default", *ROLE_PROMPTS],
+        default="default",
+    )
+    run.add_argument("--repetitions", type=int, default=1)
     run.set_defaults(handler=run_stage)
     report = subparsers.add_parser("report")
     report.add_argument("--results-root", default=str(DEFAULT_RESULTS_ROOT))
