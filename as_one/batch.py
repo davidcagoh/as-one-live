@@ -1,0 +1,764 @@
+#!/usr/bin/env python3
+"""Run and report the Cazalets first-word-pair replication."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import statistics
+import tempfile
+import time
+import urllib.error
+from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Protocol
+
+from as_one import Game, is_valid_word
+from as_one.config import (
+    DEFAULT_BASE_URL,
+    DEFAULT_MODEL,
+    load_env_file,
+    resolve_api_key,
+)
+from as_one.players import DEFAULT_MAX_TOKENS, LLMPlayer
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DATASET = (
+    ROOT / "experiments/cazalets-2025/human-baseline/data/"
+    "human-first-word-pairs.json"
+)
+DEFAULT_RESULTS_ROOT = (
+    ROOT / "experiments/cazalets-2025/model-replications/"
+    "deepseek-v4.1-flash-r16-t1-reasoning-none/runs"
+)
+INPUT_PRICE_PER_M = 0.30
+CACHED_PRICE_PER_M = 0.006
+OUTPUT_PRICE_PER_M = 1.20
+PRICING_NOTE = (
+    "Cost uses Ollama Cloud list prices: "
+    f"${INPUT_PRICE_PER_M:.3f}/M input, "
+    f"${CACHED_PRICE_PER_M:.3f}/M cached input, "
+    f"${OUTPUT_PRICE_PER_M:.2f}/M output."
+)
+RETRYABLE_ERRORS = (
+    RuntimeError,
+    urllib.error.URLError,
+    TimeoutError,
+    KeyError,
+    IndexError,
+    ValueError,
+)
+
+
+class TrackingPlayer(Protocol):
+    call_history: list[dict]
+
+    def __call__(self, snapshot: dict) -> str | None: ...
+
+
+PlayerFactory = Callable[[], tuple[TrackingPlayer, TrackingPlayer]]
+
+
+def utc_now() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_dataset(path: Path) -> tuple[dict, list[dict]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    pairs = data.get("pairs") if isinstance(data, dict) else None
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError(f"{path} does not contain a non-empty pairs list")
+    required = {"gameId", "player1_first", "player2_first", "roundCount"}
+    for game in pairs:
+        if not required.issubset(game):
+            missing = sorted(required - set(game))
+            raise ValueError(f"Dataset game missing {missing}: {game}")
+    return data, pairs
+
+
+def rank_games(games: list[dict]) -> list[dict]:
+    return sorted(
+        games,
+        key=lambda game: hashlib.sha256(game["gameId"].encode()).hexdigest(),
+    )
+
+
+def normalized_pair(game: dict) -> tuple[str, str]:
+    return (
+        game["player1_first"].strip().lower(),
+        game["player2_first"].strip().lower(),
+    )
+
+
+def estimate_cost(prompt_tokens: int, cached_tokens: int,
+                  completion_tokens: int) -> float:
+    cached = min(max(cached_tokens, 0), max(prompt_tokens, 0))
+    uncached = max(prompt_tokens - cached, 0)
+    return (
+        uncached * INPUT_PRICE_PER_M
+        + cached * CACHED_PRICE_PER_M
+        + max(completion_tokens, 0) * OUTPUT_PRICE_PER_M
+    ) / 1_000_000
+
+
+def percentile(values: list[float], quantile: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    index = round((len(ordered) - 1) * quantile)
+    return ordered[index]
+
+
+def atomic_write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as target:
+            json.dump(data, target, indent=2, sort_keys=True)
+            target.write("\n")
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except OSError:
+            pass
+        raise
+
+
+def summarize_calls(calls: list[dict]) -> dict:
+    prompt = sum(int(call.get("prompt_tokens") or 0) for call in calls)
+    cached = sum(int(call.get("cached_tokens") or 0) for call in calls)
+    completion = sum(int(call.get("completion_tokens") or 0) for call in calls)
+    latencies = [
+        float(call["latency_ms"])
+        for call in calls
+        if call.get("latency_ms") is not None
+    ]
+    return {
+        "calls": len(calls),
+        "usage_present_calls": sum(bool(c.get("usage_present")) for c in calls),
+        "error_calls": sum(bool(c.get("error")) for c in calls),
+        "prompt_tokens": prompt,
+        "cached_tokens": cached,
+        "completion_tokens": completion,
+        "total_tokens": prompt + completion,
+        "estimated_cost_usd": estimate_cost(prompt, cached, completion),
+        "latency_ms_mean": statistics.mean(latencies) if latencies else None,
+        "latency_ms_p95": percentile(latencies, 0.95),
+    }
+
+
+def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
+                   player_name: str, round_number: int,
+                   retries: int) -> str | None:
+    for attempt in range(1, retries + 1):
+        history_start = len(player.call_history)
+        try:
+            word = player(snapshot)
+        except RETRYABLE_ERRORS:
+            new_calls = player.call_history[history_start:]
+            for call in new_calls:
+                call.update(
+                    player=player_name,
+                    round=round_number,
+                    transport_attempt=attempt,
+                )
+            sink.extend(new_calls)
+            if attempt == retries:
+                raise
+            time.sleep(min(2 ** (attempt - 1), 4))
+            continue
+        new_calls = player.call_history[history_start:]
+        if not new_calls:
+            raise RuntimeError(f"{player_name} did not record call usage")
+        for call in new_calls:
+            call.update(
+                player=player_name,
+                round=round_number,
+                transport_attempt=attempt,
+            )
+        sink.extend(new_calls)
+        return word
+    raise RuntimeError(f"{player_name} exhausted retries")
+
+
+def call_valid_word(player: TrackingPlayer, snapshot: dict, sink: list[dict],
+                    player_name: str, round_number: int, used: set[str],
+                    retries: int, invalid_retries: int) -> str | None:
+    current_snapshot = dict(snapshot)
+    for invalid_attempt in range(1, invalid_retries + 1):
+        word = call_transport(
+            player, current_snapshot, sink, player_name,
+            round_number, retries,
+        )
+        last_call = player.call_history[-1]
+        last_call["invalid_attempt"] = invalid_attempt
+        if is_valid_word(word, used):
+            return word
+        reason = "already used" if word in used else "empty or unparseable"
+        last_call["validation_error"] = reason
+        if invalid_attempt == invalid_retries:
+            raise RuntimeError(
+                f"{player_name} returned an invalid word "
+                f"{invalid_retries} times: {reason}"
+            )
+        preview = word or "(empty response)"
+        current_snapshot = {
+            **snapshot,
+            "retry_hint": (
+                f"Your previous answer {preview!r} was invalid because "
+                f"it was {reason}. Choose a different new word."
+            ),
+        }
+    raise RuntimeError(f"{player_name} exhausted invalid-word retries")
+
+
+def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
+                  config: dict, player_factory: PlayerFactory) -> dict:
+    starting_pair = normalized_pair(game_data)
+    game = Game(starting_pair=starting_pair,
+                round_cap=int(config["rounds"]))
+    player_a, player_b = player_factory()
+    calls: list[dict] = []
+    rounds: list[dict] = []
+    error: str | None = None
+    try:
+        while not game.matched and game.played_rounds < game.round_cap:
+            round_number = game.played_rounds + 1
+            snapshot = game.snapshot()
+            a_word = call_valid_word(
+                player_a, snapshot, calls, "A", round_number,
+                game.used_set, int(config["retries"]),
+                int(config["invalid_retries"]),
+            )
+            b_word = call_valid_word(
+                player_b, snapshot, calls, "B", round_number,
+                game.used_set, int(config["retries"]),
+                int(config["invalid_retries"]),
+            )
+            played = game.record_round(a_word, b_word)
+            rounds.append({
+                "round": played.number,
+                "a_word": played.a_word,
+                "b_word": played.b_word,
+                "a_valid": played.a_valid,
+                "b_valid": played.b_valid,
+                "matched": played.matched,
+            })
+    except Exception as exc:  # noqa: BLE001 - error records are checkpoints
+        error = f"{type(exc).__name__}: {exc}"
+
+    if error:
+        status = "error"
+    elif game.matched:
+        status = "matched"
+    else:
+        status = "draw"
+    usage = summarize_calls(calls)
+    return {
+        "schema_version": 1,
+        "run_id": run_id,
+        "selection_rank": selection_rank,
+        "created_at": utc_now(),
+        "game_id": game_data["gameId"],
+        "source_status": game_data.get("status"),
+        "source_round_count": game_data.get("roundCount"),
+        "starting_pair_original": [
+            game_data["player1_first"],
+            game_data["player2_first"],
+        ],
+        "starting_pair": list(starting_pair),
+        "config": config,
+        "status": status,
+        "matched_word": game.log[-1].a_word if game.matched else None,
+        "played_rounds": game.played_rounds,
+        "rounds": rounds,
+        "calls": calls,
+        "usage": usage,
+        "error": error,
+        "board_markdown": game.to_markdown(
+            f"Live As One game: {starting_pair[0]} vs {starting_pair[1]}"
+        ),
+    }
+
+
+def result_is_complete(result: dict) -> bool:
+    return (
+        result.get("schema_version") == 1
+        and result.get("status") in {"matched", "draw"}
+        and isinstance(result.get("usage"), dict)
+    )
+
+
+def read_result(path: Path) -> dict | None:
+    try:
+        result = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return result if isinstance(result, dict) else None
+
+
+def build_player_factory(config: dict, api_key: str) -> PlayerFactory:
+    def factory() -> tuple[TrackingPlayer, TrackingPlayer]:
+        options = {
+            "base_url": config["base_url"],
+            "api_key": api_key,
+            "model": config["model"],
+            "temperature": float(config["temperature"]),
+            "max_tokens": int(config["max_tokens"]),
+            "reasoning_effort": config["reasoning_effort"],
+        }
+        return LLMPlayer(**options), LLMPlayer(**options)
+
+    return factory
+
+
+def build_run_id(dataset_hash: str, config: dict) -> str:
+    model = "".join(char if char.isalnum() else "-" for char in config["model"])
+    config_hash = hashlib.sha256(
+        json.dumps(config, sort_keys=True).encode()
+    ).hexdigest()[:8]
+    return (
+        f"cazalets-{model}-r{config['rounds']}-t{config['temperature']}-"
+        f"{dataset_hash[:8]}-{config_hash}"
+    )
+
+
+def write_log(path: Path, message: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as log:
+        log.write(f"{utc_now()} {message}\n")
+
+
+def prepare_manifest(run_dir: Path, run_id: str, dataset_path: Path,
+                     dataset_hash: str, games: list[dict],
+                     ranked: list[dict], config: dict) -> None:
+    manifest_path = run_dir / "manifest.json"
+    manifest = {
+        "schema_version": 1,
+        "run_id": run_id,
+        "created_at": utc_now(),
+        "dataset": {
+            "path": str(dataset_path.relative_to(ROOT)),
+            "sha256": dataset_hash,
+            "count": len(games),
+        },
+        "config": config,
+        "selection_rule": "SHA-256(gameId), ascending; stage is a prefix",
+        "ranked_game_ids": [game["gameId"] for game in ranked],
+    }
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if existing.get("dataset") != manifest["dataset"]:
+            raise RuntimeError("Dataset changed; use a fresh run id")
+        if existing.get("config") != manifest["config"]:
+            raise RuntimeError("Configuration changed; use a fresh run id")
+        return
+    atomic_write_json(manifest_path, manifest)
+
+
+@dataclass
+class StageContext:
+    run_id: str
+    config: dict
+    factory: PlayerFactory
+    results_dir: Path
+    log_path: Path
+    pending_jobs: list[tuple[int, dict, Path]]
+    completed_cost: float
+    selected_count: int
+
+
+def prepare_stage(args: argparse.Namespace) -> StageContext:
+    dataset_path = Path(args.pairs_file).resolve()
+    _, games = load_dataset(dataset_path)
+    ranked = rank_games(games)
+    selected = ranked[:args.limit]
+    if args.workers < 1 or args.retries < 1:
+        raise ValueError("workers and retries must be positive")
+    load_env_file(ROOT / ".env")
+    api_key = resolve_api_key(args.api_key, args.base_url)
+    config = {
+        "base_url": args.base_url,
+        "model": args.model,
+        "temperature": args.temperature,
+        "rounds": args.rounds,
+        "max_tokens": args.max_tokens,
+        "reasoning_effort": args.reasoning_effort,
+        "retries": args.retries,
+        "invalid_retries": args.invalid_retries,
+        "system_prompt_variant": "identical",
+    }
+    dataset_hash = sha256_file(dataset_path)
+    run_id = args.run_id or build_run_id(dataset_hash, config)
+    run_dir = Path(args.results_root).resolve() / run_id
+    prepare_manifest(
+        run_dir, run_id, dataset_path, dataset_hash, games, ranked, config
+    )
+    results_dir = run_dir / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    log_path = run_dir / "run.log"
+    write_log(
+        log_path,
+        f"stage={args.stage_label} selected={len(selected)} "
+        f"dataset={len(games)} workers={args.workers}",
+    )
+    pending_jobs: list[tuple[int, dict, Path]] = []
+    completed_cost = 0.0
+    for rank, game in enumerate(selected, start=1):
+        path = results_dir / f"{rank:03d}-{game['gameId']}.json"
+        existing = read_result(path) if path.exists() else None
+        if existing and result_is_complete(existing):
+            completed_cost += float(
+                existing["usage"].get("estimated_cost_usd") or 0
+            )
+        else:
+            pending_jobs.append((rank, game, path))
+    print(
+        f"run={run_id} stage={args.stage_label} "
+        f"selected={len(selected)} pending={len(pending_jobs)}"
+    )
+    return StageContext(
+        run_id=run_id,
+        config=config,
+        factory=build_player_factory(config, api_key),
+        results_dir=results_dir,
+        log_path=log_path,
+        pending_jobs=pending_jobs,
+        completed_cost=completed_cost,
+        selected_count=len(selected),
+    )
+
+
+def execute_stage(context: StageContext, args: argparse.Namespace) -> None:
+    completed_cost = context.completed_cost
+    factory = context.factory
+    iterator = iter(context.pending_jobs)
+    futures: dict[Future, tuple[int, dict, Path]] = {}
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        def submit_next() -> bool:
+            try:
+                rank, game, path = next(iterator)
+            except StopIteration:
+                return False
+            future = executor.submit(
+                run_game_unit, game, context.run_id, rank,
+                context.config, factory,
+            )
+            futures[future] = (rank, game, path)
+            return True
+
+        for _ in range(args.workers):
+            submit_next()
+        while futures:
+            done, _ = wait(futures, return_when=FIRST_COMPLETED)
+            for future in done:
+                rank, game, path = futures.pop(future)
+                result = future.result()
+                atomic_write_json(path, result)
+                completed_cost += result["usage"]["estimated_cost_usd"]
+                write_log(
+                    context.log_path,
+                    f"game={game['gameId']} rank={rank} "
+                    f"status={result['status']} "
+                    f"rounds={result['played_rounds']} "
+                    f"cost={result['usage']['estimated_cost_usd']:.8f}",
+                )
+                print(
+                    f"[{rank}/{context.selected_count}] {game['gameId']} "
+                    f"{result['status']} rounds={result['played_rounds']} "
+                    f"cost=${result['usage']['estimated_cost_usd']:.6f}"
+                )
+                if completed_cost > args.max_estimated_cost_usd:
+                    raise RuntimeError(
+                        f"Estimated spend ${completed_cost:.4f} exceeded "
+                        f"${args.max_estimated_cost_usd:.2f}"
+                    )
+                submit_next()
+    write_log(context.log_path, f"stage={args.stage_label} complete")
+    print(f"Results: {context.results_dir}")
+
+
+def run_stage(args: argparse.Namespace) -> None:
+    context = prepare_stage(args)
+    execute_stage(context, args)
+
+
+def load_run_results(run_dir: Path, limit: int | None) -> list[dict]:
+    results = []
+    for path in sorted((run_dir / "results").glob("*.json")):
+        result = read_result(path)
+        if result is None:
+            continue
+        if limit is None or int(result.get("selection_rank", 0)) <= limit:
+            results.append(result)
+    return results
+
+
+def human_baseline(results: list[dict]) -> dict:
+    source_games = len(results)
+    source_won = sum(r.get("source_status") == "won" for r in results)
+    source_in_progress = sum(
+        r.get("source_status") == "in_progress" for r in results
+    )
+    source_won_at_16 = sum(
+        r.get("source_status") == "won"
+        and int(r.get("source_round_count") or 0) <= 16
+        for r in results
+    )
+    return {
+        "games": source_games,
+        "won": source_won,
+        "in_progress": source_in_progress,
+        "won_at_cap_16": source_won_at_16,
+        "won_rate_raw": source_won / source_games if source_games else None,
+        "won_rate_at_cap_16": (
+            source_won_at_16 / source_games if source_games else None
+        ),
+    }
+
+
+def build_summary(run_id: str, results: list[dict]) -> dict:
+    complete = [r for r in results if result_is_complete(r)]
+    errors = [r for r in results if r.get("status") == "error"]
+    calls = [
+        call for result in complete for call in result.get("calls", [])
+    ]
+    usage = summarize_calls(calls)
+    rounds = [int(r["played_rounds"]) for r in complete]
+    latencies = [
+        float(call["latency_ms"])
+        for call in calls
+        if call.get("latency_ms") is not None and not call.get("error")
+    ]
+    summary = {
+        "run_id": run_id,
+        "generated_at": utc_now(),
+        "games_selected": len(results),
+        "games_complete": len(complete),
+        "errors": len(errors),
+        "matches": sum(r["status"] == "matched" for r in complete),
+        "draws": sum(r["status"] == "draw" for r in complete),
+        "match_rate": (
+            sum(r["status"] == "matched" for r in complete) / len(complete)
+            if complete else None
+        ),
+        "rounds_mean": statistics.mean(rounds) if rounds else None,
+        "rounds_median": statistics.median(rounds) if rounds else None,
+        "latency_ms_mean": statistics.mean(latencies) if latencies else None,
+        "latency_ms_median": statistics.median(latencies) if latencies else None,
+        "latency_ms_p95": percentile(latencies, 0.95),
+        "usage": usage,
+        "per_player": {
+            player: summarize_calls([
+                call for call in calls if call.get("player") == player
+            ])
+            for player in ("A", "B")
+        },
+        "round_distribution": dict(sorted(Counter(rounds).items())),
+        "human_baseline": human_baseline(complete),
+        "pricing_per_million_tokens": {
+            "input": INPUT_PRICE_PER_M,
+            "cached_input": CACHED_PRICE_PER_M,
+            "output": OUTPUT_PRICE_PER_M,
+        },
+    }
+    return summary
+
+
+def per_game_row(result: dict) -> dict:
+    usage = result["usage"]
+    return {
+        "selection_rank": result["selection_rank"],
+        "game_id": result["game_id"],
+        "starting_pair": "|".join(result["starting_pair"]),
+        "source_status": result.get("source_status"),
+        "source_rounds": result.get("source_round_count"),
+        "model_status": result["status"],
+        "model_rounds": result.get("played_rounds"),
+        "matched_word": result.get("matched_word") or "",
+        "calls": usage.get("calls", 0),
+        "usage_present_calls": usage.get("usage_present_calls", 0),
+        "error_calls": usage.get("error_calls", 0),
+        "prompt_tokens": usage.get("prompt_tokens", 0),
+        "cached_tokens": usage.get("cached_tokens", 0),
+        "completion_tokens": usage.get("completion_tokens", 0),
+        "total_tokens": usage.get("total_tokens", 0),
+        "estimated_cost_usd": usage.get("estimated_cost_usd", 0),
+        "latency_ms_mean": usage.get("latency_ms_mean") or "",
+        "latency_ms_p95": usage.get("latency_ms_p95") or "",
+    }
+
+
+def top_cost_games(results: list[dict]) -> list[dict]:
+    return sorted(
+        results,
+        key=lambda result: result["usage"].get("estimated_cost_usd", 0),
+        reverse=True,
+    )[:5]
+
+
+def report_lines(summary: dict, results: list[dict]) -> list[str]:
+    usage = summary["usage"]
+    human = summary["human_baseline"]
+    top_games = top_cost_games(results)
+    lines = [
+        f"# Cazalets Replication: {summary['run_id']}",
+        "",
+        f"Generated: `{summary['generated_at']}`",
+        "",
+        "## Outcomes",
+        "",
+        "| Metric | Model | Human baseline |",
+        "|---|---:|---:|",
+        f"| Games | {summary['games_complete']} | {human['games']} |",
+        f"| Wins/matches | {summary['matches']} | {human['won']} |",
+        (
+            f"| Wins within 16 rounds | {summary['matches']} | "
+            f"{human['won_at_cap_16']} |"
+        ),
+        (
+            f"| Match rate | {summary['match_rate']:.1%} | "
+            f"{human['won_rate_raw']:.1%} |"
+        ),
+        f"| Mean rounds | {summary['rounds_mean']:.2f} | - |",
+        "",
+        (
+            "Human baseline uses the source status as recorded. "
+            f"{human['in_progress']} source games remain in progress."
+        ),
+        "",
+        "## Token spend",
+        "",
+        "| Metric | Value |",
+        "|---|---:|",
+        f"| LLM calls | {usage['calls']} |",
+        f"| Prompt tokens | {usage['prompt_tokens']:,} |",
+        f"| Cached prompt tokens | {usage['cached_tokens']:,} |",
+        f"| Completion tokens | {usage['completion_tokens']:,} |",
+        f"| Total tokens | {usage['total_tokens']:,} |",
+        f"| Estimated cost | ${usage['estimated_cost_usd']:.6f} |",
+        f"| Mean latency | {summary['latency_ms_mean']:.1f} ms |",
+        f"| p95 latency | {summary['latency_ms_p95']:.1f} ms |",
+        "",
+        "## Player spend",
+        "",
+        "| Player | Calls | Prompt | Cached | Completion | Cost |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for player in ("A", "B"):
+        player_usage = summary["per_player"][player]
+        lines.append(
+            f"| {player} | {player_usage['calls']} | "
+            f"{player_usage['prompt_tokens']:,} | "
+            f"{player_usage['cached_tokens']:,} | "
+            f"{player_usage['completion_tokens']:,} | "
+            f"${player_usage['estimated_cost_usd']:.6f} |"
+        )
+    lines.extend([
+        "",
+        "## Highest-cost games",
+        "",
+        "| Game | Pair | Rounds | Tokens | Cost |",
+        "|---|---|---:|---:|---:|",
+    ])
+    for result in top_games:
+        result_usage = result["usage"]
+        lines.append(
+            f"| `{result['game_id']}` | {' / '.join(result['starting_pair'])} | "
+            f"{result['played_rounds']} | {result_usage['total_tokens']:,} | "
+            f"${result_usage['estimated_cost_usd']:.6f} |"
+        )
+    lines.extend(["", PRICING_NOTE, ""])
+    return lines
+
+
+def write_report_files(run_dir: Path, summary: dict,
+                       results: list[dict]) -> list[Path]:
+    atomic_write_json(run_dir / "summary.json", summary)
+    csv_path = run_dir / "per_game.csv"
+    rows = [per_game_row(result) for result in results]
+    with csv_path.open("w", newline="", encoding="utf-8") as target:
+        writer = csv.DictWriter(target, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    report_path = run_dir / "report.md"
+    report_path.write_text(
+        "\n".join(report_lines(summary, results)),
+        encoding="utf-8",
+    )
+    return [report_path, csv_path, run_dir / "summary.json"]
+
+
+def report_run(args: argparse.Namespace) -> None:
+    run_dir = Path(args.results_root).resolve() / args.run_id
+    manifest_path = run_dir / "manifest.json"
+    if not manifest_path.exists():
+        raise RuntimeError(f"Missing manifest: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    limit = args.limit or manifest["dataset"]["count"]
+    results = load_run_results(run_dir, limit)
+    if not results:
+        raise RuntimeError("No result records found")
+    summary = build_summary(args.run_id, results)
+    paths = write_report_files(run_dir, summary, results)
+    print(summary)
+    for path in paths:
+        print(path)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    run = subparsers.add_parser("run")
+    run.add_argument("--pairs-file", default=str(DEFAULT_DATASET))
+    run.add_argument("--results-root", default=str(DEFAULT_RESULTS_ROOT))
+    run.add_argument("--run-id")
+    run.add_argument("--stage-label", default="manual")
+    run.add_argument("--limit", type=int, default=87)
+    run.add_argument("--workers", type=int, default=1)
+    run.add_argument("--rounds", type=int, default=16)
+    run.add_argument("--temperature", type=float, default=1.0)
+    run.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
+    run.add_argument(
+        "--reasoning-effort", choices=["none", "low", "high", "max"],
+        default="none",
+    )
+    run.add_argument("--retries", type=int, default=3)
+    run.add_argument("--invalid-retries", type=int, default=3)
+    run.add_argument("--max-estimated-cost-usd", type=float, default=5.0)
+    run.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    run.add_argument("--api-key")
+    run.add_argument("--model", default=DEFAULT_MODEL)
+    run.set_defaults(handler=run_stage)
+    report = subparsers.add_parser("report")
+    report.add_argument("--results-root", default=str(DEFAULT_RESULTS_ROOT))
+    report.add_argument("--run-id", required=True)
+    report.add_argument("--limit", type=int)
+    report.set_defaults(handler=report_run)
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    args.handler(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

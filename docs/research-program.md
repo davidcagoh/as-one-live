@@ -1,0 +1,89 @@
+# Research Program
+
+## Core Question
+
+How do different kinds of agents play As One, and how much of the
+observed outcome is attributable to the participant policy rather than
+the game protocol?
+
+This is a comparison program, not a single benchmark. Every comparison
+must state which factors are held fixed and which factor is changing.
+
+## Player Families
+
+### Instruction-Following Language Models
+
+Implemented through `as_one.players.LLMPlayer`. The player receives the
+same pre-round snapshot as its partner and returns one word through an
+OpenAI-compatible chat-completions endpoint.
+
+### Embedding-Space Policies
+
+Not implemented. A future player could map candidate words into an
+embedding space and select a word using a centroid, maximin, or other
+decision rule. Operational choices still to define include:
+
+- Candidate vocabulary and out-of-vocabulary behavior
+- Which two words are embedded and how pair context is represented
+- Centroid versus maximin selection and tie-breaking
+- Whether word embeddings change per round or remain static
+- Whether the policy can recover after an invalid word
+
+### JEPA-Style Prediction Policies
+
+Not implemented. Possible operationalizations remain open, including
+what representation is predicted, whether the partner's next word is
+modeled explicitly, and whether action selection uses prediction error,
+latent distance, or another objective.
+
+## Comparison Axes
+
+| Axis | Current options | Must be recorded |
+|---|---|---|
+| Players | LLM, human, embedding policy, JEPA policy | Exact player class and version |
+| Pairing | self-play, cross-model, human-AI, human-human | A and B assignments |
+| Initialization | free choice or fixed pair | Dataset and pairing rule |
+| Round cap | 10, 16, source-specific | Exact cap and win-at-cap rule |
+| Sampling | temperature, reasoning effort, token cap | Every decoding parameter |
+| Validity handling | record invalid, retry, terminate | Retry count and feedback |
+| Information | current words, used list, history | Full prompt/context contract |
+| Metrics | match, rounds, word diversity, tokens, latency | Measurement source |
+
+## Outcomes to Compare
+
+- Match/convergence rate
+- Rounds to match, conditioned on success
+- Invalid-word and retry rate
+- Word diversity and repeated-choice behavior
+- Token use, estimated cost, and latency for model-based players
+- Human-baseline agreement at the same starting pairs and round cap
+
+Token accounting applies only to callable services that report usage.
+Non-token player families should report their own compute or decision
+cost in a separate trace format.
+
+## Comparability Rules
+
+1. Do not compare arms with different round caps or validity policies.
+2. Fixed starting pairs and free-choice games are different
+   initialization regimes.
+3. Identical-player self-play measures convergence mechanics; mixed
+   player pairs measure interaction and adaptation.
+4. Human data is a baseline, not a direct replay, when only its first
+   words are reused.
+5. Every run must retain the exact dataset hash, protocol, player
+   configuration, prompts, and code revision.
+
+## Current Status
+
+Implemented and evaluated:
+
+- Human-human Cazalets 2025 baseline
+- Identical DeepSeek-V4.1-Flash self-play on Cazalets first-word pairs
+
+Not yet operationalized:
+
+- Embedding centroid and maximin policies
+- JEPA-style players
+- Mixed human/model and mixed model-family tournaments
+- A unified compute-cost metric across token and non-token players

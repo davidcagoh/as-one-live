@@ -1,0 +1,76 @@
+# Architecture
+
+## Package Layout
+
+```text
+as_one/
+  game.py             Rules, state, snapshots, match logic, Markdown
+  config.py           Provider defaults, env loading, API-key selection
+  cli.py              One-game CLI
+  batch.py            Resumable staged runs and analytics
+  players/
+    base.py           Player callable contract
+    prompts.py        State-to-prompt rendering
+    llm.py            OpenAI-compatible model player
+    human.py          Interactive player
+    echo.py           Deterministic test player
+```
+
+Root `run_game.py` and `batch_game.py` are compatibility wrappers. New
+code should import from `as_one`, not from the wrappers.
+
+## Game Boundary
+
+`Game` owns rules and state. It has no networking or model dependency.
+Each round:
+
+1. `Game.snapshot()` captures words in play, used words, round count,
+   cap, and rules.
+2. Both players receive that same pre-round snapshot.
+3. `Game.record_round()` validates both responses against the same
+   pre-round used-word set.
+4. Invalid moves leave that side's previous word in play.
+5. A valid equal pair wins; otherwise play continues to the cap.
+
+The no-leakage requirement applies even if player calls are executed
+sequentially for practical reasons.
+
+## Player Boundary
+
+The minimal contract is:
+
+```python
+class Player(Protocol):
+    def __call__(self, snapshot: dict) -> str | None: ...
+```
+
+Instrumented players such as `LLMPlayer` also expose `call_history`.
+The current batch analytics understand that LLM-specific trace format.
+A future embedding or JEPA player needs an adapter or trace schema
+before it can participate in the same spend report.
+
+## Batch Data Flow
+
+```text
+dataset JSON
+  -> manifest with dataset/config hashes
+  -> stable game ordering by SHA-256(gameId)
+  -> one atomic result JSON per game
+  -> per-game CSV
+  -> summary JSON and Markdown report
+```
+
+A result record contains the source game metadata, normalized starting
+pair, configuration, rounds, calls, validity outcomes, match result,
+aggregate usage, and rendered board.
+
+## Extension Points
+
+- New player policy: implement the callable contract under
+  `as_one/players/` and add a builder/configuration path.
+- New protocol: define it under the relevant study in `experiments/`
+  before implementing a runner variant.
+- New result metric: add it to the per-game record first, then derive
+  aggregates from raw records.
+- New provider: keep the HTTP adapter in `players/llm.py` or add a
+  sibling provider module without changing `Game`.
