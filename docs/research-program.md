@@ -97,3 +97,7 @@ Claim status and promotion rules are recorded in
 observation is exploratory until the source embeddings, 16-round
 censoring, match-length controls, human-GPT-4o replication, and
 mirror/bridge pilot pass the registered gate.
+
+The frozen comparison design, exclusions, statistical procedure, and
+pilot budget are in
+[Semantic Dyad Preregistration](preregistration-semantic-dyad.md).
