@@ -1,0 +1,99 @@
+# Research Claim Register
+
+Effective: 2026-12-05
+
+This register separates claims that have survived a preregistered
+comparison from observations that only motivate the next experiment.
+Changing a claim's status requires new evidence and a dated note here.
+
+## Completion Target
+
+The program is complete when it produces an empirical paper or report,
+the protocol and claim register, immutable raw run records, reproducible
+analysis code, and an artifact that lets another researcher rerun the
+reported comparisons. Every reported claim must point to evidence and
+state which factors were held fixed.
+
+## Claims
+
+### C1: Player policy affects convergence performance
+
+- **Status:** Confirmatory target, not yet established.
+- **Claim:** Different player-policy pairings change repeated-run match
+  probability (`p_match`) and rounds-to-convergence under a fixed
+  protocol.
+- **Primary outcomes:** `p_match` from repeated runs and discrete
+  rounds-to-convergence, with non-matches censored at the round cap.
+- **Evidence needed:** Held-out starting pairs, repeated stochastic
+  runs, policy pairings that break identical-policy symmetry, role
+  swaps, and an analysis plan fixed before confirmatory execution.
+- **Falsification:** No reproducible policy-pairing difference in
+  `p_match` or rounds after controlling for the frozen protocol and
+  starting-pair sample.
+
+### C2: Convergence style depends on the dyad
+
+- **Status:** Exploratory. Do not cite as a finding yet.
+- **Claim:** Under the same 16-round game, dyad composition changes the
+  semantic path to convergence. Human-human pairs tend to retain
+  semantic separation until a late terminal match; human-GPT-4o and
+  current identical-model self-play narrow earlier.
+- **Primary trajectory outcome if promoted:** Terminal-collapse
+  fraction `d_(T-1) / d_0` for exact matches with at least three
+  transitions, where `T` is the matching round. It measures how much
+  semantic separation remains immediately before the terminal match.
+- **Secondary outcomes:** Fixed-round and normalized-time distance
+  curves, mean nonterminal distance, `p_match`, rounds, invalid/retry
+  rates, and cost. These are not combined into one semantic score.
+- **Current evidence:**
+  [MiniLM exploratory analysis](../experiments/cazalets-2025/analysis/semantic-trajectories/findings.md).
+- **Required controls:** Source-compatible Word2Vec and GloVe
+  replication, MiniLM sign check, 16-round censoring, exact-match zero
+  handling, OOV reporting, matched-length stratification, Cazalets
+  human-GPT-4o replication, and an asymmetric mirror/bridge pilot.
+- **Promotion rule:** The preregistered direction must hold under
+  Word2Vec and GloVe, with 95% bootstrap intervals excluding zero in at
+  least two embeddings and no reversal in the third. The direction must
+  also survive length stratification and at least one seat orientation
+  of the asymmetric pilot.
+- **Falsification or downgrade:** Keep the claim exploratory if the
+  effect disappears after conditioning on match timing, exists only
+  under identical self-play, reverses across both source embeddings, or
+  has fewer than 16 analyzable matches in every pilot arm.
+
+### C3: Explicit embedding-space policies can play As One viably
+
+- **Status:** Exploratory.
+- **Claim:** Centroid or maximin selection over a frozen vocabulary can
+  provide an interpretable non-LLM baseline for semantic convergence.
+- **Evidence needed:** Completed control and embedding
+  implementation, comparable trace/cost reporting, and the policy
+  viability gate.
+- **Falsification:** The policy cannot complete games under the shared
+  vocabulary, produces no distinguishable convergence behavior, or
+  cannot be compared without changing the game protocol.
+
+### C4: A JEPA-style predictor can play As One
+
+- **Status:** Gated exploratory branch.
+- **Claim:** A prediction-based representation policy can be
+  operationalized as a player and compared under the same trace and
+  game-rules contract.
+- **Evidence needed:** Feasibility decision, concrete prediction target
+  and action rule, implementation, and pilot.
+- **Falsification:** No defensible operationalization can be frozen
+  without changing the core game, or the pilot cannot produce valid
+  comparable traces.
+
+## Interpretation Rules
+
+- Human data is a baseline and complete-sequence comparison, not a
+  replay of a controlled model condition.
+- A model run initialized from observed human first words is a
+  fixed-pair game, not the source study's free-choice game.
+- Semantic distance is a secondary trajectory diagnostic, not a
+  universal performance measure.
+- A result observed while choosing a metric or inspecting a run is
+  exploratory even if it later appears in a confirmatory report.
+- Missing embeddings are not zero distance. OOV coverage and exclusions
+  must be reported.

@@ -53,6 +53,8 @@ latent distance, or another objective.
 
 - Match/convergence rate
 - Rounds to match, conditioned on success
+- Terminal-collapse fraction and semantic-distance trajectories, as
+  secondary diagnostics only
 - Invalid-word and retry rate
 - Word diversity and repeated-choice behavior
 - Token use, estimated cost, and latency for model-based players
@@ -79,7 +81,9 @@ cost in a separate trace format.
 Implemented and evaluated:
 
 - Human-human Cazalets 2025 baseline
+- Human-GPT-4o Cazalets sequences, pending extraction and validation
 - Identical DeepSeek-V4.1-Flash self-play on Cazalets first-word pairs
+- Exploratory MiniLM semantic trajectories
 
 Not yet operationalized:
 
@@ -87,3 +91,9 @@ Not yet operationalized:
 - JEPA-style players
 - Mixed human/model and mixed model-family tournaments
 - A unified compute-cost metric across token and non-token players
+
+Claim status and promotion rules are recorded in
+[Research Claim Register](research-claims.md). The semantic-style
+observation is exploratory until the source embeddings, 16-round
+censoring, match-length controls, human-GPT-4o replication, and
+mirror/bridge pilot pass the registered gate.
