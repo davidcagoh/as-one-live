@@ -110,3 +110,6 @@ length-invariance qualification, so the planned v2 LLM run was stopped
 before allocation.
 The shuffle-calibrated reduction-timing index likewise failed
 length-stability qualification; v3 was stopped before allocation.
+The exact-length conditional retention model then failed its type-I
+error qualification; v4 was stopped before preregistration and
+allocation.

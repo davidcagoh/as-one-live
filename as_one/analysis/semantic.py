@@ -69,6 +69,20 @@ def nonterminal_mean_ratio(
     return float(nonterminal.mean() / values[0])
 
 
+def retention_score(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+    min_transitions: int = 3,
+) -> float | None:
+    """Return mean pre-match separation for a qualifying exact match."""
+    values = zero_exact_match_distances(pairs, distances)
+    if len(values) < min_transitions + 1:
+        return None
+    if pairs[-1][0] != pairs[-1][1] or values[0] <= 1e-12:
+        return None
+    return float((values[:-1] / values[0]).mean())
+
+
 def normalized_pre_match_curve(
     pairs: list[tuple[str, str]],
     distances: np.ndarray,

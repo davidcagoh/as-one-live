@@ -1,0 +1,11 @@
+measurement,value
+simulations,10000
+valid_simulations,10000
+failed_fits,0
+bias,0.0007329939161322824
+coverage,0.9102
+type_i_error,0.0848
+power,0.8749
+selection_recovery_rate,0.6173
+mean_estimate,0.10073299391613229
+qualified,False

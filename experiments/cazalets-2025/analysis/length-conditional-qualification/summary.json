@@ -1,0 +1,19 @@
+{
+  "bias": 0.0007329939161322824,
+  "checks": {
+    "bias": true,
+    "coverage": true,
+    "power": true,
+    "support": true,
+    "type_i_error": false
+  },
+  "coverage": 0.9102,
+  "failed_fits": 0,
+  "mean_estimate": 0.10073299391613229,
+  "power": 0.8749,
+  "qualified": false,
+  "selection_recovery_rate": 0.6173,
+  "simulations": 10000,
+  "type_i_error": 0.0848,
+  "valid_simulations": 10000
+}

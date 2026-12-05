@@ -74,6 +74,11 @@ state which factors were held fixed.
   cross-length stability. No pairs were allocated and no LLM calls were
   made. See
   [timing qualification](evidence/2026-12-05-reduction-timing-qualification.md).
+- **Length-conditional v4:** The exact-length fixed-effect retention
+  model was unbiased and adequately powered but exceeded the
+  preregistered type-I error ceiling (`0.0848` versus `0.07`). No pairs
+  were allocated and no LLM calls were made. See
+  [length qualification](evidence/2026-12-05-length-conditional-qualification.md).
 
 ### C3: Explicit embedding-space policies can play As One viably
 
