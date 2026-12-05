@@ -381,11 +381,14 @@ def analyze_sequence(sequence: dict, vectors, word_index: dict) -> tuple[dict, d
         mirroring_distances,
         pair_distances,
         summarize_trajectory,
+        zero_exact_match_distances,
     )  # noqa: PLC0415 - optional analysis dependency
 
     player_a = np.stack([vectors[word_index[pair[0]]] for pair in sequence["pairs"]])
     player_b = np.stack([vectors[word_index[pair[1]]] for pair in sequence["pairs"]])
-    distances = pair_distances(player_a, player_b)
+    distances = zero_exact_match_distances(
+        sequence["pairs"], pair_distances(player_a, player_b),
+    )
     mirror_a, mirror_b = mirroring_distances(player_a, player_b)
     balance_a, balance_b = balancing_distances(player_a, player_b)
     summary = summarize_trajectory(

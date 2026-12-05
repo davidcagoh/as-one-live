@@ -1,0 +1,4 @@
+population,games,games_complete,games_excluded_oov,round_pairs,round_pairs_complete,coverage_rate
+deepseek-bridge,87,86,1,230,221,0.9608695652173913
+human-bot,193,185,8,1847,1722,0.932322685435842
+human-human,87,85,2,596,572,0.959731543624161

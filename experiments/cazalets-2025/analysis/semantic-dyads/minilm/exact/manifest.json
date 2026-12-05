@@ -1,0 +1,16 @@
+{
+  "bootstrap_repetitions": 5000,
+  "embedding": "minilm",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "missing_words": [],
+  "mode": "exact",
+  "populations": [
+    "deepseek-bridge",
+    "human-bot",
+    "human-human"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 2186
+}

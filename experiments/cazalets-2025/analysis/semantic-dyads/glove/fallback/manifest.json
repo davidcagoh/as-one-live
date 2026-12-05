@@ -1,0 +1,28 @@
+{
+  "bootstrap_repetitions": 5000,
+  "embedding": "glove",
+  "embedding_model": "glove-wiki-gigaword-100",
+  "missing_words": [
+    "aglet",
+    "astroid",
+    "descrive",
+    "hellmans",
+    "journy",
+    "joyny",
+    "lumino",
+    "peanutbutter",
+    "refridgerator",
+    "stopclock",
+    "windsail"
+  ],
+  "mode": "fallback",
+  "populations": [
+    "deepseek-bridge",
+    "human-bot",
+    "human-human"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 2186
+}

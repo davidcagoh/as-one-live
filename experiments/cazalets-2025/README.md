@@ -15,3 +15,4 @@ kept explicit in every comparison.
 ## Exploratory Analysis
 
 - [Semantic trajectories](analysis/semantic-trajectories/findings.md)
+- [Cross-embedding semantic dyads](analysis/semantic-dyads/minilm/exact/report.md)

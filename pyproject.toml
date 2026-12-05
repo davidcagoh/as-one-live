@@ -11,6 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 analysis = [
+  "gensim>=4.3,<5",
   "matplotlib>=3.10,<4",
   "numpy>=2,<3",
   "sentence-transformers>=5.2,<6",
@@ -19,6 +20,7 @@ analysis = [
 [project.scripts]
 as-one = "as_one.cli:main"
 as-one-batch = "as_one.batch:main"
+as-one-dyads = "as_one.analysis.dyad_trajectories:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]

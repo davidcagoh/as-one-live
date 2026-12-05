@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+import numpy as np
+
 from as_one.analysis.cazalets_semantic import (
     extract_human_bot_records,
     extract_records,
@@ -14,8 +16,11 @@ from as_one.analysis.cazalets_semantic import (
 from as_one.analysis.semantic import (
     balancing_distances,
     mirroring_distances,
+    nonterminal_mean_ratio,
     pair_distances,
     summarize_trajectory,
+    terminal_collapse_fraction,
+    zero_exact_match_distances,
 )
 
 
@@ -166,8 +171,6 @@ class HumanBotExtractionTests(TestCase):
 
 class SemanticMetricTests(TestCase):
     def test_pair_mirroring_and_balancing_distances(self) -> None:
-        import numpy as np
-
         player_a = np.array([[1, 0], [0, 1], [1, 1]], dtype=float)
         player_b = np.array([[0, 1], [1, 0], [1, 1]], dtype=float)
         distance = pair_distances(player_a, player_b)
@@ -181,6 +184,25 @@ class SemanticMetricTests(TestCase):
         )
         self.assertEqual(summary["rounds"], 3)
         self.assertAlmostEqual(summary["terminal_distance"], 0.0)
+
+    def test_exact_match_zeroing_and_terminal_collapse(self) -> None:
+        pairs = [("dog", "cat"), ("pet", "animal"), ("fur", "hair"),
+                 ("tail", "tail")]
+        distances = np.array([0.8, 0.7, 0.6, 1e-16])
+        cleaned = zero_exact_match_distances(pairs, distances)
+        self.assertEqual(float(cleaned[-1]), 0.0)
+        self.assertAlmostEqual(
+            terminal_collapse_fraction(pairs, distances), 0.75,
+        )
+        self.assertAlmostEqual(
+            nonterminal_mean_ratio(pairs, distances), 0.875,
+        )
+
+    def test_terminal_collapse_requires_three_transitions(self) -> None:
+        pairs = [("dog", "cat"), ("pet", "animal"), ("hair", "hair")]
+        self.assertIsNone(terminal_collapse_fraction(
+            pairs, np.array([0.8, 0.7, 0.0]),
+        ))
 
     def test_model_sequence_prepends_starting_pair(self) -> None:
         with TemporaryDirectory() as directory:

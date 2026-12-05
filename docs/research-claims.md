@@ -46,7 +46,8 @@ state which factors were held fixed.
   curves, mean nonterminal distance, `p_match`, rounds, invalid/retry
   rates, and cost. These are not combined into one semantic score.
 - **Current evidence:**
-  [MiniLM exploratory analysis](../experiments/cazalets-2025/analysis/semantic-trajectories/findings.md).
+  [MiniLM exploratory analysis](../experiments/cazalets-2025/analysis/semantic-trajectories/findings.md)
+  and [cross-embedding sensitivity](evidence/2026-12-05-semantic-dyad-embedding-sensitivity.md).
 - **Required controls:** Source-compatible Word2Vec and GloVe
   replication, MiniLM sign check, 16-round censoring, exact-match zero
   handling, OOV reporting, matched-length stratification, Cazalets

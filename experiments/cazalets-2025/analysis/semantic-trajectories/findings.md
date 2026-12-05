@@ -60,3 +60,12 @@ Use trajectory shape and shuffled controls alongside match probability, time-to-
 Before confirmatory use, replicate this analysis with a source-compatible static embedding model. MiniLM embeds isolated words contextually, which is useful for rapid exploration but not equivalent to the Word2Vec/GloVe analysis used by the source study. Human exact matches make terminal distance tautologically zero; future analyses should emphasize progress before matching, nonmatch terminal distance, and trajectory shape.
 
 Seed: `20251205`. Shuffle repetitions: 100. Bootstrap repetitions: 1000.
+
+## Static-Embedding Follow-up
+
+The preregistered cross-embedding comparison is in
+[semantic-dyads](../semantic-dyads/). Under a common 16-round cap and
+exact-match zeroing, human-human-minus-human-GPT-4o terminal-collapse
+differences retain the expected positive sign under Word2Vec, GloVe, and
+MiniLM. Only MiniLM's 95% interval excludes zero, so C2 remains
+exploratory and fails the current promotion threshold.

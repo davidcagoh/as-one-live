@@ -1,0 +1,3 @@
+baseline,contrast,metric,baseline_n,contrast_n,baseline_mean,contrast_mean,difference,ci_low,ci_high
+human-human,deepseek-bridge,terminal_collapse_fraction,31,9,0.8970140335159535,0.8384393934694786,0.058574640046474946,-0.1549057915978737,0.3003113439039838
+human-human,human-bot,terminal_collapse_fraction,31,94,0.8970140335159535,0.8252334368241645,0.07178059669178904,-0.07697045119902121,0.26565102888689807

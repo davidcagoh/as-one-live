@@ -24,6 +24,51 @@ def pair_distances(
     return np.clip(1 - np.sum(a * b, axis=1), 0, 2)
 
 
+def zero_exact_match_distances(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+) -> np.ndarray:
+    """Make equal words exactly zero before any trajectory summary."""
+    if len(pairs) != len(distances):
+        raise ValueError("Word pairs and distances must have equal length")
+    values = np.asarray(distances, dtype=float).copy()
+    for index, (word_a, word_b) in enumerate(pairs):
+        if word_a == word_b:
+            values[index] = 0.0
+    return values
+
+
+def terminal_collapse_fraction(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+    min_transitions: int = 3,
+) -> float | None:
+    """Return pre-match distance divided by initial distance.
+
+    The first observed simultaneous pair is time zero. A qualifying match
+    therefore needs at least three subsequent transitions and an exact
+    terminal-word match.
+    """
+    values = zero_exact_match_distances(pairs, distances)
+    if len(pairs) < min_transitions + 1:
+        return None
+    if pairs[-1][0] != pairs[-1][1] or values[0] <= 1e-12:
+        return None
+    return float(values[-2] / values[0])
+
+
+def nonterminal_mean_ratio(
+    pairs: list[tuple[str, str]],
+    distances: np.ndarray,
+) -> float | None:
+    """Return mean nonterminal distance relative to the initial pair."""
+    values = zero_exact_match_distances(pairs, distances)
+    if values[0] <= 1e-12:
+        return None
+    nonterminal = values[:-1] if pairs[-1][0] == pairs[-1][1] else values
+    return float(nonterminal.mean() / values[0])
+
+
 def mirroring_distances(
     player_a: np.ndarray,
     player_b: np.ndarray,
