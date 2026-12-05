@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "as-one-research"
+version = "0.1.0"
+description = "Research harness for comparing agents playing As One"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+analysis = [
+  "matplotlib>=3.10,<4",
+  "numpy>=2,<3",
+  "sentence-transformers>=5.2,<6",
+]
+
+[project.scripts]
+as-one = "as_one.cli:main"
+as-one-batch = "as_one.batch:main"
+
+[tool.setuptools.packages.find]
+include = ["as_one*"]

@@ -7,7 +7,14 @@ from unittest import TestCase
 
 from as_one.analysis.cazalets_semantic import (
     extract_records,
+    model_sequences,
     parse_word_sequence,
+)
+from as_one.analysis.semantic import (
+    balancing_distances,
+    mirroring_distances,
+    pair_distances,
+    summarize_trajectory,
 )
 
 
@@ -87,3 +94,45 @@ class ExtractionTests(TestCase):
         self.assertNotIn("player1Id", records[0])
         self.assertEqual(validation["excluded_empty_rounds"], 1)
         self.assertEqual(validation["excluded_non_human_or_non_english"], 1)
+
+
+class SemanticMetricTests(TestCase):
+    def test_pair_mirroring_and_balancing_distances(self) -> None:
+        import numpy as np
+
+        player_a = np.array([[1, 0], [0, 1], [1, 1]], dtype=float)
+        player_b = np.array([[0, 1], [1, 0], [1, 1]], dtype=float)
+        distance = pair_distances(player_a, player_b)
+        self.assertAlmostEqual(float(distance[0]), 1.0)
+        self.assertAlmostEqual(float(distance[-1]), 0.0)
+        mirror_a, mirror_b = mirroring_distances(player_a, player_b)
+        self.assertEqual(mirror_a.shape, (2,))
+        balance_a, balance_b = balancing_distances(player_a, player_b)
+        summary = summarize_trajectory(
+            distance, mirror_a, mirror_b, balance_a, balance_b,
+        )
+        self.assertEqual(summary["rounds"], 3)
+        self.assertAlmostEqual(summary["terminal_distance"], 0.0)
+
+    def test_model_sequence_prepends_starting_pair(self) -> None:
+        with TemporaryDirectory() as directory:
+            run = Path(directory)
+            results = run / "results"
+            results.mkdir()
+            (run / "manifest.json").write_text(
+                json.dumps({"run_id": "run", "config": {}}),
+                encoding="utf-8",
+            )
+            (results / "001.json").write_text(json.dumps({
+                "game_id": "game-1",
+                "starting_pair": ["dog", "cat"],
+                "played_rounds": 1,
+                "source_round_count": 2,
+                "status": "matched",
+                "rounds": [{"a_word": "pet", "b_word": "pet"}],
+            }), encoding="utf-8")
+            _, _, sequences = model_sequences(run)
+        self.assertEqual(
+            sequences["game-1"]["pairs"],
+            [("dog", "cat"), ("pet", "pet")],
+        )
