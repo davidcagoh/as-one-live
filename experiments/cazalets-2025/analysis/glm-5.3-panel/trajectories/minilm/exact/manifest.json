@@ -1,0 +1,16 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "minilm",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "missing_words": [],
+  "mode": "exact",
+  "populations": [
+    "glm-glm"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 523
+}

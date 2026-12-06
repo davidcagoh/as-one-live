@@ -1,0 +1,2 @@
+population,games,games_complete,games_excluded_oov,round_pairs,round_pairs_complete,coverage_rate
+glm-glm,261,249,12,753,706,0.9375830013280213
