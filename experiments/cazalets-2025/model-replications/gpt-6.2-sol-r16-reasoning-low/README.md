@@ -30,3 +30,15 @@ across all four stages.
 | Full | 87 | 3 | 261 |
 
 Every invocation must also include `--max-estimated-cost-usd 15`.
+
+## Latest Completed Run
+
+[`cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485`](runs/cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485/report.md)
+
+- 261/261 games matched; no draws, invalid actions, retries, or errors
+- 667 provider calls and 84,942 total tokens
+- Provider-reported reasoning tokens: 0
+- Estimated spend: USD 0.193332
+- Mean/p95 latency: 893.5 ms / 1,131.5 ms
+- Replication screen: PASS; see the
+  [gate record](replication-gate.md)

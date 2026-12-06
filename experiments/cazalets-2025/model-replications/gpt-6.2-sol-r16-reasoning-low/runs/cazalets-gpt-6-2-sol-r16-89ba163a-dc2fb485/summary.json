@@ -17,7 +17,7 @@
   "errors": 0,
   "games_complete": 261,
   "games_selected": 261,
-  "generated_at": "2026-12-06T07:21:42.378841+00:00",
+  "generated_at": "2026-12-06T07:24:33.525828+00:00",
   "human_baseline": {
     "available": true,
     "games": 261,
@@ -42,6 +42,7 @@
       "latency_ms_mean": 907.5481107784431,
       "latency_ms_p95": 1158.708,
       "prompt_tokens": 41076,
+      "reasoning_tokens": 0,
       "total_tokens": 42546,
       "usage_present_calls": 334
     },
@@ -54,6 +55,7 @@
       "latency_ms_mean": 879.3103033033033,
       "latency_ms_p95": 1108.307,
       "prompt_tokens": 40935,
+      "reasoning_tokens": 0,
       "total_tokens": 42396,
       "usage_present_calls": 333
     }
@@ -68,6 +70,7 @@
       "latency_ms_mean": 910.9480528634361,
       "latency_ms_p95": 1149.172,
       "prompt_tokens": 27951,
+      "reasoning_tokens": 0,
       "total_tokens": 28942,
       "usage_present_calls": 227
     },
@@ -80,6 +83,7 @@
       "latency_ms_mean": 896.0336637931034,
       "latency_ms_p95": 1109.966,
       "prompt_tokens": 28570,
+      "reasoning_tokens": 0,
       "total_tokens": 29601,
       "usage_present_calls": 232
     },
@@ -92,6 +96,7 @@
       "latency_ms_mean": 871.4729903846154,
       "latency_ms_p95": 1126.621,
       "prompt_tokens": 25490,
+      "reasoning_tokens": 0,
       "total_tokens": 26399,
       "usage_present_calls": 208
     }
@@ -129,6 +134,7 @@
     "latency_ms_mean": 893.4503748125937,
     "latency_ms_p95": 1131.488,
     "prompt_tokens": 82011,
+    "reasoning_tokens": 0,
     "total_tokens": 84942,
     "usage_present_calls": 667
   }
