@@ -7,3 +7,10 @@
 - First words: ocean/ocean, ocean/apple, ocean/apple, table/start, apple/hello.
 - The `ocean/apple` draw reached source round 16 without a match.
 - Gate: PASS.
+
+## Stage 2 canary
+
+- 39/39 complete; 38 matches and 1 cap draw; 351 decisions; mean 4.436 submitted rounds.
+- Cost `$0.061151`; projected full-arm cost `$0.409244`.
+- Reviewed `001/r01`, `002/r01`, and `013/r03`; the high-cost record is the preserved draw.
+- Gate: PASS.

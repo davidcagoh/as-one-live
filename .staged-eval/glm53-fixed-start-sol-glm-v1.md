@@ -7,3 +7,10 @@
 - Reviewed `dog/hello`, `dog/planet`, `hot/hot`, `hot/rap`, and `sushi/computer`.
 - `hot/hot` was an immediate source-round-1 match with zero calls.
 - Gate: PASS.
+
+## Stage 2 canary
+
+- 39/39 complete and matched; 192 decisions; mean 2.462 submitted rounds.
+- Cost `$0.060238`; projected full-arm cost `$0.403134`.
+- Reviewed `001/r01`, `006/r03`, and `013/r03`; identical start remained zero-call.
+- Gate: PASS.
