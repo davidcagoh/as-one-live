@@ -35,13 +35,15 @@ defined in [Research Claim Register](research-claims.md).
 `Game` owns rules and state. It has no networking or model dependency.
 Each round:
 
-1. `Game.snapshot()` captures words in play, used words, round count,
-   cap, and rules.
+1. `Game.snapshot()` captures words in play, used words, played and
+   total source rounds, cap, and rules.
 2. Both players receive that same pre-round snapshot.
 3. `Game.record_round()` validates both responses against the same
    pre-round used-word set.
 4. Invalid moves leave that side's previous word in play.
-5. A valid equal pair wins; otherwise play continues to the cap.
+5. A valid equal pair wins; otherwise play continues to the cap. A
+   fixed starting pair is total round 1, while a free-choice first
+   submission is played and total round 1.
 
 The no-leakage requirement applies even if player calls are executed
 sequentially for practical reasons.

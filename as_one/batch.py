@@ -441,8 +441,8 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
     rounds: list[dict] = []
     error: str | None = None
     try:
-        while not game.matched and game.played_rounds < game.round_cap:
-            round_number = game.played_rounds + 1
+        while not game.matched and game.total_rounds < game.round_cap:
+            round_number = game.total_rounds + 1
             snapshot = game.snapshot()
             a_word = call_valid_word(
                 player_a, snapshot, calls, decisions, "A", round_number,
@@ -493,8 +493,9 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         "starting_pair": list(starting_pair),
         "config": config,
         "status": status,
-        "matched_word": game.log[-1].a_word if game.matched else None,
+        "matched_word": game.matching_word,
         "played_rounds": game.played_rounds,
+        "total_rounds": game.total_rounds,
         "rounds": rounds,
         "decisions": decisions,
         "decision_compute": decision_compute,
@@ -524,13 +525,27 @@ def _v2_result_is_complete(result: dict) -> bool:
         return False
     if result.get("status") not in {"matched", "draw"}:
         return False
+    starting_pair = result.get("starting_pair")
+    if (
+        result.get("status") == "matched"
+        and result.get("played_rounds") == 0
+        and isinstance(starting_pair, list)
+        and len(starting_pair) == 2
+        and starting_pair[0] == starting_pair[1]
+    ):
+        return True
     decisions = _valid_decisions(result.get("decisions"))
     if decisions is None:
         return False
     if result.get("decision_compute") != summarize_decisions(decisions):
         return False
+    first_round = (
+        2
+        if isinstance(starting_pair, list) and len(starting_pair) == 2
+        else 1
+    )
     return _decision_round_coverage(
-        decisions, result.get("played_rounds"),
+        decisions, result.get("played_rounds"), first_round,
     )
 
 
@@ -545,7 +560,9 @@ def _valid_decisions(value: object) -> list[dict] | None:
     return value
 
 
-def _decision_round_coverage(decisions: list[dict], played_rounds: object) -> bool:
+def _decision_round_coverage(
+    decisions: list[dict], played_rounds: object, first_round: int = 1,
+) -> bool:
     if type(played_rounds) is not int or played_rounds < 1:
         return False
     accepted = {
@@ -555,7 +572,7 @@ def _decision_round_coverage(decisions: list[dict], played_rounds: object) -> bo
     }
     required = {
         (player, round_number)
-        for round_number in range(1, played_rounds + 1)
+        for round_number in range(first_round, first_round + played_rounds)
         for player in ("A", "B")
     }
     return accepted == required
@@ -567,6 +584,42 @@ def read_result(path: Path) -> dict | None:
     except (OSError, json.JSONDecodeError):
         return None
     return result if isinstance(result, dict) else None
+
+
+def compatible_result(result: dict) -> dict:
+    """Project a raw result onto Cazalets' total-round convention."""
+    projected = dict(result)
+    pair = result.get("starting_pair")
+    identical = (
+        isinstance(pair, list)
+        and len(pair) == 2
+        and pair[0] == pair[1]
+    )
+    config = result.get("config") or {}
+    corrected = bool(config.get("round_cap_includes_starting_pair"))
+    raw_played = result.get("played_rounds")
+    played = raw_played if type(raw_played) is int else 0
+    if corrected:
+        status = result.get("status")
+        total = result.get("total_rounds")
+        total = total if type(total) is int else played + (1 if pair else 0)
+    elif identical:
+        status = "matched"
+        total = 1
+    else:
+        cap = int(config.get("rounds") or 16)
+        total = min(played + (1 if pair else 0), cap)
+        status = result.get("status")
+        if status == "matched" and played >= cap:
+            status = "draw"
+    projected["compatible_status"] = status
+    projected["compatible_total_rounds"] = total
+    projected["compatible_matched_word"] = (
+        pair[0]
+        if status == "matched" and identical
+        else result.get("matched_word") if status == "matched" else None
+    )
+    return projected
 
 
 def normalize_player_definition(value: object, label: str) -> dict:
@@ -816,6 +869,7 @@ def build_batch_config(args: argparse.Namespace) -> dict:
     config = {
         **players,
         "rounds": args.rounds,
+        "round_cap_includes_starting_pair": True,
         "retries": args.retries,
         "invalid_retries": args.invalid_retries,
         "repetitions": args.repetitions,
@@ -1052,7 +1106,7 @@ def load_run_results(run_dir: Path, limit: int | None) -> list[dict]:
         if result is None:
             continue
         if limit is None or int(result.get("selection_rank", 0)) <= limit:
-            results.append(result)
+            results.append(compatible_result(result))
     return results
 
 
@@ -1085,6 +1139,7 @@ def human_baseline(results: list[dict]) -> dict:
 
 
 def build_summary(run_id: str, results: list[dict]) -> dict:
+    results = [compatible_result(result) for result in results]
     complete = [r for r in results if result_is_complete(r)]
     errors = [r for r in results if r.get("status") == "error"]
     calls = [
@@ -1096,7 +1151,7 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         for decision in result.get("decisions", [])
     ]
     usage = summarize_calls(calls)
-    rounds = [int(r["played_rounds"]) for r in complete]
+    rounds = [int(r["compatible_total_rounds"]) for r in complete]
     latencies = [
         float(call["latency_ms"])
         for call in calls
@@ -1113,10 +1168,16 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         "games_selected": len(results),
         "games_complete": len(complete),
         "errors": len(errors),
-        "matches": sum(r["status"] == "matched" for r in complete),
-        "draws": sum(r["status"] == "draw" for r in complete),
+        "matches": sum(
+            r["compatible_status"] == "matched" for r in complete
+        ),
+        "draws": sum(
+            r["compatible_status"] == "draw" for r in complete
+        ),
         "match_rate": (
-            sum(r["status"] == "matched" for r in complete) / len(complete)
+            sum(
+                r["compatible_status"] == "matched" for r in complete
+            ) / len(complete)
             if complete else None
         ),
         "rounds_mean": statistics.mean(rounds) if rounds else None,
@@ -1156,6 +1217,7 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
 
 
 def per_game_row(result: dict) -> dict:
+    result = compatible_result(result)
     usage = result["usage"]
     config = result["config"]
     player_a = config.get("player_a", {
@@ -1174,9 +1236,10 @@ def per_game_row(result: dict) -> dict:
         "player_b_policy": player_b["policy"],
         "source_status": result.get("source_status"),
         "source_rounds": result.get("source_round_count"),
-        "model_status": result["status"],
-        "model_rounds": result.get("played_rounds"),
-        "matched_word": result.get("matched_word") or "",
+        "model_status": result["compatible_status"],
+        "model_rounds": result["compatible_total_rounds"],
+        "model_played_rounds": result.get("played_rounds"),
+        "matched_word": result.get("compatible_matched_word") or "",
         "calls": usage.get("calls", 0),
         "usage_present_calls": usage.get("usage_present_calls", 0),
         "error_calls": usage.get("error_calls", 0),
@@ -1301,9 +1364,11 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
     ])
     for result in top_games:
         result_usage = result["usage"]
+        compatible = compatible_result(result)
         lines.append(
             f"| `{result['game_id']}` | {' / '.join(result['starting_pair'])} | "
-            f"{result['played_rounds']} | {result_usage['total_tokens']:,} | "
+            f"{compatible['compatible_total_rounds']} | "
+            f"{result_usage['total_tokens']:,} | "
             f"${result_usage['estimated_cost_usd']:.6f} |"
         )
     lines.extend(pricing_lines(summary.get("pricing") or {}))

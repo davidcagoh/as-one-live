@@ -49,8 +49,11 @@ round:
 - The raw CSV contains long outliers and in-progress games, including
   a 180-round record.
 
-This replication follows the explicit experiment choice of **16
-playable rounds**. A match in round 16 counts as a win.
+This replication follows the source `roundCount` convention of **16
+total rounds including the starting words**. A fixed starting pair is
+round 1, so it permits at most 15 later submissions. A match in round
+16 counts as a win. An identical fixed starting pair is already
+matched in round 1 and requires no model calls.
 
 ## Dataset
 

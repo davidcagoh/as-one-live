@@ -63,7 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
                        help="Free choice: each player picks its own "
                             "first word.")
     p.add_argument("--rounds", type=int, default=10,
-                   help="Cap on played rounds (default 10).")
+                   help="Cap on total source rounds, including fixed "
+                        "starting words (default 10).")
     p.add_argument("--base-url", default=DEFAULT_BASE_URL,
                    help="OpenAI-compatible chat completions endpoint "
                         f"(default: {DEFAULT_BASE_URL}).")
@@ -125,7 +126,7 @@ def main() -> int:
         print("Free choice: each player picks their own first word.")
     print(f"Round cap: {args.rounds}. Writing to {args.out}")
 
-    while not game.matched and game.played_rounds < args.rounds:
+    while not game.matched and game.total_rounds < args.rounds:
         # Simultaneous moves: one snapshot, given to both players.
         # Neither sees the other's current word.
         snapshot = game.snapshot()
@@ -136,13 +137,14 @@ def main() -> int:
         status = "MATCH" if rnd.matched else "no"
         a_show = rnd.a_word + ("" if rnd.a_valid else " (invalid)")
         b_show = rnd.b_word + ("" if rnd.b_valid else " (invalid)")
-        print(f"Round {game.played_rounds}: A={a_show}  B={b_show}  {status}")
+        print(f"Round {rnd.number}: A={a_show}  B={b_show}  {status}")
 
     if game.matched:
-        print(f'Matched on "{game.log[-1].a_word}" in '
-              f"{game.played_rounds} played rounds.")
+        print(f'Matched on "{game.matching_word}" in '
+              f"{game.total_rounds} total rounds "
+              f"({game.played_rounds} played).")
     else:
-        print(f"No match in {args.rounds} played rounds. Draw.")
+        print(f"No match in {args.rounds} total rounds. Draw.")
     return 0
 
 

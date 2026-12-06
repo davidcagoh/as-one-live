@@ -15,7 +15,10 @@
 - A word is also invalid if the configured vocabulary excludes it
 - Both moves must be valid and equal in the same round to win
 - Invalid moves are not committed to play
-- Round cap: 16
+- Round cap: 16 total source rounds
+- A fixed starting pair is round 1, leaving up to 15 submitted moves
+- An identical fixed starting pair is an immediate round-1 win
+- A free-choice first submission is round 1
 - A valid match in round 16 wins
 
 ## Model Policy
@@ -32,7 +35,7 @@
 ## Analysis
 
 - Match rate and draws
-- Played rounds and round-count distribution
+- Total source rounds, submitted played rounds, and round distribution
 - Empty, invalid, and retry rates
 - Prompt, cached, completion, and total tokens
 - Estimated cost from explicit per-million-token prices

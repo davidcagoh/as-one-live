@@ -120,8 +120,23 @@ class Game:
         return len(self.log)
 
     @property
+    def total_rounds(self) -> int:
+        """Cazalets round number, including a fixed starting pair."""
+        return len(self.log) + (1 if self.starting_pair else 0)
+
+    @property
     def matched(self) -> bool:
+        if self.starting_pair and self.starting_pair[0] == self.starting_pair[1]:
+            return True
         return bool(self.log) and self.log[-1].matched
+
+    @property
+    def matching_word(self) -> str | None:
+        if not self.matched:
+            return None
+        if self.starting_pair and self.starting_pair[0] == self.starting_pair[1]:
+            return self.starting_pair[0]
+        return self.log[-1].a_word
 
     def snapshot(self) -> dict:
         """Pre-round state. Both players get this same snapshot, so
@@ -132,6 +147,7 @@ class Game:
             "words_in_play": (a, b),
             "used": list(self.used_words),
             "played_rounds": self.played_rounds,
+            "total_rounds": self.total_rounds,
             "round_cap": self.round_cap,
             "rules": self.rules,
         }
@@ -149,7 +165,7 @@ class Game:
         new_a = a_word if a_ok else a
         new_b = b_word if b_ok else b
         rnd = Round(
-            number=len(self.log) + 1,
+            number=self.total_rounds + 1,
             a_word=new_a,
             b_word=new_b,
             a_valid=a_ok,
@@ -193,13 +209,16 @@ class Game:
         lines.append("|-------|----------|----------|--------|")
         if self.starting_pair:
             a, b = self.starting_pair
-            lines.append(f"| 1 | {a} | {b} | starting pair |")
+            note = (
+                "MATCH, starting pair"
+                if a == b else "starting pair"
+            )
+            lines.append(f"| 1 | {a} | {b} | {note} |")
         for r in self.log:
-            row_no = r.number + (1 if self.starting_pair else 0)
             if r.matched:
                 note = (f"MATCH, game over in "
-                        f"{self.played_rounds} round"
-                        f"{'s' if self.played_rounds != 1 else ''}")
+                        f"{self.total_rounds} round"
+                        f"{'s' if self.total_rounds != 1 else ''}")
             elif not r.a_valid and not r.b_valid:
                 note = "no (both invalid)"
             elif not r.a_valid:
@@ -208,22 +227,22 @@ class Game:
                 note = "no (B invalid)"
             else:
                 note = "no"
-            lines.append(f"| {row_no} | {r.a_word} | {r.b_word} | {note} |")
+            lines.append(f"| {r.number} | {r.a_word} | {r.b_word} | {note} |")
         lines.append("")
         if self.matched:
-            word = self.log[-1].a_word
+            word = self.matching_word
             lines.append("## Result")
             lines.append("")
             lines.append(
-                f"Matched on \"{word}\" in round {self.played_rounds} "
+                f"Matched on \"{word}\" in round {self.total_rounds} "
                 f"({self.played_rounds} played round"
                 f"{'s' if self.played_rounds != 1 else ''}).")
             lines.append("")
-        elif self.played_rounds >= self.round_cap:
+        elif self.total_rounds >= self.round_cap:
             lines.append("## Result")
             lines.append("")
             lines.append(
-                f"No match in {self.round_cap} played rounds. Draw.")
+                f"No match in {self.round_cap} total rounds. Draw.")
             lines.append("")
         return "\n".join(lines)
 

@@ -16,8 +16,12 @@ but cannot silently change it.
   player receives a retry message containing the reason and the
   rejected response.
 - A match requires two valid, identical words in the same round.
-- The default comparison cap is 16 played rounds. A valid match in
-  round 16 wins; otherwise the game is censored as a draw.
+- The default comparison cap is 16 total source rounds. A fixed
+  starting pair is round 1, leaving at most 15 later submissions.
+- An identical fixed starting pair is an immediate round-1 win with no
+  model calls. A free-choice first submission is round 1.
+- A valid match in round 16 wins; otherwise the game is censored as a
+  draw.
 - Fixed-pair games preserve the source order of the two starting
   words. Reversing that order would be a different initialization
   condition.
