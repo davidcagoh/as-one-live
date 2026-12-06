@@ -34,9 +34,11 @@ state which factors were held fixed.
 - **Current evidence:** The
   [Sol versus DeepSeek exploratory panel](../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
   compared 32 fixed starting pairs, three repetitions per pair, and
-  both seat orientations. Mixed-model play averaged 3.50 rounds versus
-  1.30 for Sol self-play; the pair-clustered bootstrap interval for the
-  increase was 1.64 to 2.77 rounds. Match rates were 99.5% and 100%.
+  both seat orientations. The corrected fixed-start report excludes
+  all four identical starts. Across the remaining 30 mixed pairs,
+  mixed-model play averaged 4.66 source-total rounds versus 2.28 for
+  matched Sol self-play; the pair-clustered bootstrap interval for the
+  2.23-round increase was 1.67 to 2.82.
 - **Why not promoted:** The cross-model panel was explicitly
   exploratory. The original self-play-derived behavioral gate was
   replaced before the larger run because it measured rapid convergence
@@ -45,6 +47,9 @@ state which factors were held fixed.
 - **Promotion condition:** Repeat the direction on held-out pairs with
   a protocol and analysis fixed before execution, including rounds-to-
   convergence censoring and pair-level clustering.
+- **Correction:** Raw archives allowed 16 submitted moves. Reporting now
+  projects them onto the source convention where round 1 is the
+  starting pair. Raw records remain unchanged.
 
 ### C2: Convergence style depends on the dyad
 

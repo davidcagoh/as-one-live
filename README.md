@@ -158,10 +158,22 @@ The first public artifact includes three evidence layers:
 | Sol self-play replication | 87 pairs × 3 repetitions | 261/261 matched, mean 1.28 rounds |
 | Sol versus DeepSeek | 32 pairs × 3 repetitions × 2 seat orders | 191/192 matched, mean 3.50 rounds |
 
-For the same 32 starting pairs, mixed-model play required **2.20 more
-rounds** than Sol self-play (pair-clustered bootstrap 95% interval
-`[1.64, 2.77]`). This is exploratory evidence that breaking
+Those are the archived raw-round values. The corrected source-compatible
+fixed-start report excludes all four identical starts: Sol self-play
+averages **2.28 total rounds** over 83 pairs, mixed play averages
+**4.66** with Sol in seat A, and mixed play is **2.23 rounds slower**
+than matched Sol self-play (pair-clustered bootstrap 95% interval
+`[1.67, 2.82]`). This remains exploratory evidence that breaking
 identical-player symmetry changes convergence speed.
+
+Regenerate the correction offline with:
+
+```bash
+python3 -m as_one.analysis.fixed_start_correction report
+```
+
+See the
+[corrected report](experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md).
 
 Seat orientation did not show a reliable aggregate advantage:
 Sol-A minus DeepSeek-A was `0.10` rounds with interval

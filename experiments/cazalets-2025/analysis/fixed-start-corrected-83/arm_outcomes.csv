@@ -1,0 +1,4 @@
+arm,games,units,raw_full_panel_units,raw_full_panel_matches,raw_full_panel_draws,compatible_matches,compatible_draws,raw_mean_played_rounds,compatible_mean_rounds,compatible_median_rounds,calls,total_tokens,estimated_cost_usd
+sol_self,83,249,261,261,0,249,0,1.2811244979919678,2.281124497991968,2,639,81314,0.185148
+sol_a_mixed,30,90,96,96,0,90,0,3.6555555555555554,4.655555555555556,4.0,665,89275,0.1159999
+deepseek_a_mixed,30,90,96,95,1,90,0,3.411111111111111,4.411111111111111,3.0,631,84859,0.1092095

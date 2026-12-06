@@ -1,0 +1,38 @@
+{
+  "derived_games": 83,
+  "derived_path": "experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json",
+  "derived_sha256": "45288f1b7d6e7a179a9c18eabd5ec41d68a3c5f8350c07c63bbdf46a1f2c9f9d",
+  "excluded_games": 4,
+  "excluded_identical_starts": [
+    {
+      "game_id": "9e8c2131-984d-4ed4-8514-699102f38b7f",
+      "source_round_count": 1,
+      "source_status": "won",
+      "starting_pair": "bumble|bumble"
+    },
+    {
+      "game_id": "439c8c2d-b0ce-4ca0-845b-274bb4d4be45",
+      "source_round_count": 1,
+      "source_status": "won",
+      "starting_pair": "bumble|bumble"
+    },
+    {
+      "game_id": "78a5854f-88a6-4a52-b3c3-1dbf14f00a52",
+      "source_round_count": 1,
+      "source_status": "won",
+      "starting_pair": "bumble|bumble"
+    },
+    {
+      "game_id": "df75d9ee-38ee-40b1-a9de-543032a62790",
+      "source_round_count": 1,
+      "source_status": "won",
+      "starting_pair": "hot|hot"
+    }
+  ],
+  "round_convention": "Source roundCount includes the starting words.",
+  "schema_version": 1,
+  "selection_rule": "Exclude fixed starts whose normalized first words are equal; preserve all other source records and order.",
+  "source_games": 87,
+  "source_path": "experiments/cazalets-2025/human-baseline/data/human-first-word-pairs.json",
+  "source_sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254"
+}

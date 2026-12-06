@@ -1,0 +1,122 @@
+{
+  "analysis": "fixed_start_noninidentical_83",
+  "arms": {
+    "deepseek_a_mixed": {
+      "compatible_draws": 0,
+      "compatible_matches": 90,
+      "compatible_mean_rounds": 4.411111111111111,
+      "compatible_median_rounds": 3.0,
+      "games": 30,
+      "raw_full_panel_draws": 1,
+      "raw_full_panel_matches": 95,
+      "raw_full_panel_units": 96,
+      "raw_mean_played_rounds": 3.411111111111111,
+      "units": 90,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 631,
+        "completion_tokens": 2194,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.1092095,
+        "latency_ms_mean": 718.5161505546752,
+        "latency_ms_p95": 1146.456,
+        "prompt_tokens": 82665,
+        "reasoning_tokens": 0,
+        "total_tokens": 84859,
+        "usage_present_calls": 631
+      }
+    },
+    "sol_a_mixed": {
+      "compatible_draws": 0,
+      "compatible_matches": 90,
+      "compatible_mean_rounds": 4.655555555555556,
+      "compatible_median_rounds": 4.0,
+      "games": 30,
+      "raw_full_panel_draws": 0,
+      "raw_full_panel_matches": 96,
+      "raw_full_panel_units": 96,
+      "raw_mean_played_rounds": 3.6555555555555554,
+      "units": 90,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 665,
+        "completion_tokens": 2314,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.1159999,
+        "latency_ms_mean": 731.8726270676692,
+        "latency_ms_p95": 1218.516,
+        "prompt_tokens": 86961,
+        "reasoning_tokens": 0,
+        "total_tokens": 89275,
+        "usage_present_calls": 665
+      }
+    },
+    "sol_self": {
+      "compatible_draws": 0,
+      "compatible_matches": 249,
+      "compatible_mean_rounds": 2.281124497991968,
+      "compatible_median_rounds": 2,
+      "games": 83,
+      "raw_full_panel_draws": 0,
+      "raw_full_panel_matches": 261,
+      "raw_full_panel_units": 261,
+      "raw_mean_played_rounds": 1.2811244979919678,
+      "units": 249,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 639,
+        "completion_tokens": 2815,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.185148,
+        "latency_ms_mean": 891.6986776212833,
+        "latency_ms_p95": 1121.673,
+        "prompt_tokens": 78499,
+        "reasoning_tokens": 0,
+        "total_tokens": 81314,
+        "usage_present_calls": 639
+      }
+    }
+  },
+  "human": {
+    "nonidentical_games": 83,
+    "won_within_16": 61,
+    "won_within_16_rate": 0.7349397590361446
+  },
+  "input_packet": "experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json",
+  "input_packet_sha256": "45288f1b7d6e7a179a9c18eabd5ec41d68a3c5f8350c07c63bbdf46a1f2c9f9d",
+  "input_runs": {
+    "deepseek_a_mixed_manifest_sha256": "13a48711c3854d0bcf63db3520797773c2f68fb8381aa8d641e5ecd823bc6a9d",
+    "sol_a_mixed_manifest_sha256": "62fe45dd4fbc426bb1ae60735250f11c6f8cfb34936abe3e785ae3d0fcc57727",
+    "sol_self_manifest_sha256": "f693ef4d6d9758c20d6b1878ac518171a3f3b8425c83a5befc9dc61bbc6b7b8b"
+  },
+  "model_calls": 0,
+  "paired": {
+    "mixed_minus_self": {
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 22,
+      "ci_high": 2.816666666666667,
+      "ci_low": 1.6666666666666667,
+      "direction": {
+        "equal": 3,
+        "faster": 0,
+        "slower": 27
+      },
+      "mean_difference": 2.2333333333333334,
+      "pairs": 30
+    },
+    "sol_a_minus_deepseek_a": {
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 22,
+      "ci_high": 0.9444444444444446,
+      "ci_low": -0.46666666666666656,
+      "direction": {
+        "equal": 5,
+        "faster": 10,
+        "slower": 15
+      },
+      "mean_difference": 0.24444444444444452,
+      "pairs": 30
+    }
+  },
+  "status": "exploratory"
+}

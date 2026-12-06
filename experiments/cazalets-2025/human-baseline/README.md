@@ -68,6 +68,12 @@ matched in round 1 and requires no model calls.
 
 The file is kept unchanged from the supplied extracted JSON.
 
+`data/derived/fixed-start-nonidentical-83.json` is the comparison
+derivative. It removes the `hot`/`hot` record and all three
+`bumble`/`bumble` records, leaving 83 nonidentical starts. The
+adjacent manifest records all four exclusions, both hashes, and the
+selection rule.
+
 ## Human-GPT-4o Sequences
 
 `data/human-bot-games.jsonl` contains 193 valid English
