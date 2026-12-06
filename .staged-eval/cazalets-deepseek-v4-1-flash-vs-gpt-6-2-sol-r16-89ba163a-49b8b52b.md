@@ -56,3 +56,25 @@ New canary records inspected:
   ending on matching `probe`.
 - `sushi`/`computer` repetition 2: 6 rounds through table/stone
   associations, ending on matching `marble`.
+
+## Amended Stage 3 — Half
+
+- Size: 48 games (16 starting pairs × 3 repetitions), run concurrently
+  with the reverse orientation at two workers each
+- Measurements: 48/48 complete; 334/334 token traces; zero errors and
+  zero invalid results; estimated cost USD 0.0577666 with exact
+  reconciliation; mean latency 715.1 ms and p95 1144.7 ms.
+- Outcomes: 47 matches, 1 draw; mean 3.375 rounds; median 2.
+- Concurrency check: both orientation logs advanced throughout the
+  simultaneous run without stalls or rate-limit tracebacks.
+- Result: **PASS** on the amended technical gate.
+
+New half-stage records inspected:
+
+- `hello`/`flower` repetition 1: 11 rounds through tropical/flower
+  associations into ocean vocabulary, ending on `ocean`; three repeats
+  were rejected and retried.
+- `dog`/`star` repetition 2: 9 rounds through night/sky into a
+  fairy-tale phrase, ending on `before`; two repeats were rejected.
+- `love`/`model` repetition 2: 5 rounds through beauty/role and royalty
+  associations, ending on `king`.

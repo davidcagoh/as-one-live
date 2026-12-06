@@ -54,3 +54,24 @@ New canary records inspected:
 - `dog`/`planet` repetition 3: 6 rounds moving through
   `pluto`/`earth`, `orbit`/`moon`, and related space terms, ending on
   `force`.
+
+## Amended Stage 3 — Half
+
+- Size: 48 games (16 starting pairs × 3 repetitions), run concurrently
+  with the reverse orientation at two workers each
+- Measurements: 48/48 complete; 384/384 token traces; zero errors,
+  invalid results, or both-invalid rounds; estimated cost USD 0.0680516
+  with exact reconciliation; mean latency 735.6 ms and p95 1235.7 ms.
+- Outcomes: 48 matches; mean 4.000 rounds; median 3.
+- Concurrency check: both orientation logs advanced throughout the
+  simultaneous run without stalls or rate-limit tracebacks.
+- Result: **PASS** on the amended technical gate.
+
+New half-stage records inspected:
+
+- `love`/`model` repetition 1: 12 rounds through role/ideal and
+  prototype/criterion paths, ending on `blueprint`.
+- `cat`/`smile` repetition 1: 11 rounds through cat/temperament and
+  light/darkness associations, ending on `dusk`.
+- `scotland`/`cat` repetition 1: 9 rounds through Highlands/wildcat and
+  big-cat/royalty paths, ending on `crown`.
