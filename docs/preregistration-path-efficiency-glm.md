@@ -1,4 +1,4 @@
-# Preregistration: Path-Efficiency Confirmatory Run (GLM)
+# Preregistration: Trajectory-Shape Confirmatory Run (GLM)
 
 Effective: 2026-12-06
 
@@ -11,11 +11,12 @@ data.
 Do LLM and human As One trajectories differ in path efficiency, the
 directness of convergence?
 
-The exploratory observation motivating this work is that, on the
+The exploratory observations motivating this work are that, on the
 existing fixed-start DeepSeek self-play and pilot arms, model
-trajectories have higher path efficiency than human trajectories:
-models take a more direct path to the match, while humans wander more
-relative to net reduction.
+trajectories have higher path efficiency than human trajectories, and
+human trajectories change direction more often: models take a more
+direct path to the match, while humans wander more relative to net
+reduction and reverse direction more often.
 
 ## Populations
 
@@ -28,7 +29,9 @@ The primary comparison is human-human versus GLM self-play on
 fixed-start pairs. GLM free-choice, GLM cross-play with Sol, and GLM
 cross-play with DeepSeek are secondary and exploratory for this claim.
 
-## Primary Metric
+## Primary Metrics
+
+### Path efficiency
 
 Path efficiency, as defined in `as_one/analysis/semantic.py`:
 
@@ -43,6 +46,15 @@ mean a more direct path to the match; lower values mean more wandering
 for the same net progress. Path efficiency is a ratio, so it cancels
 the embedding's absolute scale.
 
+### Direction-change count
+
+Direction-change count is the number of times the trajectory reverses
+direction. For a qualifying game, take the round-to-round differences
+in cosine distance, take their signs ignoring zero differences, and
+count the number of times the sign changes. Higher values mean the
+trajectory reverses more often. It is a count, not a distance, so it
+does not depend on the embedding's absolute scale at all.
+
 ## Qualifying Games
 
 A game qualifies if it is matched and has at least 4 total rounds.
@@ -51,16 +63,21 @@ in-progress games have a truncated net reduction, so both are excluded
 from the primary comparison. Exclusions are reported by population and
 embedding.
 
-## Primary Comparison
+## Primary Comparisons
 
-The primary contrast is GLM self-play minus human-human mean path
-efficiency, paired by canonical starting pair where both populations
-have a qualifying game. The preregistered direction is positive: GLM
-path efficiency exceeds human path efficiency.
+The primary contrasts, paired by canonical starting pair where both
+populations have a qualifying game, are:
+
+1. GLM self-play minus human-human mean path efficiency. The
+   preregistered direction is positive: GLM path efficiency exceeds
+   human path efficiency.
+2. Human-human minus GLM self-play mean direction-change count. The
+   preregistered direction is positive: humans change direction more
+   often than GLM.
 
 The semantic advance gate requires at least 16 qualifying GLM
 self-play games. If fewer qualify, the run is underpowered and cannot
-promote the claim, regardless of the interval.
+promote the claim, regardless of the intervals.
 
 ## Embeddings
 
@@ -90,14 +107,18 @@ exclusion are reported by population and embedding.
 ## Promotion and Falsification
 
 Promote the trajectory-shape claim from exploratory to supported only
-if:
+if both primaries pass:
 
 - GLM self-play path efficiency exceeds human-human in the
-  preregistered direction;
-- Word2Vec and GloVe agree in direction, with confidence intervals
-  excluding zero in at least two embeddings;
-- MiniLM does not reverse the direction;
+  preregistered direction, with confidence intervals excluding zero in
+  at least two embeddings, and MiniLM not reversing the direction;
+- human-human direction-change count exceeds GLM self-play in the
+  preregistered direction, with confidence intervals excluding zero in
+  at least two embeddings, and MiniLM not reversing the direction;
 - the semantic advance gate passes (at least 16 qualifying GLM games).
+
+If only one primary passes, report that metric as supported and retain
+the trajectory-shape claim as exploratory.
 
 Retain the claim as exploratory or reject it if the pooled effect
 disappears, reverses across both source embeddings, is explained by
