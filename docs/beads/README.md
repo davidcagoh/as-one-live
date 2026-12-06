@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 98 issues: 60 closed, 2 in progress, 36 open
+- 99 issues: 61 closed, 2 in progress, 36 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -48,6 +48,10 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
   2.98 for GLM self-play and 3.71-4.44 for mixed arms.
 - The GLM panel used 16,343 calls, 2,398,903 tokens, and `$4.006513`.
   GLM accounted for `$2.845922` of that spend.
+- Exact distances-only trajectories are available for all three
+  preregistered embeddings. Coverage starts from 261 GLM input games;
+  exact OOV lookup leaves 249 analyzable Word2Vec units, 252 GloVe
+  units, and 261 MiniLM units. OOV words are recorded per manifest.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is
