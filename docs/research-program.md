@@ -86,6 +86,7 @@ Implemented and evaluated:
 - Identical GPT-6.2 Sol self-play replication
 - Cross-model GPT-6.2 Sol versus DeepSeek full exploratory panel
 - Four-arm free-choice panel for both self-play and mixed orientations
+- GLM-5.3 cross-pairing panel under free choice and fixed start
 - Human versus free-choice model comparison with capped timing
 - Exploratory MiniLM semantic trajectories
 - Cross-embedding semantic dyad analysis
@@ -130,6 +131,15 @@ above 99.2%, with capped means from 1.79 to 4.39. Mixed Sol/DeepSeek
 took 2.60 more capped rounds than Sol self-play; DeepSeek/Sol took
 1.74 more than DeepSeek self-play. Sol in seat A was 0.79 rounds slower
 than DeepSeek in seat A.
+
+The GLM-5.3 panel extended the model-family comparison to five
+GLM-containing dyads under both initializations. GLM self-play matched
+261/261 in 2.59 capped free-choice rounds; mixed GLM arms took
+3.42-4.01 rounds. Among 83 nonidentical fixed starts, GLM self-play
+averaged 2.98 total rounds and mixed GLM arms averaged 3.71-4.44. The
+panel cost `$4.006513`; one Sol/GLM protocol stop is preserved. This
+reproduces the slower-mixed-dyad direction in a third model family
+without promoting the claim out of exploratory status.
 
 These results remain exploratory because the behavioral analyses were
 not preregistered and the free-choice panel was run after prior model

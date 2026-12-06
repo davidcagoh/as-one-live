@@ -11,6 +11,7 @@ as_one/
   trace.py            Unified decision/compute/cost trace
   analysis/
     stage_gate.py     Deterministic staged-run gates
+    glm_panel.py      GLM-5.3 panel outcomes, first words, and spend
     dyad_trajectories.py
                       Semantic trajectory and bootstrap analysis
     semantic_pilot.py

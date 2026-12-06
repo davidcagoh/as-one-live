@@ -150,13 +150,14 @@ first submitted pair is round 1, matching the human protocol.
 
 ## Current Cazalets Result
 
-The first public artifact includes three evidence layers:
+The first public artifact includes four evidence layers:
 
 | Comparison | Evidence | Main result |
 |---|---|---|
 | DeepSeek self-play | 87 pairs, one run each | 87/87 matched, mean 1.64 rounds |
 | Sol self-play replication | 87 pairs × 3 repetitions | 261/261 matched, mean 1.28 rounds |
 | Sol versus DeepSeek | 32 pairs × 3 repetitions × 2 seat orders | 191/192 matched, mean 3.50 rounds |
+| GLM-5.3 panel | 5 dyads × 2 initializations × 87 × 3 | 2,602/2,610 matched; exploratory |
 
 Those are the archived raw-round values. The corrected source-compatible
 fixed-start report excludes all four identical starts: Sol self-play
@@ -187,6 +188,18 @@ evidence of general LLM superiority.
 See the
 [free-choice comparison](experiments/cazalets-2025/analysis/free-choice-comparison/report.md).
 
+The GLM-5.3 cross-pairing panel added GLM self-play and both GLM seat
+orientations against Sol and DeepSeek. Under free choice, GLM self-play
+matched 261/261 in 2.59 capped rounds; mixed GLM arms took 3.42-4.01
+rounds. Among 83 nonidentical fixed starts, GLM self-play averaged 2.98
+rounds and mixed GLM arms averaged 3.71-4.44. The panel made 16,343
+calls and cost `$4.006513`. One Sol/GLM protocol error is preserved.
+These results remain exploratory but extend the slower-mixed-dyad
+direction to a third model family.
+
+See the
+[GLM-5.3 panel report](experiments/cazalets-2025/analysis/glm-5.3-panel/report.md).
+
 Seat orientation did not show a reliable aggregate advantage:
 Sol-A minus DeepSeek-A was `0.10` rounds with interval
 `[-0.60, 0.82]`.
@@ -196,6 +209,7 @@ Detailed records:
 - [Sol self-play gate](experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/replication-gate.md)
 - [Cross-model decision and dry stop](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/cross-model-dry-decision.md)
 - [Cross-model full exploratory results](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
+- [GLM-5.3 full panel](experiments/cazalets-2025/model-replications/glm-5.3-panel/README.md)
 
 ## Claims Ladder
 
@@ -272,7 +286,8 @@ result completeness, mixed-player configuration, and stage gates.
   randomized replay of the model protocol.
 - Fixed starting-pair replications are not the source study's
   free-choice initialization.
-- Current mixed-model evidence covers one model pair and 32 source pairs.
+- Current mixed-model evidence is exploratory and spans different pair
+  samples, initialization regimes, and provider controls.
 - Provider sampling defaults and reasoning controls differ by model and
   are frozen in each configuration.
 - Semantic trajectory metrics remain exploratory; earlier metric and

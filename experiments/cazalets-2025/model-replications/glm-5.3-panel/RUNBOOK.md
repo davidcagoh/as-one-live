@@ -81,3 +81,16 @@ stage.
 - Keep free-choice, fixed-start, and raw-versus-corrected results
   separate.
 - Results remain exploratory.
+
+## Analysis
+
+After all ten arms pass or stop with preserved evidence, regenerate the
+machine-readable summary, outcome tables, first-word distributions, and
+token accounting:
+
+```bash
+python3 -m as_one.analysis.glm_panel
+```
+
+See the [panel summary](README.md) and
+[consolidated report](../../analysis/glm-5.3-panel/report.md).
