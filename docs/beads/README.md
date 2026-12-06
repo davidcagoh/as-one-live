@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 89 issues: 48 closed, 3 in progress, 38 open
+- 97 issues: 56 closed, 3 in progress, 38 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -21,21 +21,26 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 | ID | Status | Work |
 |---|---|---|
 | `aso-o32.2.4.6` | human decision, in progress | Decide whether GLM becomes an exploratory generalization arm |
-| `aso-o32.2.4.9` | blocked | Freeze Sol-GLM configs if the decision is GO |
-| `aso-o32.2.4.10` | blocked | Run the staged Sol-GLM panel after configuration |
-| `aso-o32.2.4.7` | blocked | Integrate the model panel into the statistical plan and claim register |
+| `aso-o32.2.4.9` | open | Freeze Sol-GLM configs if the decision is GO |
+| `aso-o32.2.4.10` | open | Run the staged Sol-GLM panel after configuration |
+| `aso-o32.2.4.7` | dependency-gated | Integrate the model panel into the statistical plan and claim register |
 | `aso-o32.7.1` | open | Write the research report and audit claims |
 | `aso-o32.7.2` | open | Package the final reproducible artifact and data documentation |
 | `aso-o32.7.3` | open | Conduct full program completion review |
 
 ## Latest Evidence
 
-- Sol self-play: 261/261 matches, mean 1.28 rounds.
-- Sol versus DeepSeek: 191/192 matches across both orientations.
-- Mixed play averaged 3.50 rounds versus 1.30 for Sol self-play on the
-  same 32 pairs.
-- Paired increase: 2.20 rounds, bootstrap 95% interval `[1.64, 2.77]`.
-- Seat orientation showed no reliable aggregate advantage.
+- Corrected fixed-start Sol self-play: 249/249 matches, mean 2.28
+  total rounds after excluding identical starts.
+- Corrected fixed-start mixed pairings: 4.66 and 4.41 total rounds.
+- Human free choice matched within 16 rounds in 65/87 games (74.7%).
+- Free-choice model arms matched at or above 99.2%, with means from
+  1.79 to 4.39 total rounds.
+- Mixed Sol/DeepSeek took 2.60 more capped rounds than Sol self-play;
+  DeepSeek/Sol took 1.74 more than DeepSeek self-play.
+- Four-arm free-choice panel spend: `$1.032166` under the USD 8 guard.
+- One Sol/DeepSeek unit is preserved as a protocol stop after repeated
+  invalid responses.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is
