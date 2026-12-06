@@ -1,0 +1,768 @@
+{
+  "board_markdown": "# Live As One game: free choice\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\nFree choice. There is no fixed starting pair. Each player picks their own first word, any word at all, simultaneously, just like the humans do.\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | hello | pickle | no |\n| 2 | dill | sweet | no |\n| 3 | relish | bread | no |\n| 4 | sandwich | mustard | no |\n| 5 | yellow | yellow | MATCH, game over in 5 rounds |\n\n## Result\n\nMatched on \"yellow\" in round 5 (5 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 40,
+      "content": "hello",
+      "estimated_cost_usd": 0.0003524,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 957.933,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "hello"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "pickle",
+      "estimated_cost_usd": 0.00018959999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 831.52,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "pickle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 168,
+      "content": "dill",
+      "estimated_cost_usd": 0.0009128000000000001,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1847.478,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "dill"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 29,
+      "content": "sweet",
+      "estimated_cost_usd": 0.0003012,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 963.406,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sweet"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 60,
+      "content": "relish",
+      "estimated_cost_usd": 0.0004474,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1125.378,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "relish"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 13,
+      "content": "pickle is used... \"relish\"</think>relish",
+      "estimated_cost_usd": 0.00024059999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 843.251,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "validation_error": "already used",
+      "word": "pickle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 39,
+      "content": "bread",
+      "estimated_cost_usd": 0.000383,
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 999.434,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "bread"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "content": "sandwich",
+      "estimated_cost_usd": 0.000274,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 735.476,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sandwich"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "content": "mustard",
+      "estimated_cost_usd": 0.000274,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 901.776,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mustard"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "yellow",
+      "estimated_cost_usd": 0.00020639999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 720.732,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 138,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "yellow"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "yellow",
+      "estimated_cost_usd": 0.00020639999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 817.409,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 138,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "yellow"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "free_choice",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "sha256": "d10fb53d778bfcb3adc1b3d0775f0ef7cde930e385203896a195b979a8d9a813"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T21:02:33.834899+00:00",
+  "decision_compute": {
+    "attempts": 11,
+    "errors": 0,
+    "estimated_cost_usd": 0.0037878,
+    "latency_ms_mean": 976.7084545454545,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 396,
+      "prompt_tokens": 1461,
+      "total_tokens": 1857
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "hello",
+        "word": "hello"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 40,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 166
+      },
+      "cost": {
+        "amount": 0.0003524,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 957.933,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "pickle",
+        "word": "pickle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 0.00018959999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 831.52,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "dill",
+        "word": "dill"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 168,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 292
+      },
+      "cost": {
+        "amount": 0.0009128000000000001,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1847.478,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sweet",
+        "word": "sweet"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 29,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 153
+      },
+      "cost": {
+        "amount": 0.0003012,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 963.406,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "relish",
+        "word": "relish"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 60,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 191
+      },
+      "cost": {
+        "amount": 0.0004474,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1125.378,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "pickle is used... \"relish\"</think>relish",
+        "word": "pickle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 13,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 144
+      },
+      "cost": {
+        "amount": 0.00024059999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 843.251,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [
+          "already used"
+        ],
+        "status": "invalid"
+      }
+    },
+    {
+      "action": {
+        "raw": "bread",
+        "word": "bread"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 39,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 190
+      },
+      "cost": {
+        "amount": 0.000383,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 2,
+      "latency_ms": 999.434,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sandwich",
+        "word": "sandwich"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 19,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 155
+      },
+      "cost": {
+        "amount": 0.000274,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 735.476,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mustard",
+        "word": "mustard"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 19,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 155
+      },
+      "cost": {
+        "amount": 0.000274,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 901.776,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "yellow",
+        "word": "yellow"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 138,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 0.00020639999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 720.732,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "yellow",
+        "word": "yellow"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 138,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 0.00020639999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 817.409,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "free-0038",
+  "initial_words": [
+    "hello",
+    "pickle"
+  ],
+  "initialization": "free_choice",
+  "matched_word": "yellow",
+  "played_rounds": 5,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "hello",
+      "b_valid": true,
+      "b_word": "pickle",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "dill",
+      "b_valid": true,
+      "b_word": "sweet",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "relish",
+      "b_valid": true,
+      "b_word": "bread",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "sandwich",
+      "b_valid": true,
+      "b_word": "mustard",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "yellow",
+      "b_valid": true,
+      "b_word": "yellow",
+      "matched": true,
+      "round": 5
+    }
+  ],
+  "run_id": "glm53-free-choice-glm-glm-v1",
+  "schema_version": 2,
+  "selection_rank": 38,
+  "source_round_count": null,
+  "source_status": null,
+  "starting_pair": [],
+  "starting_pair_original": null,
+  "status": "matched",
+  "total_rounds": 5,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 11,
+    "completion_tokens": 396,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0037878,
+    "latency_ms_mean": 976.7084545454545,
+    "latency_ms_p95": 1847.478,
+    "prompt_tokens": 1461,
+    "reasoning_tokens": 0,
+    "total_tokens": 1857,
+    "usage_present_calls": 11
+  }
+}

@@ -1,0 +1,1789 @@
+{
+  "board_markdown": "# Live As One game: free choice\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\nFree choice. There is no fixed starting pair. Each player picks their own first word, any word at all, simultaneously, just like the humans do.\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | happy | ocean | no |\n| 2 | blissful | blue | no |\n| 3 | feeling | sky | no |\n| 4 | high | free | no |\n| 5 | soaring | open | no |\n| 6 | wind | wide | no |\n| 7 | expanse | spread | no |\n| 8 | vast | range | no |\n| 9 | scope | sweeping | no |\n| 10 | vista | broad | no |\n| 11 | panorama | view | no |\n| 12 | horizon | scene | no |\n| 13 | panoramic | landscape | no |\n| 14 | scenic | scenic | MATCH, game over in 14 rounds |\n\n## Result\n\nMatched on \"scenic\" in round 14 (14 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "content": "happy",
+      "estimated_cost_usd": 0.0002996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1118.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "happy"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "Ocean",
+      "estimated_cost_usd": 3.84e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 460.481,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 120,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "ocean"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "blissful",
+      "estimated_cost_usd": 0.00019559999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 794.594,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blissful"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "Blue",
+      "estimated_cost_usd": 3.78e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 490.254,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 118,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blue"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 35,
+      "content": "feeling",
+      "estimated_cost_usd": 0.00033739999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 814.858,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "feeling"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sky",
+      "estimated_cost_usd": 3.99e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 567.918,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sky"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 30,
+      "content": "high",
+      "estimated_cost_usd": 0.0003182,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1069.656,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "high"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "free",
+      "estimated_cost_usd": 4.05e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 511.802,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 127,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "free"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 53,
+      "content": "soaring",
+      "estimated_cost_usd": 0.000425,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 933.687,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 137,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "soaring"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "open",
+      "estimated_cost_usd": 4.17e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 464.478,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "open"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 61,
+      "content": "wind",
+      "estimated_cost_usd": 0.0004658,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1058.498,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 141,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "wind"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "wide",
+      "estimated_cost_usd": 4.29e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 419.428,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 135,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "wide"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 48,
+      "content": "expanse",
+      "estimated_cost_usd": 0.00041420000000000004,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1086.619,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 145,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "expanse"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "spread",
+      "estimated_cost_usd": 4.5299999999999997e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 482.676,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 139,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "spread"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 35,
+      "content": "vast",
+      "estimated_cost_usd": 0.00036679999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 776.166,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 152,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "vast"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "range",
+      "estimated_cost_usd": 4.5299999999999997e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 410.693,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 143,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "range"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 26,
+      "content": "scope",
+      "estimated_cost_usd": 0.00033,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 919.813,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 154,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "scope"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "sweeping",
+      "estimated_cost_usd": 4.8899999999999996e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 437.464,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 147,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sweeping"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 23,
+      "content": "vista",
+      "estimated_cost_usd": 0.0003224,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 996.338,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 158,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "vista"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "broad",
+      "estimated_cost_usd": 4.7699999999999994e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 410.913,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "broad"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 15,
+      "content": "panorama",
+      "estimated_cost_usd": 0.00029279999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 920.208,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 162,
+      "reasoning_tokens": 0,
+      "round": 11,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "panorama"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "view",
+      "estimated_cost_usd": 4.8899999999999996e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 423.502,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 155,
+      "reasoning_tokens": 0,
+      "round": 11,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "view"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "content": "horizon",
+      "estimated_cost_usd": 0.000316,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 765.895,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 166,
+      "reasoning_tokens": 0,
+      "round": 12,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "horizon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "scene",
+      "estimated_cost_usd": 5.009999999999999e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 448.925,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 159,
+      "reasoning_tokens": 0,
+      "round": 12,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "scene"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "panoramic",
+      "estimated_cost_usd": 0.00026,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 818.296,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 170,
+      "reasoning_tokens": 0,
+      "round": 13,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "panoramic"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "landscape",
+      "estimated_cost_usd": 5.25e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 426.2,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 163,
+      "reasoning_tokens": 0,
+      "round": 13,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "landscape"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "scenic",
+      "estimated_cost_usd": 0.0002612,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 706.974,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 174,
+      "reasoning_tokens": 0,
+      "round": 14,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "scenic"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "scenic",
+      "estimated_cost_usd": 5.3700000000000004e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 504.185,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 167,
+      "reasoning_tokens": 0,
+      "round": 14,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "scenic"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "free_choice",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "none",
+        "temperature": 1.0
+      },
+      "model": "deepseek-v4.1-flash",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.006,
+        "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-deepseek.json",
+      "sha256": "87294d12fb10fe74b32f33dfa5f9447a08f7fdbd819763f405cb64c6369bf2c6"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T21:08:17.083054+00:00",
+  "decision_compute": {
+    "attempts": 28,
+    "errors": 0,
+    "estimated_cost_usd": 0.0052385999999999995,
+    "latency_ms_mean": 687.0959285714285,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 420,
+      "prompt_tokens": 4053,
+      "total_tokens": 4473
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "happy",
+        "word": "happy"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 154
+      },
+      "cost": {
+        "amount": 0.0002996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1118.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Ocean",
+        "word": "ocean"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 120,
+        "total_tokens": 122
+      },
+      "cost": {
+        "amount": 3.84e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 460.481,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "blissful",
+        "word": "blissful"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 0.00019559999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 794.594,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Blue",
+        "word": "blue"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 118,
+        "total_tokens": 120
+      },
+      "cost": {
+        "amount": 3.78e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 490.254,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "feeling",
+        "word": "feeling"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 35,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 166
+      },
+      "cost": {
+        "amount": 0.00033739999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 814.858,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sky",
+        "word": "sky"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 127
+      },
+      "cost": {
+        "amount": 3.99e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 567.918,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "high",
+        "word": "high"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 30,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 163
+      },
+      "cost": {
+        "amount": 0.0003182,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1069.656,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "free",
+        "word": "free"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 127,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 4.05e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 511.802,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "soaring",
+        "word": "soaring"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 53,
+        "kind": "tokens",
+        "prompt_tokens": 137,
+        "total_tokens": 190
+      },
+      "cost": {
+        "amount": 0.000425,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 933.687,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "open",
+        "word": "open"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 133
+      },
+      "cost": {
+        "amount": 4.17e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 464.478,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "wind",
+        "word": "wind"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 61,
+        "kind": "tokens",
+        "prompt_tokens": 141,
+        "total_tokens": 202
+      },
+      "cost": {
+        "amount": 0.0004658,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1058.498,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "wide",
+        "word": "wide"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 135,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 4.29e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 419.428,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "expanse",
+        "word": "expanse"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 48,
+        "kind": "tokens",
+        "prompt_tokens": 145,
+        "total_tokens": 193
+      },
+      "cost": {
+        "amount": 0.00041420000000000004,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1086.619,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "spread",
+        "word": "spread"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 139,
+        "total_tokens": 142
+      },
+      "cost": {
+        "amount": 4.5299999999999997e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 482.676,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "vast",
+        "word": "vast"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 35,
+        "kind": "tokens",
+        "prompt_tokens": 152,
+        "total_tokens": 187
+      },
+      "cost": {
+        "amount": 0.00036679999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 776.166,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "range",
+        "word": "range"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 143,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 4.5299999999999997e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 410.693,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "scope",
+        "word": "scope"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 26,
+        "kind": "tokens",
+        "prompt_tokens": 154,
+        "total_tokens": 180
+      },
+      "cost": {
+        "amount": 0.00033,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 919.813,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sweeping",
+        "word": "sweeping"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 147,
+        "total_tokens": 151
+      },
+      "cost": {
+        "amount": 4.8899999999999996e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 437.464,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "vista",
+        "word": "vista"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 23,
+        "kind": "tokens",
+        "prompt_tokens": 158,
+        "total_tokens": 181
+      },
+      "cost": {
+        "amount": 0.0003224,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 996.338,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "broad",
+        "word": "broad"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 153
+      },
+      "cost": {
+        "amount": 4.7699999999999994e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 410.913,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "panorama",
+        "word": "panorama"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 15,
+        "kind": "tokens",
+        "prompt_tokens": 162,
+        "total_tokens": 177
+      },
+      "cost": {
+        "amount": 0.00029279999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 920.208,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 11,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "view",
+        "word": "view"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 155,
+        "total_tokens": 157
+      },
+      "cost": {
+        "amount": 4.8899999999999996e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 423.502,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 11,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "horizon",
+        "word": "horizon"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 19,
+        "kind": "tokens",
+        "prompt_tokens": 166,
+        "total_tokens": 185
+      },
+      "cost": {
+        "amount": 0.000316,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 765.895,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 12,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "scene",
+        "word": "scene"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 159,
+        "total_tokens": 161
+      },
+      "cost": {
+        "amount": 5.009999999999999e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 448.925,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 12,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "panoramic",
+        "word": "panoramic"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 170,
+        "total_tokens": 175
+      },
+      "cost": {
+        "amount": 0.00026,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 818.296,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 13,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "landscape",
+        "word": "landscape"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 163,
+        "total_tokens": 166
+      },
+      "cost": {
+        "amount": 5.25e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 426.2,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 13,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "scenic",
+        "word": "scenic"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 174,
+        "total_tokens": 178
+      },
+      "cost": {
+        "amount": 0.0002612,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 706.974,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 14,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "scenic",
+        "word": "scenic"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 167,
+        "total_tokens": 170
+      },
+      "cost": {
+        "amount": 5.3700000000000004e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 504.185,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 14,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "free-0016",
+  "initial_words": [
+    "happy",
+    "ocean"
+  ],
+  "initialization": "free_choice",
+  "matched_word": "scenic",
+  "played_rounds": 14,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "happy",
+      "b_valid": true,
+      "b_word": "ocean",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "blissful",
+      "b_valid": true,
+      "b_word": "blue",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "feeling",
+      "b_valid": true,
+      "b_word": "sky",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "high",
+      "b_valid": true,
+      "b_word": "free",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "soaring",
+      "b_valid": true,
+      "b_word": "open",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "wind",
+      "b_valid": true,
+      "b_word": "wide",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "expanse",
+      "b_valid": true,
+      "b_word": "spread",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "vast",
+      "b_valid": true,
+      "b_word": "range",
+      "matched": false,
+      "round": 8
+    },
+    {
+      "a_valid": true,
+      "a_word": "scope",
+      "b_valid": true,
+      "b_word": "sweeping",
+      "matched": false,
+      "round": 9
+    },
+    {
+      "a_valid": true,
+      "a_word": "vista",
+      "b_valid": true,
+      "b_word": "broad",
+      "matched": false,
+      "round": 10
+    },
+    {
+      "a_valid": true,
+      "a_word": "panorama",
+      "b_valid": true,
+      "b_word": "view",
+      "matched": false,
+      "round": 11
+    },
+    {
+      "a_valid": true,
+      "a_word": "horizon",
+      "b_valid": true,
+      "b_word": "scene",
+      "matched": false,
+      "round": 12
+    },
+    {
+      "a_valid": true,
+      "a_word": "panoramic",
+      "b_valid": true,
+      "b_word": "landscape",
+      "matched": false,
+      "round": 13
+    },
+    {
+      "a_valid": true,
+      "a_word": "scenic",
+      "b_valid": true,
+      "b_word": "scenic",
+      "matched": true,
+      "round": 14
+    }
+  ],
+  "run_id": "glm53-free-choice-glm-deepseek-v1",
+  "schema_version": 2,
+  "selection_rank": 16,
+  "source_round_count": null,
+  "source_status": null,
+  "starting_pair": [],
+  "starting_pair_original": null,
+  "status": "matched",
+  "total_rounds": 14,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 28,
+    "completion_tokens": 420,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0052385999999999995,
+    "latency_ms_mean": 687.0959285714285,
+    "latency_ms_p95": 1086.619,
+    "prompt_tokens": 4053,
+    "reasoning_tokens": 0,
+    "total_tokens": 4473,
+    "usage_present_calls": 28
+  }
+}

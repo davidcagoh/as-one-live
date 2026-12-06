@@ -14,3 +14,10 @@
 - Cost `$0.060238`; projected full-arm cost `$0.403134`.
 - Reviewed `001/r01`, `006/r03`, and `013/r03`; identical start remained zero-call.
 - Gate: PASS.
+
+## Stage 3 half
+
+- 132/132 complete; 131 matches and 1 cap draw; 653 decisions; mean 2.470.
+- Cost `$0.205275`; projected full-arm cost `$0.405885`.
+- Reviewed `001/r01`, `040/r01`, and `044/r03`; the draw is preserved.
+- Gate: PASS.

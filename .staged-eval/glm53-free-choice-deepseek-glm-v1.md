@@ -14,3 +14,10 @@
 - Cost `$0.061151`; projected full-arm cost `$0.409244`.
 - Reviewed `001/r01`, `002/r01`, and `013/r03`; the high-cost record is the preserved draw.
 - Gate: PASS.
+
+## Stage 3 half
+
+- 132/132 complete; 131 matches and 1 cap draw; 1059 decisions; mean 3.985.
+- Cost `$0.180901`; projected full-arm cost `$0.357691`.
+- Reviewed `001/r01`, `002/r01`, and `044/r03`; the draw is preserved.
+- Gate: PASS.

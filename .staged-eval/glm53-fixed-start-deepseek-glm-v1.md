@@ -14,3 +14,10 @@
 - Cost `$0.043226`; projected full-arm cost `$0.289284`.
 - Reviewed `001/r01`, `005/r03`, and `013/r03`; identical start remained zero-call.
 - Gate: PASS.
+
+## Stage 3 half
+
+- 132/132 complete and matched; 755 decisions; mean 2.826 submitted rounds.
+- Cost `$0.134870`; projected full-arm cost `$0.266675`.
+- Reviewed `001/r01`, `034/r02`, and `044/r03`; identical starts remained zero-call.
+- Gate: PASS.
