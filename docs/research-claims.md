@@ -18,7 +18,8 @@ state which factors were held fixed.
 
 ### C1: Player policy affects convergence performance
 
-- **Status:** Confirmatory target, not yet established.
+- **Status:** Exploratory support from a full model panel;
+  confirmatory target not yet established.
 - **Claim:** Different player-policy pairings change repeated-run match
   probability (`p_match`) and rounds-to-convergence under a fixed
   protocol.
@@ -30,6 +31,20 @@ state which factors were held fixed.
 - **Falsification:** No reproducible policy-pairing difference in
   `p_match` or rounds after controlling for the frozen protocol and
   starting-pair sample.
+- **Current evidence:** The
+  [Sol versus DeepSeek exploratory panel](../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
+  compared 32 fixed starting pairs, three repetitions per pair, and
+  both seat orientations. Mixed-model play averaged 3.50 rounds versus
+  1.30 for Sol self-play; the pair-clustered bootstrap interval for the
+  increase was 1.64 to 2.77 rounds. Match rates were 99.5% and 100%.
+- **Why not promoted:** The cross-model panel was explicitly
+  exploratory. The original self-play-derived behavioral gate was
+  replaced before the larger run because it measured rapid convergence
+  rather than technical validity. No held-out starting pairs or frozen
+  confirmatory behavioral estimand have yet been tested.
+- **Promotion condition:** Repeat the direction on held-out pairs with
+  a protocol and analysis fixed before execution, including rounds-to-
+  convergence censoring and pair-level clustering.
 
 ### C2: Convergence style depends on the dyad
 

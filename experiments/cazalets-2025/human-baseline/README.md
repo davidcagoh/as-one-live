@@ -3,6 +3,11 @@
 The replication protocol is defined in
 [`../protocol.md`](../protocol.md).
 
+Exact source hashes, extraction filters, de-identification, and license
+attribution are recorded in
+[`DATA_PROVENANCE.md`](DATA_PROVENANCE.md). The repository-wide
+third-party notice is [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md).
+
 ## Source
 
 The human data comes from the Word Synchronization Challenge project:

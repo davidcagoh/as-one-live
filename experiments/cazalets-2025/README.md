@@ -5,7 +5,9 @@ replications that start from the observed human first-word pairs.
 
 - [Human baseline](human-baseline/README.md)
 - [Protocol](protocol.md)
-- [Model replication](model-replications/deepseek-v4.1-flash-r16-t1-reasoning-none/README.md)
+- [Model replications](model-replications/README.md)
+- [Sol self-play replication](model-replications/gpt-6.2-sol-r16-reasoning-low/README.md)
+- [Sol versus DeepSeek exploratory panel](model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/README.md)
 
 The original study used free-choice first words. Reusing the two first
 words as a fixed pair changes the initialization regime and must be

@@ -67,7 +67,7 @@ Total estimated spend: **$0.067510** for 1,365 calls and 215,527
 tokens.
 
 Cross-embedding analysis is under
-[`../../../analysis/semantic-dyads/`](../../../analysis/semantic-dyads/).
+[`../../analysis/semantic-dyads/`](../../analysis/semantic-dyads/).
 Outcome and spend aggregation is under
 [`analysis/report.md`](analysis/report.md).
 

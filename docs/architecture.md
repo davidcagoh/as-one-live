@@ -8,6 +8,13 @@ as_one/
   config.py           Provider defaults, env loading, API-key selection
   cli.py              One-game CLI
   batch.py            Resumable staged runs and analytics
+  trace.py            Unified decision/compute/cost trace
+  analysis/
+    stage_gate.py     Deterministic staged-run gates
+    dyad_trajectories.py
+                      Semantic trajectory and bootstrap analysis
+    semantic_pilot.py
+                      Fixed starting-pair pilot construction
   players/
     base.py           Player callable contract
     prompts.py        State-to-prompt rendering
@@ -72,6 +79,13 @@ tagged decision-compute totals, legacy call/usage projections, match
 result, and rendered board. Schema-v1 archives remain readable without
 rewriting.
 
+Cross-model runs use one manifest per seat orientation because player
+order is part of run identity. Both orientations reuse the same
+dataset/config hash and SHA-ranked starting-pair prefix. Stage gates
+validate result completeness, schema, provider usage, cost
+reconciliation, parse failures, and both-invalid rounds. Behavioral
+metrics are progression gates only where the frozen protocol says so.
+
 ## Extension Points
 
 - New player policy: implement the callable contract under
@@ -82,3 +96,5 @@ rewriting.
   aggregates from raw records.
 - New provider: keep the HTTP adapter in `players/llm.py` or add a
   sibling provider module without changing `Game`.
+- New staged study: freeze the manifest, stage sizes, technical gates,
+  behavioral status, spend cap, and stop rules before execution.

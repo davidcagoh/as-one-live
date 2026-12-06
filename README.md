@@ -1,16 +1,19 @@
-# As One Research
+# As One Live
 
-A Python research repository for studying how different kinds of agents
-play the cooperative word game As One.
+A reproducible research harness and archived evidence for studying how
+different kinds of agents play the cooperative word game **As One**.
 
-The current work compares:
+The public artifact contains:
 
-- Human-human play from the Cazalets et al. 2025 study
-- Identical DeepSeek-V4.1-Flash players on the observed human
-  first-word pairs
+- The Cazalets et al. 2025 human-human and human-GPT-4o data extraction
+- A fixed-pair As One protocol with inspectable decision traces
+- Staged identical-model and cross-model LLM experiments
+- Archived raw runs, reports, token accounting, and stage-gate evidence
+- Analysis code for semantic trajectories and policy comparisons
 
-Embedding-space and JEPA-style player policies are planned research
-arms, not implemented modules.
+**Evidence status:** research artifact, not a peer-reviewed paper.
+Current model-panel results are exploratory. The project does not claim
+general LLM superiority or a universal model ranking.
 
 ## Repository Map
 
@@ -23,7 +26,7 @@ as_one/
   players/
     base.py           Player callable contract
     prompts.py        State-to-prompt rendering
-    llm.py            OpenAI-compatible model player
+    llm.py            OpenAI/Ollama-compatible model player
     human.py          Interactive player
     echo.py           Deterministic test player
 
@@ -43,6 +46,8 @@ docs/
   research-program.md
   architecture.md
   experiment-conventions.md
+  research-claims.md
+  public-release-checklist.md
 
 .staged-eval/          Stage-gate evidence for expensive runs
 tests/                 Standard-library unit tests
@@ -78,8 +83,21 @@ The engine does not call models or perform network I/O.
 
 ## Quick Start
 
-The project uses the Python standard library. The current provider is
-Ollama Cloud and reads `OLLAMA_API_KEY` from the owner-only `.env`.
+The core harness and tests use the Python standard library. Live model
+runs read provider credentials from the ignored local `.env`; archived
+reports and offline tests require no credentials.
+
+Create a local `.env` with only the providers you use:
+
+```text
+OPENAI_API_KEY=...
+OLLAMA_API_KEY=...
+```
+
+Never commit this file. The repository's full-history release scan and
+security policy are documented in
+[the public release checklist](docs/public-release-checklist.md) and
+[SECURITY.md](SECURITY.md).
 
 ### One game
 
@@ -103,25 +121,70 @@ python3 run_game.py --pair dog,cat --player-b human --out human-game.md
 ### Staged Cazalets replication
 
 ```bash
-python3 -m as_one.batch run --limit 7 --workers 1 \
-  --stage-label dry --temperature 1.0 --rounds 16 \
-  --reasoning-effort none
+python3 -m as_one.batch run \
+  --players-config experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/players.json \
+  --results-root experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/runs \
+  --limit 7 --repetitions 3 --repetition-limit 1 \
+  --workers 1 --stage-label dry \
+  --max-estimated-cost-usd 15
 ```
 
 Each game writes a checkpoint immediately. Increasing `--limit` with
-the same configuration resumes completed games without repeating them.
+the same configuration and run ID resumes completed games without
+repeating them. The frozen runbooks contain the complete canary, half,
+and full commands.
 
 ## Current Cazalets Result
 
-The completed 87-game self-play run is documented in the
-[model configuration](experiments/cazalets-2025/model-replications/deepseek-v4.1-flash-r16-t1-reasoning-none/README.md)
-and its
-[final report](experiments/cazalets-2025/model-replications/deepseek-v4.1-flash-r16-t1-reasoning-none/runs/cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6/report.md).
+The first public artifact includes three evidence layers:
 
-- 87/87 matches, zero draws or errors
-- Mean rounds: 1.64
-- 36,096 tokens
-- Estimated model spend: $0.0114489
+| Comparison | Evidence | Main result |
+|---|---|---|
+| DeepSeek self-play | 87 pairs, one run each | 87/87 matched, mean 1.64 rounds |
+| Sol self-play replication | 87 pairs × 3 repetitions | 261/261 matched, mean 1.28 rounds |
+| Sol versus DeepSeek | 32 pairs × 3 repetitions × 2 seat orders | 191/192 matched, mean 3.50 rounds |
+
+For the same 32 starting pairs, mixed-model play required **2.20 more
+rounds** than Sol self-play (pair-clustered bootstrap 95% interval
+`[1.64, 2.77]`). This is exploratory evidence that breaking
+identical-player symmetry changes convergence speed.
+
+Seat orientation did not show a reliable aggregate advantage:
+Sol-A minus DeepSeek-A was `0.10` rounds with interval
+`[-0.60, 0.82]`.
+
+Detailed records:
+
+- [Sol self-play gate](experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/replication-gate.md)
+- [Cross-model decision and dry stop](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/cross-model-dry-decision.md)
+- [Cross-model full exploratory results](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
+
+## Claims Ladder
+
+- **Supported within this artifact:** the harness executes valid,
+  fully traced games and self-play reproduces rapid convergence.
+- **Exploratory:** mixed-model dyads converge more slowly than
+  identical-model dyads while retaining nearly all matches.
+- **Not established:** LLMs are generally better than humans, one model
+  is universally better, semantic-distance trajectories have a stable
+  human/model signature, or seat has a population-level advantage.
+
+The authoritative claim status and promotion rules are in the
+[research claim register](docs/research-claims.md).
+
+## Reproduction
+
+Archived reports can be regenerated without provider credentials:
+
+```bash
+python3 -m as_one.batch report \
+  --results-root experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs \
+  --run-id cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-89ba163a-a5a28921 \
+  --limit 32
+```
+
+Live runs require provider credentials and may incur cost. Every frozen
+runbook records model, decoding, stage sizes, spend cap, and gate rules.
 
 ## Player Extension Contract
 
@@ -144,16 +207,41 @@ a new policy or benchmark arm.
 ## Tests
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+python3 -m pytest -q
+ruff check as_one tests
 ```
 
-The suite covers environment loading, key selection, dataset ordering,
-invalid-word feedback, token accounting, result completeness, and LLM
-usage capture.
+The suite covers environment loading, provider-key routing, dataset
+ordering, invalid-word feedback, token accounting, decision traces,
+result completeness, mixed-player configuration, and stage gates.
 
-## Data and Secrets
+## Data, Licensing, and Secrets
 
 - `.env` is ignored and owner-readable only.
 - API keys are never printed or copied into run records.
-- Human source data is immutable.
 - Generated run records retain the dataset and configuration hashes.
+- Original harness code is MIT licensed in [LICENSE](LICENSE).
+- Cazalets source data is derived from upstream MIT-licensed commit
+  `034c478f0db8d2e08d03ba4c93acf003008f6ab0`.
+- Exact upstream attribution and license text are in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Extraction filters, hashes, and de-identification are documented in
+  [DATA_PROVENANCE.md](experiments/cazalets-2025/human-baseline/DATA_PROVENANCE.md).
+
+## Limitations
+
+- Human data is a baseline and naturally occurring comparison, not a
+  randomized replay of the model protocol.
+- Fixed starting-pair replications are not the source study's
+  free-choice initialization.
+- Current mixed-model evidence covers one model pair and 32 source pairs.
+- Provider sampling defaults and reasoning controls differ by model and
+  are frozen in each configuration.
+- Semantic trajectory metrics remain exploratory; earlier metric and
+  promotion rules did not pass all qualification gates.
+
+## Citation
+
+Citation metadata is in [CITATION.cff](CITATION.cff). Cite the upstream
+Cazalets publications and source repository when reusing the human or
+human-bot data.

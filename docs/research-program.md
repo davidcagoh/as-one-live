@@ -81,8 +81,10 @@ cost in a separate trace format.
 Implemented and evaluated:
 
 - Human-human Cazalets 2025 baseline
-- Human-GPT-4o Cazalets sequences, pending extraction and validation
+- Extracted and validated human-GPT-4o Cazalets sequences
 - Identical DeepSeek-V4.1-Flash self-play on Cazalets first-word pairs
+- Identical GPT-6.2 Sol self-play replication
+- Cross-model GPT-6.2 Sol versus DeepSeek full exploratory panel
 - Exploratory MiniLM semantic trajectories
 - Cross-embedding semantic dyad analysis
 - Staged DeepSeek mirror/bridge pilot
@@ -113,3 +115,15 @@ length-stability qualification; v3 was stopped before allocation.
 The exact-length conditional retention model then failed its type-I
 error qualification; v4 was stopped before preregistration and
 allocation.
+
+The cross-model panel is the current strongest policy-pairing evidence.
+Across 32 starting pairs and both seat orientations, mixed Sol/
+DeepSeek play matched 191/192 games but averaged 3.50 rounds versus
+1.30 for Sol self-play. The paired increase was 2.20 rounds with a
+pair-clustered bootstrap interval of 1.64 to 2.77. Seat orientation
+had no reliable aggregate effect.
+
+This result remains exploratory because the behavioral gate was
+amended after the technically valid dry run. It motivates a separate
+confirmatory design with held-out pairs and a frozen behavioral
+estimand; it does not establish general model quality or superiority.

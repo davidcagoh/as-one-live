@@ -33,7 +33,7 @@ after observing results, and canary did not start.
 
 ## Amended Stage 2 — Canary
 
-- Protocol: [Exploratory Amendment 1](../../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-amendment-1.md),
+- Protocol: [Exploratory Amendment 1](../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-amendment-1.md),
   committed before execution.
 - Size: 15 games (5 starting pairs × 3 repetitions), two workers
 - Technical gate criteria: expected 15 results; complete schema; zero

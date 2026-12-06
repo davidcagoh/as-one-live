@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this software or its archived results, cite this repository and the upstream Cazalets work."
+title: "As One Live: Comparing how agents play As One"
+type: software
+authors:
+  - family-names: Goh
+    given-names: David
+version: 0.1.0
+date-released: 2026-12-06
+url: "https://github.com/davidcagoh/as-one-live"
+repository-code: "https://github.com/davidcagoh/as-one-live"
+license: MIT
+keywords:
+  - As One
+  - cooperative word game
+  - word synchronization
+  - large language models
+  - agent evaluation
+references:
+  - type: conference-paper
+    title: "Human Alignment: How Much Do We Adapt to LLMs?"
+    authors:
+      - family-names: Cazalets
+        given-names: Tanguy
+      - family-names: Janssens
+        given-names: Ruben
+      - family-names: Belpaeme
+        given-names: Tony
+      - family-names: Dambre
+        given-names: Joni
+    year: 2025
+    collection-title: "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)"
+    publisher:
+      name: Association for Computational Linguistics
+    url: "https://aclanthology.org/2025.acl-short.47/"
+    doi: "10.18653/v1/2025.acl-short.47"
+    start: 603
+    end: 613
+  - type: conference-paper
+    title: "Word Synchronization Challenge: A Benchmark for Word Association Responses for Large Language Models"
+    authors:
+      - family-names: Cazalets
+        given-names: Tanguy
+      - family-names: Dambre
+        given-names: Joni
+    year: 2025
+    publisher:
+      name: Springer Nature Switzerland
+    url: "https://doi.org/10.1007/978-3-031-93864-1_1"
+    doi: "10.1007/978-3-031-93864-1_1"
+  - type: software
+    title: "Word Synchronization Challenge"
+    authors:
+      - name: "Finebouche contributors"
+    year: 2026
+    url: "https://github.com/Finebouche/words_synch_challenge/tree/034c478f0db8d2e08d03ba4c93acf003008f6ab0"
+    license: MIT
