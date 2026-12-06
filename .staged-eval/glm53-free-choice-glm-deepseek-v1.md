@@ -20,3 +20,12 @@
 - Cost `$0.156740`; projected full-arm cost `$0.309918`.
 - Reviewed `001/r01`, `016/r01`, and `044/r03`; valid traces and varied openings.
 - Gate: PASS.
+
+## Stage 4 full
+
+- 261/261 complete and matched; 1,791 decisions; mean 3.418 total rounds;
+  median 3.
+- Cost `$0.293678`; all technical checks passed.
+- Reviewed `045/r01`, `060/r01`, and `087/r01`: hello/ocean matched on wave
+  in round 2, water/ocean on sea in round 2, and apple/apple in round 1.
+- Gate: PASS.

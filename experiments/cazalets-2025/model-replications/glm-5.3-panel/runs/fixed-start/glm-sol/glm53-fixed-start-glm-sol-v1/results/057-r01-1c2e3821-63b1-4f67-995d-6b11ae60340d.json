@@ -1,0 +1,1072 @@
+{
+  "board_markdown": "# Live As One game: fire vs garden\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: fire\n- Player B opens with: garden\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | fire | garden | starting pair |\n| 2 | water | hose | no |\n| 3 | sprinkler | spray | no |\n| 4 | mist | nozzle | no |\n| 5 | shower | atomizer | no |\n| 6 | head | droplets | no |\n| 7 | drip | rain | no |\n| 8 | puddle | drop | no |\n| 9 | splash | splash | MATCH, game over in 9 rounds |\n\n## Result\n\nMatched on \"splash\" in round 9 (8 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 56,
+      "content": "water",
+      "estimated_cost_usd": 0.00042,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 987.618,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "water"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Hose",
+      "estimated_cost_usd": 0.000292,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1040.385,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "hose"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 9,
+      "content": "sprinkler",
+      "estimated_cost_usd": 0.00021879999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 701.626,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sprinkler"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "spray",
+      "estimated_cost_usd": 0.0003,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1246.862,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "spray"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 12,
+      "content": "mist",
+      "estimated_cost_usd": 0.00024180000000000002,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1328.978,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 135,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mist"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "nozzle",
+      "estimated_cost_usd": 0.000308,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1024.456,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "nozzle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "content": "shower",
+      "estimated_cost_usd": 0.000315,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 946.762,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 137,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "shower"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Atomizer",
+      "estimated_cost_usd": 0.000316,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1210.712,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "atomizer"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 104,
+      "content": "head",
+      "estimated_cost_usd": 0.0006592000000000001,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1324.651,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 144,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "head"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Droplets",
+      "estimated_cost_usd": 0.00033,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1123.187,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "droplets"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "content": "drip",
+      "estimated_cost_usd": 0.0003318,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 921.552,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 149,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "drip"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Rain",
+      "estimated_cost_usd": 0.000324,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1126.246,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 142,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "rain"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 72,
+      "content": "puddle",
+      "estimated_cost_usd": 0.0005282,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1127.122,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "puddle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Drop",
+      "estimated_cost_usd": 0.000332,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1025.694,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "drop"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 12,
+      "content": "splash",
+      "estimated_cost_usd": 0.000274,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 827.275,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 158,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "splash"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Splash",
+      "estimated_cost_usd": 0.000346,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 962.35,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 153,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "splash"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+      "sha256": "17f96bd79d98483024d10e7cb936af511def01af8af579f85deac51b97d1ccf6"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T22:02:37.767783+00:00",
+  "decision_compute": {
+    "attempts": 16,
+    "errors": 0,
+    "estimated_cost_usd": 0.0055368,
+    "latency_ms_mean": 1057.84225,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 358,
+      "prompt_tokens": 2215,
+      "total_tokens": 2573
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "water",
+        "word": "water"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 56,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 180
+      },
+      "cost": {
+        "amount": 0.00042,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 987.618,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Hose",
+        "word": "hose"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 126
+      },
+      "cost": {
+        "amount": 0.000292,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1040.385,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sprinkler",
+        "word": "sprinkler"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 9,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 0.00021879999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 701.626,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "spray",
+        "word": "spray"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 130
+      },
+      "cost": {
+        "amount": 0.0003,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1246.862,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mist",
+        "word": "mist"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 12,
+        "kind": "tokens",
+        "prompt_tokens": 135,
+        "total_tokens": 147
+      },
+      "cost": {
+        "amount": 0.00024180000000000002,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1328.978,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "nozzle",
+        "word": "nozzle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 134
+      },
+      "cost": {
+        "amount": 0.000308,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1024.456,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "shower",
+        "word": "shower"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "kind": "tokens",
+        "prompt_tokens": 137,
+        "total_tokens": 165
+      },
+      "cost": {
+        "amount": 0.000315,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 946.762,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Atomizer",
+        "word": "atomizer"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 138
+      },
+      "cost": {
+        "amount": 0.000316,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1210.712,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "head",
+        "word": "head"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 104,
+        "kind": "tokens",
+        "prompt_tokens": 144,
+        "total_tokens": 248
+      },
+      "cost": {
+        "amount": 0.0006592000000000001,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1324.651,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Droplets",
+        "word": "droplets"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.00033,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1123.187,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "drip",
+        "word": "drip"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "kind": "tokens",
+        "prompt_tokens": 149,
+        "total_tokens": 177
+      },
+      "cost": {
+        "amount": 0.0003318,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 921.552,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Rain",
+        "word": "rain"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 142,
+        "total_tokens": 146
+      },
+      "cost": {
+        "amount": 0.000324,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1126.246,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "puddle",
+        "word": "puddle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 72,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 223
+      },
+      "cost": {
+        "amount": 0.0005282,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1127.122,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Drop",
+        "word": "drop"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 150
+      },
+      "cost": {
+        "amount": 0.000332,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1025.694,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "splash",
+        "word": "splash"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 12,
+        "kind": "tokens",
+        "prompt_tokens": 158,
+        "total_tokens": 170
+      },
+      "cost": {
+        "amount": 0.000274,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 827.275,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Splash",
+        "word": "splash"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 153,
+        "total_tokens": 157
+      },
+      "cost": {
+        "amount": 0.000346,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 962.35,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "1c2e3821-63b1-4f67-995d-6b11ae60340d",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "splash",
+  "played_rounds": 8,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "water",
+      "b_valid": true,
+      "b_word": "hose",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "sprinkler",
+      "b_valid": true,
+      "b_word": "spray",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "mist",
+      "b_valid": true,
+      "b_word": "nozzle",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "shower",
+      "b_valid": true,
+      "b_word": "atomizer",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "head",
+      "b_valid": true,
+      "b_word": "droplets",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "drip",
+      "b_valid": true,
+      "b_word": "rain",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "puddle",
+      "b_valid": true,
+      "b_word": "drop",
+      "matched": false,
+      "round": 8
+    },
+    {
+      "a_valid": true,
+      "a_word": "splash",
+      "b_valid": true,
+      "b_word": "splash",
+      "matched": true,
+      "round": 9
+    }
+  ],
+  "run_id": "glm53-fixed-start-glm-sol-v1",
+  "schema_version": 2,
+  "selection_rank": 57,
+  "source_round_count": 8,
+  "source_status": "won",
+  "starting_pair": [
+    "fire",
+    "garden"
+  ],
+  "starting_pair_original": [
+    "fire",
+    "garden"
+  ],
+  "status": "matched",
+  "total_rounds": 9,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 16,
+    "completion_tokens": 358,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0055368,
+    "latency_ms_mean": 1057.84225,
+    "latency_ms_p95": 1324.651,
+    "prompt_tokens": 2215,
+    "reasoning_tokens": 0,
+    "total_tokens": 2573,
+    "usage_present_calls": 16
+  }
+}

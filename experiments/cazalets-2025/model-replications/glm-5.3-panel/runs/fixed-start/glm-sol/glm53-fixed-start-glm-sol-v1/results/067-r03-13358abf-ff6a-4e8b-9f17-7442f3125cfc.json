@@ -1,0 +1,952 @@
+{
+  "board_markdown": "# Live As One game: apple vs dog\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: apple\n- Player B opens with: dog\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | apple | dog | starting pair |\n| 2 | fetch | treat | no |\n| 3 | bone | reward | no |\n| 4 | biscuit | chew | no |\n| 5 | teeth | crunch | no |\n| 6 | snap | bite | no |\n| 7 | jaw | chomp | no |\n| 8 | mouth | mouth | MATCH, game over in 8 rounds |\n\n## Result\n\nMatched on \"mouth\" in round 8 (7 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 36,
+      "content": "fetch",
+      "estimated_cost_usd": 0.000332,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1058.936,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "fetch"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Treat",
+      "estimated_cost_usd": 0.000282,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1120.747,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "treat"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 17,
+      "content": "bone",
+      "estimated_cost_usd": 0.000254,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 851.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "bone"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "reward",
+      "estimated_cost_usd": 0.00029,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1000.185,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "reward"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 24,
+      "content": "biscuit",
+      "estimated_cost_usd": 0.00029039999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 819.979,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "biscuit"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Chew",
+      "estimated_cost_usd": 0.000308,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 925.864,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "chew"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 8,
+      "content": "teeth",
+      "estimated_cost_usd": 0.0002298,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 802.682,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 139,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "teeth"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Crunch",
+      "estimated_cost_usd": 0.000306,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 929.705,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "crunch"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 29,
+      "content": "snap",
+      "estimated_cost_usd": 0.000325,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 989.174,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 141,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "snap"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Bite",
+      "estimated_cost_usd": 0.000324,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 910.6,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 137,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "bite"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 13,
+      "content": "jaw",
+      "estimated_cost_usd": 0.0002602,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 893.93,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 145,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "jaw"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Chomp",
+      "estimated_cost_usd": 0.000332,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1253.303,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 141,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "chomp"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 7,
+      "content": "mouth",
+      "estimated_cost_usd": 0.00024359999999999999,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 963.867,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 152,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mouth"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "mouth",
+      "estimated_cost_usd": 0.000336,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 927.375,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 148,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mouth"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+      "sha256": "17f96bd79d98483024d10e7cb936af511def01af8af579f85deac51b97d1ccf6"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T22:07:40.206893+00:00",
+  "decision_compute": {
+    "attempts": 14,
+    "errors": 0,
+    "estimated_cost_usd": 0.004113,
+    "latency_ms_mean": 960.5365714285714,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 165,
+      "prompt_tokens": 1895,
+      "total_tokens": 2060
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "fetch",
+        "word": "fetch"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 36,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 160
+      },
+      "cost": {
+        "amount": 0.000332,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1058.936,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Treat",
+        "word": "treat"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 125
+      },
+      "cost": {
+        "amount": 0.000282,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1120.747,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "bone",
+        "word": "bone"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 17,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.000254,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 851.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "reward",
+        "word": "reward"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 0.00029,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1000.185,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "biscuit",
+        "word": "biscuit"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 24,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 156
+      },
+      "cost": {
+        "amount": 0.00029039999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 819.979,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Chew",
+        "word": "chew"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 134
+      },
+      "cost": {
+        "amount": 0.000308,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 925.864,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "teeth",
+        "word": "teeth"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 8,
+        "kind": "tokens",
+        "prompt_tokens": 139,
+        "total_tokens": 147
+      },
+      "cost": {
+        "amount": 0.0002298,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 802.682,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Crunch",
+        "word": "crunch"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 0.000306,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 929.705,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "snap",
+        "word": "snap"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 29,
+        "kind": "tokens",
+        "prompt_tokens": 141,
+        "total_tokens": 170
+      },
+      "cost": {
+        "amount": 0.000325,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 989.174,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Bite",
+        "word": "bite"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 137,
+        "total_tokens": 142
+      },
+      "cost": {
+        "amount": 0.000324,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 910.6,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "jaw",
+        "word": "jaw"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 13,
+        "kind": "tokens",
+        "prompt_tokens": 145,
+        "total_tokens": 158
+      },
+      "cost": {
+        "amount": 0.0002602,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 893.93,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Chomp",
+        "word": "chomp"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 141,
+        "total_tokens": 146
+      },
+      "cost": {
+        "amount": 0.000332,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1253.303,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mouth",
+        "word": "mouth"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 7,
+        "kind": "tokens",
+        "prompt_tokens": 152,
+        "total_tokens": 159
+      },
+      "cost": {
+        "amount": 0.00024359999999999999,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 963.867,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mouth",
+        "word": "mouth"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 148,
+        "total_tokens": 152
+      },
+      "cost": {
+        "amount": 0.000336,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 927.375,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "13358abf-ff6a-4e8b-9f17-7442f3125cfc",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "mouth",
+  "played_rounds": 7,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "fetch",
+      "b_valid": true,
+      "b_word": "treat",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "bone",
+      "b_valid": true,
+      "b_word": "reward",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "biscuit",
+      "b_valid": true,
+      "b_word": "chew",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "teeth",
+      "b_valid": true,
+      "b_word": "crunch",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "snap",
+      "b_valid": true,
+      "b_word": "bite",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "jaw",
+      "b_valid": true,
+      "b_word": "chomp",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "mouth",
+      "b_valid": true,
+      "b_word": "mouth",
+      "matched": true,
+      "round": 8
+    }
+  ],
+  "run_id": "glm53-fixed-start-glm-sol-v1",
+  "schema_version": 2,
+  "selection_rank": 67,
+  "source_round_count": 5,
+  "source_status": "won",
+  "starting_pair": [
+    "apple",
+    "dog"
+  ],
+  "starting_pair_original": [
+    "apple",
+    "dog"
+  ],
+  "status": "matched",
+  "total_rounds": 8,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 14,
+    "completion_tokens": 165,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.004113,
+    "latency_ms_mean": 960.5365714285714,
+    "latency_ms_p95": 1120.747,
+    "prompt_tokens": 1895,
+    "reasoning_tokens": 0,
+    "total_tokens": 2060,
+    "usage_present_calls": 14
+  }
+}

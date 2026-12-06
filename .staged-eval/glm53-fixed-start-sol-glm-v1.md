@@ -21,3 +21,13 @@
 - Cost `$0.205275`; projected full-arm cost `$0.405885`.
 - Reviewed `001/r01`, `040/r01`, and `044/r03`; the draw is preserved.
 - Gate: PASS.
+
+## Stage 4 full
+
+- 261/261 complete: 259 matches and two round-16 draws; 1,349 decisions;
+  capped mean 3.582 total rounds; median 3.
+- Cost `$0.427331`; all technical checks passed.
+- Reviewed `045/r01`, `060/r01`, and `087/r01`: make-up/blanket matched on
+  cover in round 2, apple/happy on morning in round 9, and one/nose on heal
+  in round 4.
+- Gate: PASS.

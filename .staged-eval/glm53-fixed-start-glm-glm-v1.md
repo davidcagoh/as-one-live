@@ -21,3 +21,13 @@
 - Cost `$0.159114`; projected full-arm cost `$0.314611`.
 - Reviewed `001/r01`, `018/r03`, and `044/r03`; identical starts remained zero-call.
 - Gate: PASS.
+
+## Stage 4 full
+
+- 261/261 complete and matched; 986 decisions; mean 2.885 total rounds;
+  median 2.
+- Cost `$0.324936`; all technical checks passed.
+- Reviewed `045/r01`, `060/r01`, and `087/r01`: make-up/blanket matched on
+  cover in round 2, apple/happy on carnival in round 5, and one/nose on cold
+  in round 7.
+- Gate: PASS.
