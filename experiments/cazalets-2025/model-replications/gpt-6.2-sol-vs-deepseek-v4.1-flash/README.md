@@ -55,3 +55,7 @@ recorded protocol amendment and decision about its inferential status.
 See the [dry decision memo](cross-model-dry-decision.md) for paired
 outcomes, trace interpretation, token ownership, and the human decision
 options.
+
+The director approved an exploratory full-panel run. Its technical-only
+progression rules and inferential status are frozen in
+[Exploratory Amendment 1](exploratory-amendment-1.md).
