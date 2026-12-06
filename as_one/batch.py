@@ -1321,7 +1321,9 @@ def write_report_files(run_dir: Path, summary: dict,
     csv_path = run_dir / "per_game.csv"
     rows = [per_game_row(result) for result in results]
     with csv_path.open("w", newline="", encoding="utf-8") as target:
-        writer = csv.DictWriter(target, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(
+            target, fieldnames=list(rows[0]), lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
     report_path = run_dir / "report.md"

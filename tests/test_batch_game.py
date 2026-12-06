@@ -21,6 +21,7 @@ from as_one.batch import (
     resolve_player_api_keys,
     result_is_complete,
     run_game_unit,
+    write_report_files,
 )
 from as_one.players import LLMPlayer, build_user_message
 from as_one.trace import (
@@ -70,6 +71,30 @@ class FakePlayer:
 
 
 class GameUnitTests(TestCase):
+    def test_report_csv_uses_unix_line_endings(self) -> None:
+        game_data = {
+            "gameId": "test-game",
+            "player1_first": "Dog",
+            "player2_first": "Cat",
+            "roundCount": 1,
+            "status": "won",
+        }
+        config = {"rounds": 16, "retries": 3, "invalid_retries": 3}
+        result = run_game_unit(
+            game_data,
+            "test-run",
+            1,
+            1,
+            config,
+            lambda: (FakePlayer("pet"), FakePlayer("pet")),
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            run_dir = Path(temp_dir)
+            write_report_files(
+                run_dir, build_summary("test-run", [result]), [result],
+            )
+            self.assertNotIn(b"\r\n", (run_dir / "per_game.csv").read_bytes())
+
     def test_tracks_match_and_token_usage(self) -> None:
         game_data = {
             "gameId": "test-game",

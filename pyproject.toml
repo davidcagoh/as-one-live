@@ -30,3 +30,6 @@ as-one-stage-gate = "as_one.analysis.stage_gate:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
