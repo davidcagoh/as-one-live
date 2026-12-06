@@ -7,6 +7,14 @@
 - Starting pair: source `player1_first`, `player2_first`, lowercased
 - Duplicate word pairs remain separate games
 
+## Initializations
+
+- `fixed_start` supplies each source game's observed first-word pair
+- `free_choice` creates independent slots; each player chooses the first
+  word without a supplied pair
+- Free-choice slots are `free-0001` through `free-0087` by default
+- Free-choice first words are outcomes, not fixed inputs
+
 ## Game
 
 - Both players receive the same pre-round snapshot

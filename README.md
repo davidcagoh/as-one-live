@@ -136,6 +136,18 @@ the same configuration and run ID resumes completed games without
 repeating them. The frozen runbooks contain the complete canary, half,
 and full commands.
 
+Free choice uses the same checkpoint and report machinery:
+
+```bash
+python3 -m as_one.batch run --free-choice \
+  --limit 7 --repetitions 3 --repetition-limit 1 \
+  --results-root experiments/cazalets-2025/free-choice/runs \
+  --stage-label dry
+```
+
+The default free-choice generator provides 87 deterministic slots. Its
+first submitted pair is round 1, matching the human protocol.
+
 ## Current Cazalets Result
 
 The first public artifact includes three evidence layers:

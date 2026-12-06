@@ -40,6 +40,9 @@ but cannot silently change it.
   arms must record which seat is human.
 - Every run records whether the first words were freely chosen or
   supplied from a source corpus.
+- Free-choice runs use deterministic slot IDs and checkpoint each slot
+  and repetition independently; observed first words are stored
+  separately from fixed starting pairs.
 
 ## LLM Roles
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run and report the Cazalets first-word-pair replication."""
+"""Run and report fixed-start or free-choice As One experiments."""
 
 from __future__ import annotations
 
@@ -48,6 +48,8 @@ DEFAULT_RESULTS_ROOT = (
     ROOT / "experiments/cazalets-2025/model-replications/"
     "deepseek-v4.1-flash-r16-t1-reasoning-none/runs"
 )
+FREE_CHOICE_SLOTS = 87
+FREE_CHOICE_GENERATOR = "free_choice_slots_v1"
 INPUT_PRICE_PER_M = 0.30
 CACHED_PRICE_PER_M = 0.006
 OUTPUT_PRICE_PER_M = 1.20
@@ -85,6 +87,33 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def free_choice_games(count: int = FREE_CHOICE_SLOTS) -> list[dict]:
+    if count < 1:
+        raise ValueError("free-choice slot count must be positive")
+    return [
+        {
+            "gameId": f"free-{slot:04d}",
+            "initialization": "free_choice",
+        }
+        for slot in range(1, count + 1)
+    ]
+
+
+def free_choice_dataset(count: int = FREE_CHOICE_SLOTS) -> dict:
+    games = free_choice_games(count)
+    encoded = json.dumps(games, sort_keys=True).encode()
+    return {
+        "kind": "generated_free_choice",
+        "sha256": sha256_bytes(encoded),
+        "count": count,
+        "generator": FREE_CHOICE_GENERATOR,
+    }
 
 
 def load_dataset(path: Path) -> tuple[dict, list[dict]]:
@@ -429,10 +458,35 @@ def call_valid_word(
     raise RuntimeError(f"{player_name} exhausted invalid-word retries")
 
 
+def _pair_metadata(game_data: dict, starting_pair: tuple[str, str] | None,
+                   game: Game) -> dict:
+    return {
+        "starting_pair_original": (
+            None
+            if starting_pair is None
+            else [
+                game_data["player1_first"],
+                game_data["player2_first"],
+            ]
+        ),
+        "starting_pair": [] if starting_pair is None else list(starting_pair),
+        "initial_words": (
+            [game.log[0].a_word, game.log[0].b_word]
+            if starting_pair is None and game.log
+            else None
+        ),
+    }
+
+
 def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
                   repetition: int, config: dict,
                   player_factory: PlayerFactory) -> dict:
-    starting_pair = normalized_pair(game_data)
+    initialization = game_data.get("initialization", "fixed_start")
+    starting_pair = (
+        None
+        if initialization == "free_choice"
+        else normalized_pair(game_data)
+    )
     game = Game(starting_pair=starting_pair,
                 round_cap=int(config["rounds"]))
     player_a, player_b = player_factory()
@@ -486,11 +540,8 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         "game_id": game_data["gameId"],
         "source_status": game_data.get("status"),
         "source_round_count": game_data.get("roundCount"),
-        "starting_pair_original": [
-            game_data["player1_first"],
-            game_data["player2_first"],
-        ],
-        "starting_pair": list(starting_pair),
+        "initialization": initialization,
+        **_pair_metadata(game_data, starting_pair, game),
         "config": config,
         "status": status,
         "matched_word": game.matching_word,
@@ -503,7 +554,12 @@ def run_game_unit(game_data: dict, run_id: str, selection_rank: int,
         "usage": usage,
         "error": error,
         "board_markdown": game.to_markdown(
-            f"Live As One game: {starting_pair[0]} vs {starting_pair[1]}"
+            "Live As One game: free choice"
+            if starting_pair is None
+            else (
+                f"Live As One game: {starting_pair[0]} vs "
+                f"{starting_pair[1]}"
+            )
         ),
     }
 
@@ -795,8 +851,13 @@ def build_run_id(dataset_hash: str, config: dict) -> str:
     config_hash = hashlib.sha256(
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:8]
+    prefix = (
+        "free-choice"
+        if config.get("initialization") == "free_choice"
+        else "cazalets"
+    )
     return (
-        f"cazalets-{label}-r{config['rounds']}-"
+        f"{prefix}-{label}-r{config['rounds']}-"
         f"{dataset_hash[:8]}-{config_hash}"
     )
 
@@ -807,8 +868,8 @@ def write_log(path: Path, message: str) -> None:
         log.write(f"{utc_now()} {message}\n")
 
 
-def prepare_manifest(run_dir: Path, run_id: str, dataset_path: Path,
-                     dataset_hash: str, games: list[dict],
+def prepare_manifest(run_dir: Path, run_id: str, dataset: dict,
+                     games: list[dict],
                      ranked: list[dict], config: dict) -> None:
     manifest_path = run_dir / "manifest.json"
     manifest = {
@@ -820,13 +881,19 @@ def prepare_manifest(run_dir: Path, run_id: str, dataset_path: Path,
         },
         "run_id": run_id,
         "created_at": utc_now(),
-        "dataset": {
-            "path": str(dataset_path.relative_to(ROOT)),
-            "sha256": dataset_hash,
-            "count": len(games),
-        },
+        "dataset": dataset,
         "config": config,
-        "selection_rule": "SHA-256(gameId), ascending; stage is a prefix",
+        "initialization": config["initialization"],
+        "round_semantics": {
+            "cap": config["rounds"],
+            "includes_starting_pair": True,
+            "free_choice_first_round": 1,
+        },
+        "selection_rule": (
+            "slot ID ascending; stage is a prefix"
+            if config["initialization"] == "free_choice"
+            else "SHA-256(gameId), ascending; stage is a prefix"
+        ),
         "ranked_game_ids": [game["gameId"] for game in ranked],
     }
     if manifest_path.exists():
@@ -870,6 +937,11 @@ def build_batch_config(args: argparse.Namespace) -> dict:
         **players,
         "rounds": args.rounds,
         "round_cap_includes_starting_pair": True,
+        "initialization": (
+            "free_choice"
+            if getattr(args, "free_choice", False)
+            else "fixed_start"
+        ),
         "retries": args.retries,
         "invalid_retries": args.invalid_retries,
         "repetitions": args.repetitions,
@@ -990,25 +1062,44 @@ def build_game_units(
 
 
 def prepare_stage(args: argparse.Namespace) -> StageContext:
-    dataset_path = Path(args.pairs_file).resolve()
-    _, games = load_dataset(dataset_path)
-    ranked = rank_games(games)
-    selected = ranked[:args.limit]
+    free_choice = bool(getattr(args, "free_choice", False))
+    if free_choice:
+        if not 1 <= args.limit <= FREE_CHOICE_SLOTS:
+            raise ValueError(
+                f"free-choice limit must be between 1 and "
+                f"{FREE_CHOICE_SLOTS}"
+            )
+        games = free_choice_games()
+        ranked = games
+        selected = games[:args.limit]
+        dataset = free_choice_dataset()
+        dataset_hash = dataset["sha256"]
+    else:
+        dataset_path = Path(args.pairs_file).resolve()
+        _, games = load_dataset(dataset_path)
+        ranked = rank_games(games)
+        selected = ranked[:args.limit]
+        dataset_hash = sha256_file(dataset_path)
+        dataset = {
+            "path": str(dataset_path.relative_to(ROOT)),
+            "sha256": dataset_hash,
+            "count": len(games),
+        }
     load_env_file(ROOT / ".env")
     config = build_batch_config(args)
     api_keys = resolve_player_api_keys(config, args.api_key)
-    dataset_hash = sha256_file(dataset_path)
     run_id = args.run_id or build_run_id(dataset_hash, config)
     run_dir = Path(args.results_root).resolve() / run_id
     prepare_manifest(
-        run_dir, run_id, dataset_path, dataset_hash, games, ranked, config
+        run_dir, run_id, dataset, games, ranked, config
     )
     results_dir = run_dir / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     log_path = run_dir / "run.log"
     write_log(
         log_path,
-        f"stage={args.stage_label} pairs={len(selected)} "
+        f"stage={args.stage_label} "
+        f"{'slots' if free_choice else 'pairs'}={len(selected)} "
         f"target_repetitions={args.repetitions} "
         f"execution_repetitions={args.repetition_limit or args.repetitions} "
         f"dataset={len(games)} workers={args.workers}",
@@ -1164,6 +1255,11 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
     }
     summary = {
         "run_id": run_id,
+        "initialization": (
+            config.get("initialization")
+            or results[0].get("initialization", "fixed_start")
+            if results else "fixed_start"
+        ),
         "generated_at": utc_now(),
         "games_selected": len(results),
         "games_complete": len(complete),
@@ -1230,6 +1326,7 @@ def per_game_row(result: dict) -> dict:
         "repetition": result.get("repetition", 1),
         "game_id": result["game_id"],
         "starting_pair": "|".join(result["starting_pair"]),
+        "initial_words": "|".join(result.get("initial_words") or []),
         "player_a_model": player_a["model"],
         "player_a_policy": player_a["policy"],
         "player_b_model": player_b["model"],
@@ -1260,6 +1357,14 @@ def top_cost_games(results: list[dict]) -> list[dict]:
         key=lambda result: result["usage"].get("estimated_cost_usd", 0),
         reverse=True,
     )[:5]
+
+
+def _result_initial_words(result: dict) -> list[str]:
+    return (
+        result.get("initial_words")
+        or result.get("starting_pair")
+        or ["free choice"]
+    )
 
 
 def spend_lines(summary: dict) -> list[str]:
@@ -1365,8 +1470,9 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
     for result in top_games:
         result_usage = result["usage"]
         compatible = compatible_result(result)
+        initial = _result_initial_words(result)
         lines.append(
-            f"| `{result['game_id']}` | {' / '.join(result['starting_pair'])} | "
+            f"| `{result['game_id']}` | {' / '.join(initial)} | "
             f"{compatible['compatible_total_rounds']} | "
             f"{result_usage['total_tokens']:,} | "
             f"${result_usage['estimated_cost_usd']:.6f} |"
@@ -1433,7 +1539,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
     run = subparsers.add_parser("run")
-    run.add_argument("--pairs-file", default=str(DEFAULT_DATASET))
+    source = run.add_mutually_exclusive_group()
+    source.add_argument("--pairs-file", default=str(DEFAULT_DATASET))
+    source.add_argument(
+        "--free-choice",
+        action="store_true",
+        help="Use deterministic free-choice slots instead of fixed pairs.",
+    )
     run.add_argument("--results-root", default=str(DEFAULT_RESULTS_ROOT))
     run.add_argument("--run-id")
     run.add_argument("--stage-label", default="manual")
