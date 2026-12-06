@@ -6,6 +6,11 @@ This plan is frozen before the GLM run results are read. Confirmatory
 results may not substitute a new primary outcome after observing the
 data.
 
+Amendment, 2026-12-06, before any GLM run results were read: the exact
+model is `glm-5.3` on Ollama Cloud. The original text said GLM without
+naming the version; this amendment records the version the run actually
+uses. No outcome, primary, or promotion rule is changed.
+
 ## Research Question
 
 Do LLM and human As One trajectories differ in path efficiency, the
@@ -22,8 +27,9 @@ reduction and reverse direction more often.
 
 1. Cazalets English human-human games from source commit
    `034c478f0db8d2e08d03ba4c93acf003008f6ab0`.
-2. GLM fixed-start self-play, from the same 87 human starting pairs,
-   three repetitions per pair, 16 total rounds, temperature `1.0`.
+2. GLM fixed-start self-play, model `glm-5.3` on Ollama Cloud, from
+   the same 87 human starting pairs, three repetitions per pair, 16
+   total rounds, temperature `1.0`.
 
 The primary comparison is human-human versus GLM self-play on
 fixed-start pairs. GLM free-choice, GLM cross-play with Sol, and GLM
