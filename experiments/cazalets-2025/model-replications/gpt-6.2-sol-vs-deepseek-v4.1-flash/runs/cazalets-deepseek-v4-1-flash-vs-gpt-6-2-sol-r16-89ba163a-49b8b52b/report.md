@@ -1,17 +1,17 @@
 # As One Run: cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-89ba163a-49b8b52b
 
-Generated: `2026-12-06T07:26:23.293181+00:00`
+Generated: `2026-12-06T14:35:30.414731+00:00`
 
 ## Outcomes
 
 | Metric | Model | Human baseline |
 |---|---:|---:|
-| Games | 3 | 3 |
-| Wins/matches | 2 | 3 |
-| Wins within 16 rounds | 2 | 3 |
-| Match rate within 16 rounds | 66.7% | 100.0% |
-| Match rate | 66.7% | 100.0% |
-| Mean rounds | 7.33 | - |
+| Games | 15 | 15 |
+| Wins/matches | 14 | 15 |
+| Wins within 16 rounds | 14 | 12 |
+| Match rate within 16 rounds | 93.3% | 80.0% |
+| Match rate | 93.3% | 100.0% |
+| Mean rounds | 4.00 | - |
 
 Human baseline uses the source status as recorded. 0 source games remain in progress.
 
@@ -19,36 +19,40 @@ Human baseline uses the source status as recorded. 0 source games remain in prog
 
 | Metric | Value |
 |---|---:|
-| LLM calls | 46 |
-| Prompt tokens | 6,688 |
+| LLM calls | 123 |
+| Prompt tokens | 16,558 |
 | Cached prompt tokens | 0 |
-| Completion tokens | 154 |
+| Completion tokens | 417 |
 | Reasoning tokens | 0 |
-| Total tokens | 6,842 |
-| Estimated cost | $0.008530 |
-| Mean latency | 729.9 ms |
-| p95 latency | 1143.0 ms |
+| Total tokens | 16,975 |
+| Estimated cost | $0.021684 |
+| Mean latency | 723.6 ms |
+| p95 latency | 1134.8 ms |
 
 ## Player spend
 
 | Player | Calls | Prompt | Cached | Completion | Reasoning | Cost |
 |---|---:|---:|---:|---:|---:|---:|
-| A | 24 | 3,472 | 0 | 55 | 0 | $0.001108 |
-| B | 22 | 3,216 | 0 | 99 | 0 | $0.007422 |
+| A | 63 | 8,417 | 0 | 147 | 0 | $0.002701 |
+| B | 60 | 8,141 | 0 | 270 | 0 | $0.018982 |
 
 ## Repetition spend
 
 | Repetition | Calls | Tokens | Reasoning | Cost |
 |---|---:|---:|---:|---:|
-| 1 | 46 | 6,842 | 0 | $0.008530 |
+| 1 | 56 | 8,097 | 0 | $0.010176 |
+| 2 | 39 | 5,281 | 0 | $0.006773 |
+| 3 | 28 | 3,597 | 0 | $0.004734 |
 
 ## Highest-cost games
 
 | Game | Pair | Rounds | Tokens | Cost |
 |---|---|---:|---:|---:|
 | `df75d9ee-38ee-40b1-a9de-543032a62790` | hot / hot | 16 | 5,280 | $0.006464 |
+| `c1502148-bf5f-4fab-90d0-374bd72e4f3b` | dog / planet | 9 | 2,700 | $0.003365 |
+| `9087a2c3-b7d8-4c38-b3ab-933efa0d66a0` | sushi / computer | 6 | 1,591 | $0.002087 |
 | `c1502148-bf5f-4fab-90d0-374bd72e4f3b` | dog / planet | 5 | 1,316 | $0.001734 |
-| `b00d6863-d05e-43bc-9082-c7275886090c` | dog / hello | 1 | 246 | $0.000331 |
+| `c1502148-bf5f-4fab-90d0-374bd72e4f3b` | dog / planet | 5 | 1,316 | $0.001734 |
 
 ## Pricing
 

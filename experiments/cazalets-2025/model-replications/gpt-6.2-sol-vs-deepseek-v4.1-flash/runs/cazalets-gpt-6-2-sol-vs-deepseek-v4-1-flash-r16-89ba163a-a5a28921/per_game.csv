@@ -1,4 +1,16 @@
 selection_rank,repetition,game_id,starting_pair,player_a_model,player_a_policy,player_b_model,player_b_policy,source_status,source_rounds,model_status,model_rounds,matched_word,calls,usage_present_calls,error_calls,prompt_tokens,cached_tokens,completion_tokens,reasoning_tokens,total_tokens,estimated_cost_usd,latency_ms_mean,latency_ms_p95
 1,1,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,12,understanding,24,24,0,3418,0,86,0,3504,0.0045539,786.9059583333333,1226.903
+1,2,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,4,meet,8,8,0,1005,0,27,0,1032,0.0013383,989.30925,1917.207
+1,3,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,1,greeting,2,2,0,238,0,8,0,246,0.0003307,1184.7675,1925.902
 2,1,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,5,matched,4,moon,8,8,0,1016,0,26,0,1042,0.0013628,784.337,1114.183
+2,2,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,5,matched,5,station,10,10,0,1282,0,34,0,1316,0.0017345,840.5367,1638.472
+2,3,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,5,matched,6,force,12,12,0,1562,0,42,0,1604,0.0021222999999999997,706.4205833333333,970.632
 3,1,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,1,matched,2,temperature,4,4,0,484,0,12,0,496,0.0006482,731.74,861.8
+3,2,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,1,matched,5,desert,10,10,0,1278,0,35,0,1313,0.0017223,699.5145,1016.722
+3,3,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,1,matched,2,temperature,4,4,0,484,0,12,0,496,0.0006482,769.578,1163.64
+4,1,5b1ca263-3e3e-4551-8eaf-65838c06b255,hot|rap,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,2,drum,4,4,0,484,0,14,0,498,0.0006594,825.3485,1235.69
+4,2,5b1ca263-3e3e-4551-8eaf-65838c06b255,hot|rap,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,1,fire,2,2,0,238,0,6,0,244,0.0003195,766.9839999999999,1022.228
+4,3,5b1ca263-3e3e-4551-8eaf-65838c06b255,hot|rap,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,1,fire,2,2,0,238,0,6,0,244,0.0003195,720.5129999999999,955.799
+5,1,9087a2c3-b7d8-4c38-b3ab-933efa0d66a0,sushi|computer,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,26,matched,10,smoothie,20,20,0,2768,0,74,0,2842,0.0037074,728.5252,1102.378
+5,2,9087a2c3-b7d8-4c38-b3ab-933efa0d66a0,sushi|computer,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,26,matched,7,jubilee,14,14,0,1840,0,54,0,1894,0.0025126,740.1617142857143,959.236
+5,3,9087a2c3-b7d8-4c38-b3ab-933efa0d66a0,sushi|computer,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,26,matched,3,wheel,6,6,0,738,0,19,0,757,0.0009873,715.6978333333334,1025.005

@@ -3,3 +3,17 @@
 2026-12-06T07:25:38.232047+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 repetition=1 status=matched rounds=5 cost=0.00173450
 2026-12-06T07:26:02.710586+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 repetition=1 status=draw rounds=16 cost=0.00646440
 2026-12-06T07:26:02.711542+00:00 stage=cross-deepseek-gpt-dry complete
+2026-12-06T14:34:57.568989+00:00 stage=amended-deepseek-gpt-canary pairs=5 target_repetitions=3 execution_repetitions=3 dataset=87 workers=2
+2026-12-06T14:34:58.822485+00:00 game=b00d6863-d05e-43bc-9082-c7275886090c rank=1 repetition=3 status=matched rounds=1 cost=0.00033070
+2026-12-06T14:34:58.848013+00:00 game=b00d6863-d05e-43bc-9082-c7275886090c rank=1 repetition=2 status=matched rounds=1 cost=0.00033070
+2026-12-06T14:35:06.108002+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 repetition=3 status=matched rounds=5 cost=0.00173450
+2026-12-06T14:35:09.522818+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 repetition=2 status=matched rounds=2 cost=0.00067060
+2026-12-06T14:35:11.839116+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 repetition=2 status=matched rounds=9 cost=0.00336480
+2026-12-06T14:35:14.168338+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 repetition=3 status=matched rounds=3 cost=0.00098850
+2026-12-06T14:35:14.628856+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 repetition=1 status=matched rounds=2 cost=0.00065940
+2026-12-06T14:35:15.375809+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 repetition=2 status=matched rounds=1 cost=0.00031950
+2026-12-06T14:35:16.088979+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 repetition=3 status=matched rounds=1 cost=0.00031950
+2026-12-06T14:35:19.672600+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 repetition=1 status=matched rounds=3 cost=0.00098730
+2026-12-06T14:35:25.003772+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 repetition=2 status=matched rounds=6 cost=0.00208710
+2026-12-06T14:35:25.616566+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 repetition=3 status=matched rounds=4 cost=0.00136130
+2026-12-06T14:35:25.617712+00:00 stage=amended-deepseek-gpt-canary complete

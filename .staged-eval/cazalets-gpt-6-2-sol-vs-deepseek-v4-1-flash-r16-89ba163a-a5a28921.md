@@ -30,3 +30,27 @@ The traces are productive, schema-valid, fully metered, and free of
 transport or retry loops. The failure is behavioral eligibility under the
 preregistered screen, not a pipeline failure. No threshold was changed
 after observing results, and canary did not start.
+
+## Amended Stage 2 — Canary
+
+- Protocol: [Exploratory Amendment 1](../../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-amendment-1.md),
+  committed before execution.
+- Size: 15 games (5 starting pairs × 3 repetitions), two workers
+- Technical gate criteria: expected 15 results; complete schema; zero
+  result errors; 100% token usage; at most 5% unparseable successful
+  responses; at most 20% both-invalid rounds; reconciled cost.
+- Measurements: 15/15 complete; 130/130 token traces; zero errors,
+  invalid results, or both-invalid rounds; estimated cost USD 0.0229669
+  with exact reconciliation; mean latency 775.6 ms and p95 1315.9 ms.
+- Outcomes, not gates: 15 matches; mean 4.333 rounds; median 4.
+- Result: **PASS** on the amended technical gate.
+
+New canary records inspected:
+
+- `sushi`/`computer` repetition 1: 10 rounds through a
+  rodent-to-food-to-smoothie chain, ending on matching `smoothie`.
+- `sushi`/`computer` repetition 2: 7 rounds through
+  `rollout`/`rice` into a celebration vocabulary, ending on `jubilee`.
+- `dog`/`planet` repetition 3: 6 rounds moving through
+  `pluto`/`earth`, `orbit`/`moon`, and related space terms, ending on
+  `force`.

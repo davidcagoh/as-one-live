@@ -33,3 +33,26 @@ The draw is a valid game outcome, not a schema, transport, or accounting
 failure. It demonstrates that breaking identical-model symmetry changes
 convergence behavior. No threshold was changed after observing results,
 and canary did not start.
+
+## Amended Stage 2 — Canary
+
+- Protocol: [Exploratory Amendment 1](../../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-amendment-1.md),
+  committed before execution.
+- Size: 15 games (5 starting pairs × 3 repetitions), two workers
+- Technical gate criteria: expected 15 results; complete schema; zero
+  result errors; 100% token usage; at most 5% unparseable successful
+  responses; at most 20% both-invalid rounds; reconciled cost.
+- Measurements: 15/15 complete; 123/123 token traces; zero errors and
+  zero invalid results; estimated cost USD 0.0216835 with exact
+  reconciliation; mean latency 723.6 ms and p95 1134.8 ms.
+- Outcomes, not gates: 14 matches, 1 draw; mean 4.000 rounds; median 3.
+- Result: **PASS** on the amended technical gate.
+
+New canary records inspected:
+
+- `hot`/`hot` repetition 1: valid 16-round draw following divergent
+  temperature and stability vocabularies.
+- `dog`/`planet` repetition 2: 9 rounds through a space/Saturn path,
+  ending on matching `probe`.
+- `sushi`/`computer` repetition 2: 6 rounds through table/stone
+  associations, ending on matching `marble`.
