@@ -46,6 +46,9 @@ below its USD 2 guard.
 
 Stage evidence is under `.staged-eval/free-choice-*.md`.
 
+The cross-family and human-baseline comparison is in
+[`../analysis/free-choice-comparison/report.md`](../analysis/free-choice-comparison/report.md).
+
 ## Reports
 
 - [Sol / Sol](runs/sol-sol/free-choice-sol-sol-v1/report.md)

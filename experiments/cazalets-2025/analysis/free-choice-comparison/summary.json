@@ -1,0 +1,219 @@
+{
+  "fixed_start_context": {
+    "comparison_role": "context_only",
+    "deepseek_a_mixed": {
+      "compatible_draws": 0,
+      "compatible_matches": 90,
+      "compatible_mean_rounds": 4.411111111111111,
+      "compatible_median_rounds": 3.0,
+      "games": 30,
+      "raw_full_panel_draws": 1,
+      "raw_full_panel_matches": 95,
+      "raw_full_panel_units": 96,
+      "raw_mean_played_rounds": 3.411111111111111,
+      "units": 90,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 631,
+        "completion_tokens": 2194,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.1092095,
+        "latency_ms_mean": 718.5161505546752,
+        "latency_ms_p95": 1146.456,
+        "prompt_tokens": 82665,
+        "reasoning_tokens": 0,
+        "total_tokens": 84859,
+        "usage_present_calls": 631
+      }
+    },
+    "reason": "Fixed-start models receive observed human first words, while the human baseline chose first words freely.",
+    "sol_a_mixed": {
+      "compatible_draws": 0,
+      "compatible_matches": 90,
+      "compatible_mean_rounds": 4.655555555555556,
+      "compatible_median_rounds": 4.0,
+      "games": 30,
+      "raw_full_panel_draws": 0,
+      "raw_full_panel_matches": 96,
+      "raw_full_panel_units": 96,
+      "raw_mean_played_rounds": 3.6555555555555554,
+      "units": 90,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 665,
+        "completion_tokens": 2314,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.1159999,
+        "latency_ms_mean": 731.8726270676692,
+        "latency_ms_p95": 1218.516,
+        "prompt_tokens": 86961,
+        "reasoning_tokens": 0,
+        "total_tokens": 89275,
+        "usage_present_calls": 665
+      }
+    },
+    "sol_self": {
+      "compatible_draws": 0,
+      "compatible_matches": 249,
+      "compatible_mean_rounds": 2.281124497991968,
+      "compatible_median_rounds": 2,
+      "games": 83,
+      "raw_full_panel_draws": 0,
+      "raw_full_panel_matches": 261,
+      "raw_full_panel_units": 261,
+      "raw_mean_played_rounds": 1.2811244979919678,
+      "units": 249,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 639,
+        "completion_tokens": 2815,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.185148,
+        "latency_ms_mean": 891.6986776212833,
+        "latency_ms_p95": 1121.673,
+        "prompt_tokens": 78499,
+        "reasoning_tokens": 0,
+        "total_tokens": 81314,
+        "usage_present_calls": 639
+      }
+    }
+  },
+  "free_choice_arms": {
+    "deepseek_self": {
+      "calls": 969,
+      "capped_mean_rounds": 1.8544061302681993,
+      "capped_median_rounds": 2,
+      "error_as_censored": {
+        "capped_mean_rounds": 1.8544061302681993,
+        "matches_within_16": 261,
+        "units": 261
+      },
+      "errors": 0,
+      "estimated_cost_usd": 0.036916199999999996,
+      "match_rate": 1.0,
+      "match_rate_ci_high": 0.9999999999999999,
+      "match_rate_ci_low": 0.9854952512427636,
+      "matches_within_16": 261,
+      "total_tokens": 117009,
+      "units": 261,
+      "valid_units": 261
+    },
+    "deepseek_sol": {
+      "calls": 1885,
+      "capped_mean_rounds": 3.5977011494252875,
+      "capped_median_rounds": 3,
+      "error_as_censored": {
+        "capped_mean_rounds": 3.5977011494252875,
+        "matches_within_16": 261,
+        "units": 261
+      },
+      "errors": 0,
+      "estimated_cost_usd": 0.3217054,
+      "match_rate": 1.0,
+      "match_rate_ci_high": 0.9999999999999999,
+      "match_rate_ci_low": 0.9854952512427636,
+      "matches_within_16": 261,
+      "total_tokens": 244035,
+      "units": 261,
+      "valid_units": 261
+    },
+    "sol_deepseek": {
+      "calls": 2307,
+      "capped_mean_rounds": 4.392307692307693,
+      "capped_median_rounds": 3.0,
+      "error_as_censored": {
+        "capped_mean_rounds": 4.436781609195402,
+        "matches_within_16": 258,
+        "units": 261
+      },
+      "errors": 1,
+      "estimated_cost_usd": 0.4017425,
+      "match_rate": 0.9923076923076923,
+      "match_rate_ci_high": 0.9978879508261617,
+      "match_rate_ci_low": 0.9723917055411754,
+      "matches_within_16": 258,
+      "total_tokens": 306826,
+      "units": 261,
+      "valid_units": 260
+    },
+    "sol_self": {
+      "calls": 936,
+      "capped_mean_rounds": 1.793103448275862,
+      "capped_median_rounds": 2,
+      "error_as_censored": {
+        "capped_mean_rounds": 1.793103448275862,
+        "matches_within_16": 261,
+        "units": 261
+      },
+      "errors": 0,
+      "estimated_cost_usd": 0.271802,
+      "match_rate": 1.0,
+      "match_rate_ci_high": 0.9999999999999999,
+      "match_rate_ci_low": 0.9854952512427636,
+      "matches_within_16": 261,
+      "total_tokens": 119161,
+      "units": 261,
+      "valid_units": 261
+    }
+  },
+  "human": {
+    "capped_mean_rounds": 7.64367816091954,
+    "capped_median_rounds": 6,
+    "games": 87,
+    "match_rate": 0.7471264367816092,
+    "match_rate_ci_high": 0.8266678884092442,
+    "match_rate_ci_low": 0.6466842633310181,
+    "matches_within_16": 65
+  },
+  "human_contrasts": {
+    "deepseek_self": {
+      "ci_high": -4.61676245210728,
+      "ci_low": -6.9656130268199234,
+      "mean_difference": -5.789272030651341
+    },
+    "deepseek_sol": {
+      "ci_high": -2.8505747126436782,
+      "ci_low": -5.260536398467432,
+      "mean_difference": -4.045977011494253
+    },
+    "sol_deepseek": {
+      "ci_high": -1.9976436781609204,
+      "ci_low": -4.51102122015915,
+      "mean_difference": -3.2513704686118476
+    },
+    "sol_self": {
+      "ci_high": -4.681992337164751,
+      "ci_low": -7.030747126436782,
+      "mean_difference": -5.850574712643678
+    }
+  },
+  "model_calls": 0,
+  "paired_free_choice": {
+    "deepseek_sol_minus_deepseek_self": {
+      "ci_high": 2.06522988505747,
+      "ci_low": 1.4214559386973182,
+      "mean_difference": 1.743295019157088,
+      "slots": 87
+    },
+    "sol_a_minus_deepseek_a": {
+      "ci_high": 1.35632183908046,
+      "ci_low": 0.24521072796934867,
+      "mean_difference": 0.7931034482758619,
+      "slots": 87
+    },
+    "sol_deepseek_minus_sol_self": {
+      "ci_high": 3.057471264367816,
+      "ci_low": 2.1570881226053635,
+      "mean_difference": 2.5977011494252875,
+      "slots": 87
+    }
+  },
+  "primary_estimands": {
+    "match_probability": "Valid match within 16 total rounds",
+    "match_rate_interval": "Wilson 95% interval",
+    "timing": "Capped rounds to match; nonmatches are censored at round 16",
+    "timing_contrast": "Fixed-seed percentile bootstrap over independent units"
+  },
+  "round_cap": 16,
+  "status": "exploratory"
+}

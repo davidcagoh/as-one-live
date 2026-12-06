@@ -28,6 +28,7 @@ as-one-timing-qualification = "as_one.analysis.reduction_timing_qualification:ma
 as-one-length-conditional = "as_one.analysis.length_conditional:main"
 as-one-stage-gate = "as_one.analysis.stage_gate:main"
 as-one-fixed-start = "as_one.analysis.fixed_start_correction:main"
+as-one-free-choice-comparison = "as_one.analysis.free_choice_comparison:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]

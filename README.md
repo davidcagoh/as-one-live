@@ -175,6 +175,18 @@ python3 -m as_one.analysis.fixed_start_correction report
 See the
 [corrected report](experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md).
 
+The protocol-aligned free-choice panel is more directly comparable to
+the human first-word protocol. The human baseline matched within 16
+rounds in 65/87 games (74.7%), with a capped mean of 7.64 rounds.
+Sol/Sol matched 261/261 in a capped mean of 1.79 rounds; DeepSeek/
+DeepSeek matched 261/261 in 1.85. Mixed play stayed above 99% match
+probability but took 2.60 more rounds than Sol self-play and 1.74 more
+than DeepSeek self-play. These remain exploratory comparisons, not
+evidence of general LLM superiority.
+
+See the
+[free-choice comparison](experiments/cazalets-2025/analysis/free-choice-comparison/report.md).
+
 Seat orientation did not show a reliable aggregate advantage:
 Sol-A minus DeepSeek-A was `0.10` rounds with interval
 `[-0.60, 0.82]`.

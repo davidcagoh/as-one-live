@@ -85,6 +85,8 @@ Implemented and evaluated:
 - Identical DeepSeek-V4.1-Flash self-play on Cazalets first-word pairs
 - Identical GPT-6.2 Sol self-play replication
 - Cross-model GPT-6.2 Sol versus DeepSeek full exploratory panel
+- Four-arm free-choice panel for both self-play and mixed orientations
+- Human versus free-choice model comparison with capped timing
 - Exploratory MiniLM semantic trajectories
 - Cross-embedding semantic dyad analysis
 - Staged DeepSeek mirror/bridge pilot
@@ -116,14 +118,21 @@ The exact-length conditional retention model then failed its type-I
 error qualification; v4 was stopped before preregistration and
 allocation.
 
-The cross-model panel is the current strongest policy-pairing evidence.
-Across 32 starting pairs and both seat orientations, mixed Sol/
-DeepSeek play matched 191/192 games but averaged 3.50 rounds versus
-1.30 for Sol self-play. The paired increase was 2.20 rounds with a
-pair-clustered bootstrap interval of 1.64 to 2.77. Seat orientation
-had no reliable aggregate effect.
+The corrected fixed-start panel excludes all identical starts. Mixed
+Sol/DeepSeek play averaged 4.66 total rounds versus 2.28 for Sol
+self-play; the paired increase was 2.23 rounds with a bootstrap
+interval of 1.67 to 2.82.
 
-This result remains exploratory because the behavioral gate was
-amended after the technically valid dry run. It motivates a separate
-confirmatory design with held-out pairs and a frozen behavioral
-estimand; it does not establish general model quality or superiority.
+The free-choice panel aligns the initialization with the human
+protocol. Humans matched within 16 rounds in 65/87 games (74.7%) with
+a capped mean of 7.64 rounds. Model free-choice arms matched at or
+above 99.2%, with capped means from 1.79 to 4.39. Mixed Sol/DeepSeek
+took 2.60 more capped rounds than Sol self-play; DeepSeek/Sol took
+1.74 more than DeepSeek self-play. Sol in seat A was 0.79 rounds slower
+than DeepSeek in seat A.
+
+These results remain exploratory because the behavioral analyses were
+not preregistered and the free-choice panel was run after prior model
+observations. They motivate held-out confirmatory work; they do not
+establish general model superiority or interchangeability with human
+players.

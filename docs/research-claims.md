@@ -39,11 +39,20 @@ state which factors were held fixed.
   mixed-model play averaged 4.66 source-total rounds versus 2.28 for
   matched Sol self-play; the pair-clustered bootstrap interval for the
   2.23-round increase was 1.67 to 2.82.
+- **Free-choice evidence:** The
+  [protocol-aligned comparison](../experiments/cazalets-2025/analysis/free-choice-comparison/report.md)
+  used free first words, 87 slots, three repetitions, and four model
+  pairings. Models matched at or above 99.2% within 16 rounds versus
+  74.7% for humans. Mixed Sol/DeepSeek took 2.60 more capped rounds
+  than Sol self-play; DeepSeek/Sol took 1.74 more than DeepSeek
+  self-play. Sol in seat A was 0.79 rounds slower than DeepSeek in seat
+  A.
 - **Why not promoted:** The cross-model panel was explicitly
-  exploratory. The original self-play-derived behavioral gate was
-  replaced before the larger run because it measured rapid convergence
-  rather than technical validity. No held-out starting pairs or frozen
-  confirmatory behavioral estimand have yet been tested.
+  exploratory, and the free-choice panel was analyzed after execution.
+  The original self-play-derived behavioral gate was replaced before
+  the larger fixed-pair run because it measured rapid convergence
+  rather than technical validity. No held-out or preregistered
+  confirmatory behavioral test has yet been run.
 - **Promotion condition:** Repeat the direction on held-out pairs with
   a protocol and analysis fixed before execution, including rounds-to-
   convergence censoring and pair-level clustering.
