@@ -36,3 +36,36 @@ All seven dry records were inspected:
   `steam`, round 1.
 
 All actions were non-empty, valid, unique, and free of retry loops.
+
+## Stage 2 — Canary
+
+- Size: 39 games (13 starting pairs × 3 repetitions), four workers
+- Gate criteria: same deterministic, usage, cost, and behavioral checks as
+  Stage 1; expected 39/39 results; match rate at least 80%; mean played
+  rounds at most 4; median at most 2.
+- Measurements: 39/39 complete; 39 matches; match rate 100%; mean played
+  rounds 1.282; median 1; 100/100 token traces; 0% unparseable; 0%
+  both-invalid rounds; zero errors; estimated cost USD 0.02905 with exact
+  reconciliation; mean latency 971.6 ms and p95 1327.1 ms.
+- Stability: match rate held at 100%; mean rounds increased only from 1.0
+  to 1.282, consistent with three repetitions exposing variation that the
+  seven-game dry stage could not.
+- Liveness: the log advanced continuously and completed without errors or
+  stalls.
+- Result: PASS.
+
+Representative canary records inspected:
+
+- `41148042-1bae-4cf7-99d6-438766047b34` repetition 1:
+  `hot`/`dog` -> `bun` vs `mustard`, `burger` vs `hamburger`,
+  `patty` vs `cheeseburger`, then both `beef` in round 4. Productive
+  divergence and recovery; no invalid or repeated moves.
+- `09ca5422-e460-4a37-90a4-450f32e92f33` repetition 1:
+  `hello`/`flower` -> `bouquet` vs `greeting`, then both `card`.
+- `e11a4425-d182-46b0-8fd1-39a2186f001b` repetition 1:
+  `love`/`model` -> `role` vs `relationship`, then both `partner`.
+- `d1fb0c7f-f2e5-4870-a646-2d9aef029c71` repetition 2:
+  `blue`/`simple` -> both `plain` in round 1.
+
+All inspected decisions were schema-valid, non-empty, valid words, unique
+within their games, and free of retry loops.
