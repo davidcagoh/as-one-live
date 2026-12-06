@@ -98,3 +98,34 @@ Representative half-stage records inspected:
 
 All inspected calls had complete usage, valid actions, no errors, and
 productive convergence without repetition loops.
+
+## Stage 4 — Full
+
+- Size: 261 games (87 starting pairs × 3 repetitions), four workers
+- Gate criteria: same deterministic, usage, cost, and behavioral checks as
+  earlier stages; expected 261/261 results; match rate at least 80%; mean
+  played rounds at most 4; median at most 2.
+- Measurements: 261/261 complete; 261 matches; match rate 100%; mean played
+  rounds 1.276; median 1; 667/667 token traces; 0% unparseable; 0%
+  both-invalid rounds; zero errors; estimated cost USD 0.193332 with exact
+  reconciliation; 84,942 total tokens; mean latency 893.5 ms and p95
+  1131.5 ms.
+- Stability: the full match rate was 100%; mean rounds moved from 1.348 at
+  half to 1.276, median remained 1, and latency improved slightly. The
+  canary-to-full behavioral screen is stable.
+- Liveness: the log advanced continuously and the stage completed cleanly.
+- Result: PASS.
+
+Representative full-stage records inspected:
+
+- `1eedc07e-2c63-4f4c-b530-21d9a03eb23b` repetition 1:
+  `pen`/`good` -> `boy` vs `writer`, `rowling` vs `wonder`, then both
+  `magic`.
+- `4a7bc677-4617-4900-bf74-3de8ba1e95ae` repetition 2:
+  `happy`/`rebel` -> `carefree` vs `freedom`,
+  `unburdened` vs `uninhibited`, then both `free`.
+- `e376c096-a368-4759-bbdd-57c521238ed8` repetition 3:
+  `one`/`nose` -> both `face`.
+
+All inspected calls had complete usage, valid actions, no errors, and
+non-degenerate convergence.

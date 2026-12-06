@@ -1,46 +1,46 @@
 # As One Run: cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485
 
-Generated: `2026-12-06T07:20:07.287944+00:00`
+Generated: `2026-12-06T07:21:42.378841+00:00`
 
 ## Outcomes
 
 | Metric | Model | Human baseline |
 |---|---:|---:|
-| Games | 132 | 132 |
-| Wins/matches | 132 | 120 |
-| Wins within 16 rounds | 132 | 96 |
-| Match rate | 100.0% | 90.9% |
-| Mean rounds | 1.35 | - |
+| Games | 261 | 261 |
+| Wins/matches | 261 | 234 |
+| Wins within 16 rounds | 261 | 195 |
+| Match rate | 100.0% | 89.7% |
+| Mean rounds | 1.28 | - |
 
-Human baseline uses the source status as recorded. 12 source games remain in progress.
+Human baseline uses the source status as recorded. 27 source games remain in progress.
 
 ## Token spend
 
 | Metric | Value |
 |---|---:|
-| LLM calls | 357 |
-| Prompt tokens | 43,987 |
+| LLM calls | 667 |
+| Prompt tokens | 82,011 |
 | Cached prompt tokens | 0 |
-| Completion tokens | 1,576 |
-| Total tokens | 45,563 |
-| Estimated cost | $0.103734 |
-| Mean latency | 915.7 ms |
-| p95 latency | 1192.9 ms |
+| Completion tokens | 2,931 |
+| Total tokens | 84,942 |
+| Estimated cost | $0.193332 |
+| Mean latency | 893.5 ms |
+| p95 latency | 1131.5 ms |
 
 ## Player spend
 
 | Player | Calls | Prompt | Cached | Completion | Cost |
 |---|---:|---:|---:|---:|---:|
-| A | 179 | 22,064 | 0 | 792 | $0.052048 |
-| B | 178 | 21,923 | 0 | 784 | $0.051686 |
+| A | 334 | 41,076 | 0 | 1,470 | $0.096852 |
+| B | 333 | 40,935 | 0 | 1,461 | $0.096480 |
 
 ## Repetition spend
 
 | Repetition | Calls | Tokens | Cost |
 |---|---:|---:|---:|
-| 1 | 127 | 16,267 | $0.036982 |
-| 2 | 120 | 15,306 | $0.034884 |
-| 3 | 110 | 13,990 | $0.031868 |
+| 1 | 227 | 28,942 | $0.065812 |
+| 2 | 232 | 29,601 | $0.067450 |
+| 3 | 208 | 26,399 | $0.060070 |
 
 ## Highest-cost games
 
