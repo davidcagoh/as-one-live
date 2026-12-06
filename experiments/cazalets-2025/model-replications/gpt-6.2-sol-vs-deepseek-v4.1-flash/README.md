@@ -29,3 +29,25 @@ include `--max-estimated-cost-usd 5`.
 The analysis compares paired starting-pair outcomes by orientation and
 asks whether fast convergence survives breaking identical-model
 symmetry. GLM is not run until the post-pilot human decision.
+
+## Dry Gate Outcome
+
+The pre-registered screen failed for both seat orientations, so canary,
+half, and full stages were not started.
+
+| Orientation | Games | Matches | Mean rounds | Median | Calls | Cost (USD) | Gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Sol A / DeepSeek B | 3 | 3 | 6.000 | 4 | 36 | 0.006565 | FAIL: rounds |
+| DeepSeek A / Sol B | 3 | 2 | 7.333 | 5 | 46 | 0.008530 | FAIL: match rate, rounds |
+
+The reverse orientation included a valid 16-round draw on `hot`/`hot`.
+All 82 calls had complete usage, zero API errors, and reconciled cost;
+two invalid repeats were correctly rejected and retried. The failure is
+therefore behavioral eligibility under the original screen, not a
+harness defect.
+
+The dry result is consistent with symmetry-breaking: introducing
+different player policies materially reduced rapid convergence in these
+three exploratory pairs. Changing the threshold after observing this
+result would be post-hoc. Any larger exploratory run needs a separately
+recorded protocol amendment and decision about its inferential status.

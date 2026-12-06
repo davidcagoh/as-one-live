@@ -1,0 +1,4 @@
+selection_rank,repetition,game_id,starting_pair,player_a_model,player_a_policy,player_b_model,player_b_policy,source_status,source_rounds,model_status,model_rounds,matched_word,calls,usage_present_calls,error_calls,prompt_tokens,cached_tokens,completion_tokens,reasoning_tokens,total_tokens,estimated_cost_usd,latency_ms_mean,latency_ms_p95
+1,1,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,2,matched,12,understanding,24,24,0,3418,0,86,0,3504,0.0045539,786.9059583333333,1226.903
+2,1,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,5,matched,4,moon,8,8,0,1016,0,26,0,1042,0.0013628,784.337,1114.183
+3,1,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,gpt-6.2-sol,default,deepseek-v4.1-flash,default,won,1,matched,2,temperature,4,4,0,484,0,12,0,496,0.0006482,731.74,861.8
