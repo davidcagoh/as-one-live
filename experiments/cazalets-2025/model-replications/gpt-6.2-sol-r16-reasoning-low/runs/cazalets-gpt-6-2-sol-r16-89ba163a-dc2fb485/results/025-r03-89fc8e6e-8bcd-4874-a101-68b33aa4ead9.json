@@ -1,0 +1,578 @@
+{
+  "board_markdown": "# Live As One game: dog vs tired\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: dog\n- Player B opens with: tired\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | dog | tired | starting pair |\n| 2 | sleep | nap | no |\n| 3 | rest | snooze | no |\n| 4 | doze | siesta | no |\n| 5 | afternoon | afternoon | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"afternoon\" in round 4 (4 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Sleep",
+      "estimated_cost_usd": 0.000282,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 742.466,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sleep"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "nap",
+      "estimated_cost_usd": 0.000282,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 890.769,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "nap"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Rest",
+      "estimated_cost_usd": 0.00029,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 822.473,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "rest"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 6,
+      "content": "Snooze",
+      "estimated_cost_usd": 0.00031,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1117.569,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "snooze"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "doze",
+      "estimated_cost_usd": 0.000314,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 945.365,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "doze"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Siesta",
+      "estimated_cost_usd": 0.000314,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 997.997,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "siesta"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "afternoon",
+      "estimated_cost_usd": 0.00033,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 904.667,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "afternoon"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Afternoon",
+      "estimated_cost_usd": 0.00033,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 848.18,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "afternoon"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/players.json",
+      "sha256": "e46cbd284a096b330b65797ae02b0af1d884fb2dd960afd147af80f56fc2d1d8"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T07:19:26.313869+00:00",
+  "decision_compute": {
+    "attempts": 8,
+    "errors": 0,
+    "estimated_cost_usd": 0.002452,
+    "latency_ms_mean": 908.68575,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 38,
+      "prompt_tokens": 1036,
+      "total_tokens": 1074
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "Sleep",
+        "word": "sleep"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 125
+      },
+      "cost": {
+        "amount": 0.000282,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 742.466,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "nap",
+        "word": "nap"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 125
+      },
+      "cost": {
+        "amount": 0.000282,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 890.769,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Rest",
+        "word": "rest"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 0.00029,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 822.473,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Snooze",
+        "word": "snooze"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 6,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 131
+      },
+      "cost": {
+        "amount": 0.00031,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1117.569,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "doze",
+        "word": "doze"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 0.000314,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 945.365,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Siesta",
+        "word": "siesta"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 0.000314,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 997.997,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "afternoon",
+        "word": "afternoon"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.00033,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 904.667,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Afternoon",
+        "word": "afternoon"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.00033,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 848.18,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "89fc8e6e-8bcd-4874-a101-68b33aa4ead9",
+  "matched_word": "afternoon",
+  "played_rounds": 4,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "sleep",
+      "b_valid": true,
+      "b_word": "nap",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "rest",
+      "b_valid": true,
+      "b_word": "snooze",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "doze",
+      "b_valid": true,
+      "b_word": "siesta",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "afternoon",
+      "b_valid": true,
+      "b_word": "afternoon",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485",
+  "schema_version": 2,
+  "selection_rank": 25,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "dog",
+    "tired"
+  ],
+  "starting_pair_original": [
+    "dog",
+    "tired"
+  ],
+  "status": "matched",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 8,
+    "completion_tokens": 38,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.002452,
+    "latency_ms_mean": 908.68575,
+    "latency_ms_p95": 1117.569,
+    "prompt_tokens": 1036,
+    "total_tokens": 1074,
+    "usage_present_calls": 8
+  }
+}

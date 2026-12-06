@@ -69,3 +69,32 @@ Representative canary records inspected:
 
 All inspected decisions were schema-valid, non-empty, valid words, unique
 within their games, and free of retry loops.
+
+## Stage 3 — Half
+
+- Size: 132 games (44 starting pairs × 3 repetitions), four workers
+- Gate criteria: same deterministic, usage, cost, and behavioral checks as
+  earlier stages; expected 132/132 results; match rate at least 80%; mean
+  played rounds at most 4; median at most 2.
+- Measurements: 132/132 complete; 132 matches; match rate 100%; mean played
+  rounds 1.348; median 1; 357/357 token traces; 0% unparseable; 0%
+  both-invalid rounds; zero errors; estimated cost USD 0.103734 with exact
+  reconciliation; mean latency 915.7 ms and p95 1192.9 ms.
+- Stability: match rate remained 100%; mean rounds moved only 1.282 to
+  1.348, median remained 1, and latency did not degrade under load.
+- Liveness: the log advanced continuously and the stage completed cleanly.
+- Result: PASS.
+
+Representative half-stage records inspected:
+
+- `cd928747-0ce3-41d7-b82d-ec91ecd408aa` repetition 1:
+  `paper`/`hound` -> `newspaper` vs `blood`, `circulation` vs `press`,
+  `magazine` vs `distribution`, then both `subscription` in round 4.
+- `3fb8cca3-2d3e-4660-88be-c4f7e83755fc` repetition 2:
+  `dog`/`bin` -> `waste` vs `poop`, `feces` vs `sewage`,
+  `excrement` vs `toilet`, then both `flush` in round 4.
+- `08637c26-01ec-4bdc-b3fe-f3c8465fd900` repetition 1:
+  `robot`/`star` -> `astro` vs `wars`, then both `space`.
+
+All inspected calls had complete usage, valid actions, no errors, and
+productive convergence without repetition loops.
