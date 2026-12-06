@@ -1,0 +1,1189 @@
+{
+  "board_markdown": "# Live As One game: free choice\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\nFree choice. There is no fixed starting pair. Each player picks their own first word, any word at all, simultaneously, just like the humans do.\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | apple | ocean | no |\n| 2 | blue | orchard | no |\n| 3 | sky | blueberry | no |\n| 4 | pie | indigo | no |\n| 5 | purple | blackberry | no |\n| 6 | jam | aubergine | no |\n| 7 | vegetable | plum | no |\n| 8 | fruit | produce | no |\n| 9 | market | market | MATCH, game over in 9 rounds |\n\n## Result\n\nMatched on \"market\" in round 9 (9 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "Apple",
+      "estimated_cost_usd": 3.809999999999999e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 485.906,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 119,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "apple"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Ocean",
+      "estimated_cost_usd": 0.000286,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 946.51,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 123,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "ocean"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "blue",
+      "estimated_cost_usd": 3.75e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 411.487,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 117,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blue"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 6,
+      "content": "Orchard",
+      "estimated_cost_usd": 0.000302,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 864.662,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "orchard"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sky",
+      "estimated_cost_usd": 3.87e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 911.004,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sky"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "blueberry",
+      "estimated_cost_usd": 0.0003,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 814.101,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blueberry"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "pie",
+      "estimated_cost_usd": 4.0799999999999996e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 441.05,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "pie"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Indigo",
+      "estimated_cost_usd": 0.000308,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1132.487,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "indigo"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "purple",
+      "estimated_cost_usd": 4.35e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 531.531,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "purple"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Blackberry",
+      "estimated_cost_usd": 0.000322,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 801.233,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blackberry"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "Jam",
+      "estimated_cost_usd": 4.3799999999999994e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 450.313,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 138,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "jam"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 6,
+      "content": "aubergine",
+      "estimated_cost_usd": 0.000336,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 853.326,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 138,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "aubergine"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "vegetable",
+      "estimated_cost_usd": 4.74e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 406.935,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "vegetable"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Plum",
+      "estimated_cost_usd": 0.000346,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1019.877,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 148,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "plum"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "fruit",
+      "estimated_cost_usd": 4.62e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 543.622,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "fruit"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Produce",
+      "estimated_cost_usd": 0.000336,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 971.315,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 148,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "produce"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "market",
+      "estimated_cost_usd": 4.74e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 415.925,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 150,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "market"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Market",
+      "estimated_cost_usd": 0.000344,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1058.96,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 152,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "market"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "free_choice",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "none",
+        "temperature": 1.0
+      },
+      "model": "deepseek-v4.1-flash",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.006,
+        "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/players-deepseek-gpt.json",
+      "sha256": "716745092b55040c8c0d1ec850fdf143328d4c9b14e0e63f1cc8cbc1dcd4e1ae"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T19:15:18.320923+00:00",
+  "decision_compute": {
+    "attempts": 18,
+    "errors": 0,
+    "estimated_cost_usd": 0.0032634,
+    "latency_ms_mean": 725.5691111111112,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "prompt_tokens": 2418,
+      "total_tokens": 2482
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "Apple",
+        "word": "apple"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 119,
+        "total_tokens": 121
+      },
+      "cost": {
+        "amount": 3.809999999999999e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 485.906,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Ocean",
+        "word": "ocean"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 123,
+        "total_tokens": 127
+      },
+      "cost": {
+        "amount": 0.000286,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 946.51,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "blue",
+        "word": "blue"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 117,
+        "total_tokens": 119
+      },
+      "cost": {
+        "amount": 3.75e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 411.487,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Orchard",
+        "word": "orchard"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 6,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 127
+      },
+      "cost": {
+        "amount": 0.000302,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 864.662,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sky",
+        "word": "sky"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 123
+      },
+      "cost": {
+        "amount": 3.87e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 911.004,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "blueberry",
+        "word": "blueberry"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 130
+      },
+      "cost": {
+        "amount": 0.0003,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 814.101,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "pie",
+        "word": "pie"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 130
+      },
+      "cost": {
+        "amount": 4.0799999999999996e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 441.05,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Indigo",
+        "word": "indigo"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 134
+      },
+      "cost": {
+        "amount": 0.000308,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1132.487,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "purple",
+        "word": "purple"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 136
+      },
+      "cost": {
+        "amount": 4.35e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 531.531,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Blackberry",
+        "word": "blackberry"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 0.000322,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 801.233,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Jam",
+        "word": "jam"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 138,
+        "total_tokens": 140
+      },
+      "cost": {
+        "amount": 4.3799999999999994e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 450.313,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "aubergine",
+        "word": "aubergine"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 6,
+        "kind": "tokens",
+        "prompt_tokens": 138,
+        "total_tokens": 144
+      },
+      "cost": {
+        "amount": 0.000336,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 853.326,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "vegetable",
+        "word": "vegetable"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 149
+      },
+      "cost": {
+        "amount": 4.74e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 406.935,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Plum",
+        "word": "plum"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 148,
+        "total_tokens": 153
+      },
+      "cost": {
+        "amount": 0.000346,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1019.877,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "fruit",
+        "word": "fruit"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 148
+      },
+      "cost": {
+        "amount": 4.62e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 543.622,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Produce",
+        "word": "produce"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 148,
+        "total_tokens": 152
+      },
+      "cost": {
+        "amount": 0.000336,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 971.315,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "market",
+        "word": "market"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 150,
+        "total_tokens": 152
+      },
+      "cost": {
+        "amount": 4.74e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 415.925,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Market",
+        "word": "market"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 152,
+        "total_tokens": 156
+      },
+      "cost": {
+        "amount": 0.000344,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1058.96,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "free-0079",
+  "initial_words": [
+    "apple",
+    "ocean"
+  ],
+  "initialization": "free_choice",
+  "matched_word": "market",
+  "played_rounds": 9,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "apple",
+      "b_valid": true,
+      "b_word": "ocean",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "blue",
+      "b_valid": true,
+      "b_word": "orchard",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "sky",
+      "b_valid": true,
+      "b_word": "blueberry",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "pie",
+      "b_valid": true,
+      "b_word": "indigo",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "purple",
+      "b_valid": true,
+      "b_word": "blackberry",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "jam",
+      "b_valid": true,
+      "b_word": "aubergine",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "vegetable",
+      "b_valid": true,
+      "b_word": "plum",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "fruit",
+      "b_valid": true,
+      "b_word": "produce",
+      "matched": false,
+      "round": 8
+    },
+    {
+      "a_valid": true,
+      "a_word": "market",
+      "b_valid": true,
+      "b_word": "market",
+      "matched": true,
+      "round": 9
+    }
+  ],
+  "run_id": "free-choice-deepseek-sol-v1",
+  "schema_version": 2,
+  "selection_rank": 79,
+  "source_round_count": null,
+  "source_status": null,
+  "starting_pair": [],
+  "starting_pair_original": null,
+  "status": "matched",
+  "total_rounds": 9,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 18,
+    "completion_tokens": 64,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0032634,
+    "latency_ms_mean": 725.5691111111112,
+    "latency_ms_p95": 1058.96,
+    "prompt_tokens": 2418,
+    "reasoning_tokens": 0,
+    "total_tokens": 2482,
+    "usage_present_calls": 18
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "experiment_id": "cazalets-2025/free-choice-v1",
+  "status": "exploratory-complete-with-one-protocol-stop",
+  "initialization": "free_choice",
+  "round_cap": 16,
+  "slots": 87,
+  "repetitions": 3,
+  "stage_units": [7, 39, 132, 261],
+  "spend_guard_usd": {
+    "per_arm": 2.0,
+    "combined": 8.0
+  },
+  "technical_gates": {
+    "all_expected_units_present": true,
+    "schema_complete": true,
+    "error_results": 0,
+    "token_usage_coverage": 1.0,
+    "unparseable_success_rate_max": 0.05,
+    "both_invalid_round_rate_max": 0.2,
+    "cost_reconciles_exactly": true,
+    "manual_trace_reviews_min": 3
+  },
+  "arms": {
+    "sol_sol": {
+      "run_id": "free-choice-sol-sol-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/players.json",
+      "results_root": "experiments/cazalets-2025/free-choice/runs/sol-sol"
+    },
+    "deepseek_deepseek": {
+      "run_id": "free-choice-deepseek-deepseek-v1",
+      "players_config": "experiments/cazalets-2025/free-choice/players-deepseek-deepseek.json",
+      "results_root": "experiments/cazalets-2025/free-choice/runs/deepseek-deepseek"
+    },
+    "sol_deepseek": {
+      "run_id": "free-choice-sol-deepseek-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/players-gpt-deepseek.json",
+      "results_root": "experiments/cazalets-2025/free-choice/runs/sol-deepseek"
+    },
+    "deepseek_sol": {
+      "run_id": "free-choice-deepseek-sol-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/players-deepseek-gpt.json",
+      "results_root": "experiments/cazalets-2025/free-choice/runs/deepseek-sol"
+    }
+  }
+}

@@ -1119,7 +1119,8 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     )
     print(
         f"run={run_id} stage={args.stage_label} "
-        f"pairs={len(selected)} units={selected_units} "
+        f"{'slots' if free_choice else 'pairs'}={len(selected)} "
+        f"units={selected_units} "
         f"pending={len(pending_jobs)}"
     )
     return StageContext(
