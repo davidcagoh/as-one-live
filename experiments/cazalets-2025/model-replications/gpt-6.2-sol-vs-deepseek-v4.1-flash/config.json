@@ -1,0 +1,45 @@
+{
+  "experiment_id": "cazalets-2025/gpt-6.2-sol-vs-deepseek-v4.1-flash",
+  "protocol": "../../protocol.md",
+  "dataset": {
+    "path": "../../human-baseline/data/human-first-word-pairs.json",
+    "sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254"
+  },
+  "game": {
+    "initialization": "fixed_source_first_words",
+    "round_cap": 16,
+    "win_at_cap": true
+  },
+  "players": {
+    "gpt_6_2_sol": {
+      "provider": "openai",
+      "decoding": {
+        "temperature": null,
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2048,
+        "store": false
+      }
+    },
+    "deepseek_v4_1_flash": {
+      "provider": "ollama",
+      "decoding": {
+        "temperature": 1.0,
+        "reasoning_effort": "none",
+        "max_tokens": 2048
+      }
+    }
+  },
+  "validity": {
+    "transport_retries": 3,
+    "invalid_word_retries": 3,
+    "feedback_after_invalid": true
+  },
+  "pilot": {
+    "pairs": 32,
+    "repetitions": 3,
+    "seat_orientations": 2,
+    "stages_combined": [6, 30, 96, 192],
+    "stages_per_orientation": [3, 15, 48, 96],
+    "spend_cap_usd": 10
+  }
+}

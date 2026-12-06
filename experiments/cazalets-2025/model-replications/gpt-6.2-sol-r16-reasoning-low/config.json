@@ -1,0 +1,42 @@
+{
+  "experiment_id": "cazalets-2025/gpt-6.2-sol-r16-reasoning-low",
+  "protocol": "../../protocol.md",
+  "dataset": {
+    "path": "../../human-baseline/data/human-first-word-pairs.json",
+    "sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254"
+  },
+  "game": {
+    "initialization": "fixed_source_first_words",
+    "round_cap": 16,
+    "win_at_cap": true
+  },
+  "players": {
+    "a": {
+      "type": "llm",
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    },
+    "b": {
+      "type": "llm",
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    }
+  },
+  "decoding": {
+    "temperature": null,
+    "reasoning_effort": "low",
+    "max_completion_tokens": 2048,
+    "store": false
+  },
+  "validity": {
+    "transport_retries": 3,
+    "invalid_word_retries": 3,
+    "feedback_after_invalid": true
+  },
+  "pilot": {
+    "pairs": 87,
+    "repetitions": 3,
+    "stages": [7, 39, 132, 261],
+    "spend_cap_usd": 15
+  }
+}

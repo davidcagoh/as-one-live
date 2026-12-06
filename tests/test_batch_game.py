@@ -1,5 +1,7 @@
 import io
 import json
+import os
+import tempfile
 from argparse import Namespace
 from pathlib import Path
 from unittest import TestCase
@@ -9,11 +11,14 @@ from as_one.batch import (
     DEFAULT_DATASET,
     build_batch_config,
     build_game_units,
+    build_run_id,
     build_summary,
     estimate_cost,
     load_dataset,
+    load_players_config,
     per_game_row,
     rank_games,
+    resolve_player_api_keys,
     result_is_complete,
     run_game_unit,
 )
@@ -316,6 +321,186 @@ class RepetitionTests(TestCase):
             set(config["role_prompt_sha256"]), {"mirror", "bridge"},
         )
 
+    def test_loads_mixed_provider_player_panel(self) -> None:
+        panel = {
+            "player_a": {
+                "provider": "openai",
+                "base_url": "https://api.openai.com/v1",
+                "api_key_env": "OPENAI_API_KEY",
+                "model": "gpt-6.2-sol",
+                "policy": "default",
+                "decoding": {
+                    "reasoning_effort": "low",
+                    "max_completion_tokens": 2048,
+                    "store": False,
+                },
+                "pricing": {
+                    "id": "openai-test",
+                    "input_per_million": 2.0,
+                    "cached_input_per_million": 0.1,
+                    "output_per_million": 10.0,
+                },
+            },
+            "player_b": {
+                "provider": "ollama",
+                "base_url": "https://ollama.com/v1",
+                "api_key_env": "OLLAMA_API_KEY",
+                "model": "deepseek-v4.1-flash",
+                "policy": "default",
+                "decoding": {
+                    "temperature": 1.0,
+                    "reasoning_effort": "none",
+                    "max_tokens": 2048,
+                },
+                "pricing": {
+                    "id": "ollama-test",
+                    "input_per_million": 0.3,
+                    "cached_input_per_million": 0.006,
+                    "output_per_million": 1.2,
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "players.json"
+            path.write_text(json.dumps(panel), encoding="utf-8")
+            loaded = load_players_config(path)
+        self.assertEqual(loaded["player_a"]["model"], "gpt-6.2-sol")
+        self.assertEqual(loaded["player_b"]["provider"], "ollama")
+        self.assertNotIn("api_key", loaded["player_a"])
+
+    def test_mixed_panel_changes_run_identity_without_secrets(self) -> None:
+        args = Namespace(
+            workers=1,
+            retries=3,
+            repetitions=3,
+            repetition_limit=None,
+            players_config=(
+                "experiments/cazalets-2025/model-replications/"
+                "gpt-6.2-sol-vs-deepseek-v4.1-flash/"
+                "players-gpt-deepseek.json"
+            ),
+            api_key=None,
+            rounds=16,
+            invalid_retries=3,
+        )
+        config = build_batch_config(args)
+        run_id = build_run_id("a" * 64, config)
+
+        self.assertEqual(config["player_a"]["model"], "gpt-6.2-sol")
+        self.assertEqual(config["player_b"]["model"], "deepseek-v4.1-flash")
+        self.assertEqual(
+            config["player_a"]["pricing"]["id"],
+            "openai-gpt-6.2-sol-standard-2026-12-06",
+        )
+        self.assertIn("gpt-6-2-sol-vs-deepseek-v4-1-flash", run_id)
+        self.assertNotIn("secret", json.dumps(config).lower())
+
+    def test_nested_credentials_and_invalid_prices_are_rejected(self) -> None:
+        base = {
+            "provider": "openai",
+            "base_url": "https://api.openai.com/v1",
+            "api_key_env": "OPENAI_API_KEY",
+            "model": "gpt-6.2-sol",
+            "policy": "default",
+            "decoding": {
+                "reasoning_effort": "low",
+                "max_completion_tokens": 2048,
+            },
+            "pricing": {
+                "id": "test",
+                "input_per_million": 2.0,
+                "cached_input_per_million": 0.1,
+                "output_per_million": 10.0,
+            },
+        }
+        secret = {
+            **base,
+            "decoding": {
+                **base["decoding"],
+                "api_key": "must-not-appear",
+            },
+        }
+        negative = {
+            **base,
+            "pricing": {
+                **base["pricing"],
+                "output_per_million": -1,
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            directory_path = Path(directory)
+            for name, player_a in (("secret", secret), ("negative", negative)):
+                path = directory_path / f"{name}.json"
+                path.write_text(json.dumps({
+                    "player_a": player_a,
+                    "player_b": base,
+                }), encoding="utf-8")
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    load_players_config(path)
+
+    def test_legacy_openai_key_routes_to_openai_seat(self) -> None:
+        args = Namespace(
+            workers=1,
+            retries=3,
+            repetitions=1,
+            repetition_limit=None,
+            players_config=None,
+            player_a_policy="default",
+            player_b_policy="default",
+            player_a_model=None,
+            player_b_model=None,
+            model="gpt-6.2-sol",
+            base_url="https://api.openai.com/v1",
+            temperature=1.0,
+            rounds=16,
+            max_tokens=2048,
+            reasoning_effort="low",
+            invalid_retries=3,
+        )
+        config = build_batch_config(args)
+        with patch.dict(
+            os.environ,
+            {"OPENAI_API_KEY": "openai-test", "OLLAMA_API_KEY": "ollama-test"},
+            clear=True,
+        ):
+            keys = resolve_player_api_keys(config, None)
+        self.assertEqual(config["player_a"]["provider"], "openai")
+        self.assertEqual(config["player_a"]["api_key_env"], "OPENAI_API_KEY")
+        self.assertEqual(keys, {"A": "openai-test", "B": "openai-test"})
+
+    def test_legacy_deepseek_accepts_openai_key_fallback(self) -> None:
+        args = Namespace(
+            workers=1,
+            retries=3,
+            repetitions=1,
+            repetition_limit=None,
+            players_config=None,
+            player_a_policy="default",
+            player_b_policy="default",
+            player_a_model=None,
+            player_b_model=None,
+            model="deepseek-v4.1-flash",
+            base_url="https://api.deepseek.com/v1",
+            temperature=1.0,
+            rounds=16,
+            max_tokens=2048,
+            reasoning_effort="none",
+            invalid_retries=3,
+        )
+        config = build_batch_config(args)
+        with patch.dict(
+            os.environ,
+            {"OPENAI_API_KEY": "openai-test"},
+            clear=True,
+        ):
+            keys = resolve_player_api_keys(config, None)
+        self.assertEqual(config["player_a"]["api_key_env"], "DEEPSEEK_API_KEY")
+        self.assertEqual(
+            config["player_a"]["api_key_env_fallbacks"],
+            ["OPENAI_API_KEY"],
+        )
+        self.assertEqual(keys, {"A": "openai-test", "B": "openai-test"})
+
 
 class PromptTests(TestCase):
     def test_retry_hint_is_added(self) -> None:
@@ -374,6 +559,51 @@ class LLMUsageTests(TestCase):
         self.assertEqual(call["cached_tokens"], 2)
         self.assertTrue(call["usage_present"])
         self.assertTrue(call["usage_complete"])
+
+    def test_gpt_62_payload_omits_unsupported_parameters(self) -> None:
+        body = {
+            "choices": [{
+                "message": {"content": "pet"},
+                "finish_reason": "stop",
+            }],
+            "usage": {
+                "prompt_tokens": 10,
+                "completion_tokens": 4,
+            },
+        }
+        response = io.BytesIO(json.dumps(body).encode())
+        response.__enter__ = lambda self: self
+        response.__exit__ = lambda self, *args: None
+        player = LLMPlayer(
+            "https://api.openai.com/v1",
+            "secret",
+            "gpt-6.2-sol",
+            temperature=None,
+            max_tokens=2048,
+            max_tokens_parameter="max_completion_tokens",
+            reasoning_effort="low",
+            store=False,
+        )
+        captured = {}
+
+        def open_request(request, timeout):
+            captured.update(json.loads(request.data))
+            return response
+
+        with patch(
+            "as_one.players.llm.urllib.request.urlopen",
+            side_effect=open_request,
+        ):
+            player({
+                "words_in_play": ("dog", "cat"),
+                "used": ["dog", "cat"],
+            })
+
+        self.assertNotIn("temperature", captured)
+        self.assertNotIn("max_tokens", captured)
+        self.assertEqual(captured["max_completion_tokens"], 2048)
+        self.assertEqual(captured["reasoning_effort"], "low")
+        self.assertFalse(captured["store"])
 
 
 class ReportTests(TestCase):

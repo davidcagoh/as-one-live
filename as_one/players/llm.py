@@ -17,17 +17,29 @@ class LLMPlayer:
     """Call an OpenAI-compatible chat-completions endpoint."""
 
     def __init__(self, base_url: str, api_key: str, model: str,
-                 extra_system: str = "", temperature: float = 0.0,
-                 max_tokens: int = DEFAULT_MAX_TOKENS,
+                 extra_system: str = "", temperature: float | None = 0.0,
+                 max_tokens: int | None = DEFAULT_MAX_TOKENS,
                  reasoning_effort: str | None = None,
                  role: str | None = None,
-                 policy: str = "default"):
+                 policy: str = "default",
+                 max_tokens_parameter: str = "max_tokens",
+                 store: bool | None = None,
+                 pricing_id: str | None = None,
+                 input_price_per_million: float | None = None,
+                 cached_input_price_per_million: float | None = None,
+                 output_price_per_million: float | None = None):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
+        self.max_tokens_parameter = max_tokens_parameter
         self.reasoning_effort = reasoning_effort
+        self.store = store
+        self.pricing_id = pricing_id
+        self.input_price_per_million = input_price_per_million
+        self.cached_input_price_per_million = cached_input_price_per_million
+        self.output_price_per_million = output_price_per_million
         self.role = role
         self.policy = policy
         self.system = DEFAULT_RULES
@@ -37,7 +49,7 @@ class LLMPlayer:
 
     def __call__(self, snapshot: dict) -> str | None:
         started = time.perf_counter()
-        payload = {
+        payload: dict[str, object] = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": self.system},
@@ -45,11 +57,15 @@ class LLMPlayer:
                     snapshot, role=self.role, policy=self.policy,
                 )},
             ],
-            "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
         }
+        if self.temperature is not None:
+            payload["temperature"] = self.temperature
+        if self.max_tokens is not None:
+            payload[self.max_tokens_parameter] = self.max_tokens
         if self.reasoning_effort is not None:
             payload["reasoning_effort"] = self.reasoning_effort
+        if self.store is not None:
+            payload["store"] = self.store
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
@@ -81,6 +97,9 @@ class LLMPlayer:
         cached = (usage.get("prompt_tokens_details") or {}).get(
             "cached_tokens", 0
         )
+        reasoning = (usage.get("completion_tokens_details") or {}).get(
+            "reasoning_tokens", 0
+        )
         word = parse_word(text)
         self.call_history.append(self._call_record(
             started,
@@ -90,10 +109,12 @@ class LLMPlayer:
             prompt_tokens=usage.get("prompt_tokens", 0),
             completion_tokens=usage.get("completion_tokens", 0),
             cached_tokens=cached,
+            reasoning_tokens=reasoning,
             usage_present=bool(usage),
             usage_complete=(
                 "prompt_tokens" in usage and "completion_tokens" in usage
             ),
+            system_fingerprint=body.get("system_fingerprint"),
         ))
         return word
 

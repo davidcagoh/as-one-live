@@ -1,0 +1,38 @@
+{
+  "player_a": {
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "gpt-6.2-sol",
+    "policy": "default",
+    "decoding": {
+      "reasoning_effort": "low",
+      "max_completion_tokens": 2048,
+      "store": false
+    },
+    "pricing": {
+      "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "input_per_million": 2.0,
+      "cached_input_per_million": 0.1,
+      "output_per_million": 10.0
+    }
+  },
+  "player_b": {
+    "provider": "ollama",
+    "base_url": "https://ollama.com/v1",
+    "api_key_env": "OLLAMA_API_KEY",
+    "model": "deepseek-v4.1-flash",
+    "policy": "default",
+    "decoding": {
+      "temperature": 1.0,
+      "reasoning_effort": "none",
+      "max_tokens": 2048
+    },
+    "pricing": {
+      "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "input_per_million": 0.3,
+      "cached_input_per_million": 0.006,
+      "output_per_million": 1.2
+    }
+  }
+}

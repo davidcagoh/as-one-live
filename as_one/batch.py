@@ -7,6 +7,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import statistics
 import tempfile
@@ -18,14 +19,13 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, cast
 
 from as_one import DEFAULT_RULES, Game, is_valid_word
 from as_one.config import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     load_env_file,
-    resolve_api_key,
 )
 from as_one.players import DEFAULT_MAX_TOKENS, LLMPlayer
 from as_one.players.prompts import ROLE_PROMPTS
@@ -116,12 +116,24 @@ def normalized_pair(game: dict) -> tuple[str, str]:
 
 def estimate_cost(prompt_tokens: int, cached_tokens: int,
                   completion_tokens: int) -> float:
+    return estimate_cost_with_prices(
+        prompt_tokens,
+        cached_tokens,
+        completion_tokens,
+        (INPUT_PRICE_PER_M, CACHED_PRICE_PER_M, OUTPUT_PRICE_PER_M),
+    )
+
+
+def estimate_cost_with_prices(prompt_tokens: int, cached_tokens: int,
+                              completion_tokens: int,
+                              prices: tuple[float, float, float]) -> float:
+    input_price, cached_price, output_price = prices
     cached = min(max(cached_tokens, 0), max(prompt_tokens, 0))
     uncached = max(prompt_tokens - cached, 0)
     return (
-        uncached * INPUT_PRICE_PER_M
-        + cached * CACHED_PRICE_PER_M
-        + max(completion_tokens, 0) * OUTPUT_PRICE_PER_M
+        uncached * input_price
+        + cached * cached_price
+        + max(completion_tokens, 0) * output_price
     ) / 1_000_000
 
 
@@ -158,6 +170,14 @@ def summarize_calls(calls: list[dict]) -> dict:
         for call in calls
         if call.get("latency_ms") is not None
     ]
+    materialized_cost = sum(
+        float(call["estimated_cost_usd"])
+        for call in calls
+        if call.get("estimated_cost_usd") is not None
+    )
+    has_materialized_cost = any(
+        call.get("estimated_cost_usd") is not None for call in calls
+    )
     return {
         "calls": len(calls),
         "usage_present_calls": sum(bool(c.get("usage_present")) for c in calls),
@@ -166,7 +186,11 @@ def summarize_calls(calls: list[dict]) -> dict:
         "cached_tokens": cached,
         "completion_tokens": completion,
         "total_tokens": prompt + completion,
-        "estimated_cost_usd": estimate_cost(prompt, cached, completion),
+        "estimated_cost_usd": (
+            materialized_cost
+            if has_materialized_cost
+            else estimate_cost(prompt, cached, completion)
+        ),
         "latency_ms_mean": statistics.mean(latencies) if latencies else None,
         "latency_ms_p95": percentile(latencies, 0.95),
     }
@@ -194,6 +218,25 @@ def _history(player: TrackingPlayer, name: str) -> list[dict]:
     return value if isinstance(value, list) else []
 
 
+def player_prices(player: TrackingPlayer) -> tuple[float, float, float]:
+    values = (
+        getattr(player, "input_price_per_million", None),
+        getattr(player, "cached_input_price_per_million", None),
+        getattr(player, "output_price_per_million", None),
+    )
+    if any(value is None for value in values):
+        return INPUT_PRICE_PER_M, CACHED_PRICE_PER_M, OUTPUT_PRICE_PER_M
+    return (
+        float(cast(float, values[0])),
+        float(cast(float, values[1])),
+        float(cast(float, values[2])),
+    )
+
+
+def player_pricing_id(player: TrackingPlayer) -> str:
+    return str(getattr(player, "pricing_id", None) or PRICING_ID)
+
+
 def _capture_decisions(
     player: TrackingPlayer,
     *,
@@ -213,6 +256,8 @@ def _capture_decisions(
     if not new_decisions and new_calls:
         policy = str(getattr(player, "policy", "default"))
         model = getattr(player, "model", None)
+        prices = player_prices(player)
+        pricing_id = player_pricing_id(player)
         new_decisions = [
             decision_from_call(
                 call,
@@ -221,12 +266,8 @@ def _capture_decisions(
                 transport_attempt=transport_attempt,
                 policy=policy,
                 model=model,
-                prices=(
-                    INPUT_PRICE_PER_M,
-                    CACHED_PRICE_PER_M,
-                    OUTPUT_PRICE_PER_M,
-                ),
-                pricing_id=PRICING_ID,
+                prices=prices,
+                pricing_id=pricing_id,
             )
             for call in new_calls
         ]
@@ -257,7 +298,29 @@ def _capture_decisions(
                 "status": "not_evaluated",
                 "reasons": [],
             }
+    action = new_decisions[-1].get("action")
+    if word is not None and isinstance(action, dict) and action.get("word") is None:
+        action["word"] = word
     return new_decisions
+
+
+def _annotate_calls(calls: list[dict], player: TrackingPlayer,
+                    player_name: str, round_number: int,
+                    transport_attempt: int) -> None:
+    prices = player_prices(player)
+    for call in calls:
+        call.update(
+            player=player_name,
+            round=round_number,
+            transport_attempt=transport_attempt,
+            pricing_id=player_pricing_id(player),
+            estimated_cost_usd=estimate_cost_with_prices(
+                int(call.get("prompt_tokens") or 0),
+                int(call.get("cached_tokens") or 0),
+                int(call.get("completion_tokens") or 0),
+                prices,
+            ),
+        )
 
 
 def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
@@ -273,12 +336,9 @@ def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
             word = player(snapshot)
         except RETRYABLE_ERRORS as error:
             new_calls = call_history[history_start:]
-            for call in new_calls:
-                call.update(
-                    player=player_name,
-                    round=round_number,
-                    transport_attempt=attempt,
-                )
+            _annotate_calls(
+                new_calls, player, player_name, round_number, attempt,
+            )
             sink.extend(new_calls)
             decisions.extend(_capture_decisions(
                 player,
@@ -298,12 +358,9 @@ def call_transport(player: TrackingPlayer, snapshot: dict, sink: list[dict],
             time.sleep(min(2 ** (attempt - 1), 4))
             continue
         new_calls = call_history[history_start:]
-        for call in new_calls:
-            call.update(
-                player=player_name,
-                round=round_number,
-                transport_attempt=attempt,
-            )
+        _annotate_calls(
+            new_calls, player, player_name, round_number, attempt,
+        )
         sink.extend(new_calls)
         decisions.extend(_capture_decisions(
             player,
@@ -510,17 +567,159 @@ def read_result(path: Path) -> dict | None:
     return result if isinstance(result, dict) else None
 
 
-def build_player_factory(config: dict, api_key: str) -> PlayerFactory:
+def normalize_player_definition(value: object, label: str) -> dict:
+    if not isinstance(value, dict):
+        raise TypeError(f"{label} must be an object")
+    required = {"provider", "base_url", "api_key_env", "model", "policy",
+                "decoding", "pricing"}
+    optional = {"api_key_env_fallbacks"}
+    _exact_definition_fields(
+        value, required=required, allowed=required | optional, label=label,
+    )
+    if value["policy"] not in {"default", *ROLE_PROMPTS}:
+        raise ValueError(f"{label} has unknown policy {value['policy']!r}")
+    normalized = {
+        "provider": str(value["provider"]),
+        "base_url": str(value["base_url"]).rstrip("/"),
+        "api_key_env": str(value["api_key_env"]),
+        "model": str(value["model"]),
+        "policy": str(value["policy"]),
+        "decoding": _normalized_decoding(value["decoding"], label),
+        "pricing": _normalized_pricing(value["pricing"], label),
+    }
+    fallbacks = value.get("api_key_env_fallbacks", [])
+    if not isinstance(fallbacks, list) or not all(
+        isinstance(item, str) and item for item in fallbacks
+    ):
+        raise TypeError(f"{label}.api_key_env_fallbacks must be strings")
+    if fallbacks:
+        normalized["api_key_env_fallbacks"] = fallbacks
+    return normalized
+
+
+def _exact_definition_fields(
+    value: dict, *, required: set[str], allowed: set[str], label: str,
+) -> None:
+    forbidden = {"api_key", "apiKey", "token", "secret"}
+    if forbidden & set(value):
+        raise ValueError(f"{label} must reference credentials by environment name")
+    missing = sorted(required - set(value))
+    if missing:
+        raise ValueError(f"{label} missing {missing}")
+    extra = sorted(set(value) - allowed)
+    if extra:
+        raise ValueError(f"{label} has unsupported fields {extra}")
+
+
+def _normalized_decoding(decoding: object, label: str) -> dict:
+    if not isinstance(decoding, dict):
+        raise TypeError(f"{label}.decoding must be an object")
+    decoding_allowed = {
+        "temperature", "max_tokens", "max_completion_tokens",
+        "reasoning_effort", "store",
+    }
+    decoding_extra = sorted(set(decoding) - decoding_allowed)
+    if decoding_extra:
+        raise ValueError(f"{label}.decoding has unsupported fields {decoding_extra}")
+    cap_keys = {"max_tokens", "max_completion_tokens"} & set(decoding)
+    if len(cap_keys) != 1:
+        raise ValueError(f"{label}.decoding needs exactly one token cap")
+    return dict(decoding)
+
+
+def _normalized_pricing(pricing: object, label: str) -> dict:
+    if not isinstance(pricing, dict):
+        raise TypeError(f"{label}.pricing must be an object")
+    pricing_required = {
+        "id", "input_per_million",
+        "cached_input_per_million", "output_per_million",
+    }
+    if not pricing_required.issubset(pricing):
+        raise ValueError(f"{label}.pricing is incomplete")
+    pricing_extra = sorted(set(pricing) - pricing_required)
+    if pricing_extra:
+        raise ValueError(f"{label}.pricing has unsupported fields {pricing_extra}")
+    if not isinstance(pricing["id"], str) or not pricing["id"]:
+        raise ValueError(f"{label}.pricing.id must be non-empty")
+    numeric_prices = {}
+    for key in (
+        "input_per_million",
+        "cached_input_per_million",
+        "output_per_million",
+    ):
+        price = float(pricing[key])
+        if not math.isfinite(price) or price < 0:
+            raise ValueError(f"{label}.pricing.{key} must be finite and non-negative")
+        numeric_prices[key] = price
+    return {"id": pricing["id"], **numeric_prices}
+
+
+def load_players_config(path: str | Path) -> dict:
+    value = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise TypeError("Player configuration must be an object")
+    return {
+        "player_a": normalize_player_definition(
+            value.get("player_a"), "player_a",
+        ),
+        "player_b": normalize_player_definition(
+            value.get("player_b"), "player_b",
+        ),
+    }
+
+
+def resolve_player_api_keys(config: dict, fallback: str | None) -> dict[str, str]:
+    keys = {}
+    for role in ("A", "B"):
+        player = config[f"player_{role.lower()}"]
+        environment_names = [
+            player["api_key_env"],
+            *player.get("api_key_env_fallbacks", []),
+        ]
+        value = fallback or next(
+            (
+                os.environ[name]
+                for name in environment_names
+                if os.environ.get(name)
+            ),
+            None,
+        )
+        if not value:
+            raise RuntimeError(
+                f"No API key for player {role}. Set one of "
+                f"{environment_names} in .env."
+            )
+        keys[role] = value
+    return keys
+
+
+def build_player_factory(config: dict,
+                         api_keys: dict[str, str]) -> PlayerFactory:
     def factory() -> tuple[TrackingPlayer, TrackingPlayer]:
         def player(role: str) -> LLMPlayer:
             role_config = config[f"player_{role.lower()}"]
+            decoding = role_config["decoding"]
+            pricing = role_config["pricing"]
+            max_parameter = (
+                "max_completion_tokens"
+                if "max_completion_tokens" in decoding
+                else "max_tokens"
+            )
             return LLMPlayer(
-                base_url=config["base_url"],
-                api_key=api_key,
+                base_url=role_config["base_url"],
+                api_key=api_keys[role],
                 model=role_config["model"],
-                temperature=float(config["temperature"]),
-                max_tokens=int(config["max_tokens"]),
-                reasoning_effort=config["reasoning_effort"],
+                temperature=decoding.get("temperature"),
+                max_tokens=decoding.get(max_parameter),
+                max_tokens_parameter=max_parameter,
+                reasoning_effort=decoding.get("reasoning_effort"),
+                store=decoding.get("store"),
+                pricing_id=pricing["id"],
+                input_price_per_million=pricing["input_per_million"],
+                cached_input_price_per_million=pricing[
+                    "cached_input_per_million"
+                ],
+                output_price_per_million=pricing["output_per_million"],
                 role=role,
                 policy=role_config["policy"],
             )
@@ -530,15 +729,19 @@ def build_player_factory(config: dict, api_key: str) -> PlayerFactory:
 
 
 def build_run_id(dataset_hash: str, config: dict) -> str:
-    model = "".join(
-        char if char.isalnum() else "-"
-        for char in config["player_a"]["model"]
-    )
+    models = [
+        "".join(
+            char if char.isalnum() else "-"
+            for char in config[f"player_{role.lower()}"]["model"]
+        )
+        for role in ("A", "B")
+    ]
+    label = models[0] if models[0] == models[1] else f"{models[0]}-vs-{models[1]}"
     config_hash = hashlib.sha256(
         json.dumps(config, sort_keys=True).encode()
     ).hexdigest()[:8]
     return (
-        f"cazalets-{model}-r{config['rounds']}-t{config['temperature']}-"
+        f"cazalets-{label}-r{config['rounds']}-"
         f"{dataset_hash[:8]}-{config_hash}"
     )
 
@@ -556,11 +759,9 @@ def prepare_manifest(run_dir: Path, run_id: str, dataset_path: Path,
     manifest = {
         "schema_version": 2,
         "decision_trace_schema_version": DECISION_TRACE_SCHEMA_VERSION,
-        "pricing_id": PRICING_ID,
-        "pricing_per_million_tokens": {
-            "input": INPUT_PRICE_PER_M,
-            "cached_input": CACHED_PRICE_PER_M,
-            "output": OUTPUT_PRICE_PER_M,
+        "pricing": {
+            role: config[f"player_{role.lower()}"]["pricing"]
+            for role in ("A", "B")
         },
         "run_id": run_id,
         "created_at": utc_now(),
@@ -607,31 +808,17 @@ def build_batch_config(args: argparse.Namespace) -> dict:
         raise ValueError(
             "repetition-limit must be between 1 and repetitions"
         )
-    if args.player_a_policy not in {"default", *ROLE_PROMPTS}:
-        raise ValueError(f"Unknown player policy: {args.player_a_policy}")
-    if args.player_b_policy not in {"default", *ROLE_PROMPTS}:
-        raise ValueError(f"Unknown player policy: {args.player_b_policy}")
-    player_a_model = args.player_a_model or args.model
-    player_b_model = args.player_b_model or args.model
-    return {
-        "base_url": args.base_url,
-        "player_a": {
-            "model": player_a_model,
-            "policy": args.player_a_policy,
-        },
-        "player_b": {
-            "model": player_b_model,
-            "policy": args.player_b_policy,
-        },
-        "temperature": args.temperature,
+    players, players_source = _configured_players(args)
+    player_a = players["player_a"]
+    player_b = players["player_b"]
+    config = {
+        **players,
         "rounds": args.rounds,
-        "max_tokens": args.max_tokens,
-        "reasoning_effort": args.reasoning_effort,
         "retries": args.retries,
         "invalid_retries": args.invalid_retries,
         "repetitions": args.repetitions,
         "system_prompt_variant": (
-            f"{args.player_a_policy}/{args.player_b_policy}"
+            f"{player_a['policy']}/{player_b['policy']}"
         ),
         "base_system_prompt_sha256": hashlib.sha256(
             DEFAULT_RULES.encode()
@@ -639,11 +826,91 @@ def build_batch_config(args: argparse.Namespace) -> dict:
         "role_prompt_sha256": {
             policy: hashlib.sha256(text.encode()).hexdigest()
             for policy, text in ROLE_PROMPTS.items()
-            if policy in {args.player_a_policy, args.player_b_policy}
+            if policy in {player_a["policy"], player_b["policy"]}
         },
         "decision_trace_schema_version": DECISION_TRACE_SCHEMA_VERSION,
-        "pricing_id": PRICING_ID,
     }
+    if players_source is not None:
+        config["players_source"] = players_source
+    return config
+
+
+def _configured_players(
+    args: argparse.Namespace,
+) -> tuple[dict, dict | None]:
+    players_path = getattr(args, "players_config", None)
+    if players_path:
+        if args.api_key:
+            raise ValueError("--api-key is ambiguous with --players-config")
+        players = load_players_config(players_path)
+        source = Path(players_path).resolve()
+        try:
+            source_name = str(source.relative_to(ROOT))
+        except ValueError:
+            source_name = str(source)
+        players_source = {
+            "path": source_name,
+            "sha256": sha256_file(source),
+        }
+    else:
+        if args.player_a_policy not in {"default", *ROLE_PROMPTS}:
+            raise ValueError(f"Unknown player policy: {args.player_a_policy}")
+        if args.player_b_policy not in {"default", *ROLE_PROMPTS}:
+            raise ValueError(f"Unknown player policy: {args.player_b_policy}")
+        default_pricing = {
+            "id": PRICING_ID,
+            "input_per_million": INPUT_PRICE_PER_M,
+            "cached_input_per_million": CACHED_PRICE_PER_M,
+            "output_per_million": OUTPUT_PRICE_PER_M,
+        }
+        provider, api_key_envs = legacy_provider(args.base_url)
+        players = {
+            "player_a": {
+                "provider": provider,
+                "base_url": args.base_url,
+                "api_key_env": api_key_envs[0],
+                "api_key_env_fallbacks": api_key_envs[1:],
+                "model": args.player_a_model or args.model,
+                "policy": args.player_a_policy,
+                "decoding": {
+                    "temperature": args.temperature,
+                    "max_tokens": args.max_tokens,
+                    "reasoning_effort": args.reasoning_effort,
+                },
+                "pricing": default_pricing,
+            },
+            "player_b": {
+                "provider": provider,
+                "base_url": args.base_url,
+                "api_key_env": api_key_envs[0],
+                "api_key_env_fallbacks": api_key_envs[1:],
+                "model": args.player_b_model or args.model,
+                "policy": args.player_b_policy,
+                "decoding": {
+                    "temperature": args.temperature,
+                    "max_tokens": args.max_tokens,
+                    "reasoning_effort": args.reasoning_effort,
+                },
+                "pricing": default_pricing,
+            },
+        }
+        players_source = None
+    return players, players_source
+
+
+def legacy_provider(base_url: str) -> tuple[str, list[str]]:
+    lowered = base_url.lower()
+    if "ollama.com" in lowered:
+        return "ollama", ["OLLAMA_API_KEY"]
+    if "deepseek.com" in lowered:
+        return "deepseek", ["DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
+    if "openai.com" in lowered:
+        return "openai", ["OPENAI_API_KEY"]
+    return "openai-compatible", [
+        "OPENAI_API_KEY",
+        "DEEPSEEK_API_KEY",
+        "OLLAMA_API_KEY",
+    ]
 
 
 def build_game_units(
@@ -672,8 +939,8 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     ranked = rank_games(games)
     selected = ranked[:args.limit]
     load_env_file(ROOT / ".env")
-    api_key = resolve_api_key(args.api_key, args.base_url)
     config = build_batch_config(args)
+    api_keys = resolve_player_api_keys(config, args.api_key)
     dataset_hash = sha256_file(dataset_path)
     run_id = args.run_id or build_run_id(dataset_hash, config)
     run_dir = Path(args.results_root).resolve() / run_id
@@ -711,7 +978,7 @@ def prepare_stage(args: argparse.Namespace) -> StageContext:
     return StageContext(
         run_id=run_id,
         config=config,
-        factory=build_player_factory(config, api_key),
+        factory=build_player_factory(config, api_keys),
         results_dir=results_dir,
         log_path=log_path,
         pending_jobs=pending_jobs,
@@ -833,6 +1100,11 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         for call in calls
         if call.get("latency_ms") is not None and not call.get("error")
     ]
+    config = results[0].get("config", {}) if results else {}
+    pricing = {
+        role: config.get(f"player_{role.lower()}", {}).get("pricing")
+        for role in ("A", "B")
+    }
     summary = {
         "run_id": run_id,
         "generated_at": utc_now(),
@@ -876,11 +1148,7 @@ def build_summary(run_id: str, results: list[dict]) -> dict:
         },
         "round_distribution": dict(sorted(Counter(rounds).items())),
         "human_baseline": human_baseline(complete),
-        "pricing_per_million_tokens": {
-            "input": INPUT_PRICE_PER_M,
-            "cached_input": CACHED_PRICE_PER_M,
-            "output": OUTPUT_PRICE_PER_M,
-        },
+        "pricing": pricing,
     }
     return summary
 
@@ -1025,7 +1293,25 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
             f"{result['played_rounds']} | {result_usage['total_tokens']:,} | "
             f"${result_usage['estimated_cost_usd']:.6f} |"
         )
-    lines.extend(["", PRICING_NOTE, ""])
+    lines.extend(pricing_lines(summary.get("pricing") or {}))
+    return lines
+
+
+def pricing_lines(pricing: dict) -> list[str]:
+    if not any(pricing.values()):
+        return ["", PRICING_NOTE, ""]
+    lines = ["", "## Pricing", ""]
+    for player in ("A", "B"):
+        player_pricing = pricing.get(player) or {}
+        if not player_pricing:
+            continue
+        lines.append(
+            f"- Player {player}: {player_pricing['id']}: "
+            f"${player_pricing['input_per_million']:.3f}/M input, "
+            f"${player_pricing['cached_input_per_million']:.3f}/M cached, "
+            f"${player_pricing['output_per_million']:.2f}/M output"
+        )
+    lines.append("")
     return lines
 
 
@@ -1085,6 +1371,10 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--max-estimated-cost-usd", type=float, default=5.0)
     run.add_argument("--base-url", default=DEFAULT_BASE_URL)
     run.add_argument("--api-key")
+    run.add_argument(
+        "--players-config",
+        help="JSON player-panel configuration for mixed providers.",
+    )
     run.add_argument("--model", default=DEFAULT_MODEL)
     run.add_argument("--player-a-model")
     run.add_argument("--player-b-model")
