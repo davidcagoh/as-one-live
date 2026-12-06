@@ -1,0 +1,7 @@
+2026-12-06T20:21:15.485941+00:00 stage=dry slots=5 target_repetitions=3 execution_repetitions=1 dataset=87 workers=1
+2026-12-06T20:21:19.147373+00:00 game=free-0001 rank=1 repetition=1 status=matched rounds=2 cost=0.00103240
+2026-12-06T20:21:22.400717+00:00 game=free-0002 rank=2 repetition=1 status=matched rounds=2 cost=0.00098060
+2026-12-06T20:21:28.058505+00:00 game=free-0003 rank=3 repetition=1 status=matched rounds=3 cost=0.00153260
+2026-12-06T20:21:31.911854+00:00 game=free-0004 rank=4 repetition=1 status=matched rounds=2 cost=0.00097620
+2026-12-06T20:21:38.201046+00:00 game=free-0005 rank=5 repetition=1 status=matched rounds=3 cost=0.00174540
+2026-12-06T20:21:38.202169+00:00 stage=dry complete

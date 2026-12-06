@@ -1,0 +1,7 @@
+2026-12-06T20:24:00.455017+00:00 stage=dry pairs=5 target_repetitions=3 execution_repetitions=1 dataset=87 workers=1
+2026-12-06T20:24:02.278031+00:00 game=b00d6863-d05e-43bc-9082-c7275886090c rank=1 repetition=1 status=matched rounds=1 cost=0.00051620
+2026-12-06T20:24:06.130832+00:00 game=c1502148-bf5f-4fab-90d0-374bd72e4f3b rank=2 repetition=1 status=matched rounds=3 cost=0.00098500
+2026-12-06T20:24:06.132967+00:00 game=df75d9ee-38ee-40b1-a9de-543032a62790 rank=3 repetition=1 status=matched rounds=0 cost=0.00000000
+2026-12-06T20:24:07.496583+00:00 game=5b1ca263-3e3e-4551-8eaf-65838c06b255 rank=4 repetition=1 status=matched rounds=1 cost=0.00027740
+2026-12-06T20:24:19.784563+00:00 game=9087a2c3-b7d8-4c38-b3ab-933efa0d66a0 rank=5 repetition=1 status=matched rounds=8 cost=0.00343804
+2026-12-06T20:24:19.784937+00:00 stage=dry complete
