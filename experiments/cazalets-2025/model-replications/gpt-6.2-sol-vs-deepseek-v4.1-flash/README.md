@@ -51,3 +51,7 @@ different player policies materially reduced rapid convergence in these
 three exploratory pairs. Changing the threshold after observing this
 result would be post-hoc. Any larger exploratory run needs a separately
 recorded protocol amendment and decision about its inferential status.
+
+See the [dry decision memo](cross-model-dry-decision.md) for paired
+outcomes, trace interpretation, token ownership, and the human decision
+options.
