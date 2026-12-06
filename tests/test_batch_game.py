@@ -115,6 +115,10 @@ class GameUnitTests(TestCase):
                 "| Reasoning tokens | 4 |",
                 (run_dir / "report.md").read_text(encoding="utf-8"),
             )
+            self.assertIn(
+                "| Match rate within 16 rounds | 100.0% | 100.0% |",
+                (run_dir / "report.md").read_text(encoding="utf-8"),
+            )
 
     def test_tracks_match_and_token_usage(self) -> None:
         game_data = {

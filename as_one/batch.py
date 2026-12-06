@@ -1243,6 +1243,9 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
     human_rate = (
         f"{human['won_rate_raw']:.1%}" if human_available else "-"
     )
+    human_cap_rate = (
+        f"{human['won_rate_at_cap_16']:.1%}" if human_available else "-"
+    )
     lines = [
         f"# As One Run: {summary['run_id']}",
         "",
@@ -1257,6 +1260,10 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
         (
             f"| Wins within 16 rounds | {summary['matches']} | "
             f"{human_won_cap} |"
+        ),
+        (
+            f"| Match rate within 16 rounds | {summary['match_rate']:.1%} | "
+            f"{human_cap_rate} |"
         ),
         (
             f"| Match rate | {summary['match_rate']:.1%} | "
