@@ -48,6 +48,7 @@ docs/
   experiment-conventions.md
   research-claims.md
   public-release-checklist.md
+  beads/               Sanitized public tracker snapshot
 
 .staged-eval/          Stage-gate evidence for expensive runs
 tests/                 Standard-library unit tests
@@ -66,6 +67,7 @@ Start here:
 - [Research program](docs/research-program.md)
 - [Architecture](docs/architecture.md)
 - [Experiment conventions](docs/experiment-conventions.md)
+- [Public Beads snapshot and next steps](docs/beads/README.md)
 - [Cazalets study](experiments/cazalets-2025/README.md)
 
 ## Game Rules
