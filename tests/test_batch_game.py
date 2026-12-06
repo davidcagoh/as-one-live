@@ -21,6 +21,7 @@ from as_one.batch import (
     resolve_player_api_keys,
     result_is_complete,
     run_game_unit,
+    summarize_calls,
     write_report_files,
 )
 from as_one.players import LLMPlayer, build_user_message
@@ -39,6 +40,21 @@ class CostTests(TestCase):
         self.assertAlmostEqual(estimate_cost(1_000_000, 1_000_000, 0), 0.006)
         self.assertAlmostEqual(estimate_cost(0, 0, 1_000_000), 1.20)
         self.assertAlmostEqual(estimate_cost(1_000_000, 500_000, 1_000_000), 1.353)
+
+
+class TokenSummaryTests(TestCase):
+    def test_reasoning_tokens_are_reported_without_double_counting(self) -> None:
+        usage = summarize_calls([{
+            "prompt_tokens": 10,
+            "cached_tokens": 2,
+            "completion_tokens": 7,
+            "reasoning_tokens": 5,
+            "latency_ms": 1.0,
+            "usage_present": True,
+        }])
+
+        self.assertEqual(usage["reasoning_tokens"], 5)
+        self.assertEqual(usage["total_tokens"], 17)
 
 
 class DatasetTests(TestCase):
@@ -64,6 +80,7 @@ class FakePlayer:
             "prompt_tokens": 100,
             "cached_tokens": 10,
             "completion_tokens": 20,
+            "reasoning_tokens": 2,
             "latency_ms": 5.0,
             "error": None,
         })
@@ -94,6 +111,10 @@ class GameUnitTests(TestCase):
                 run_dir, build_summary("test-run", [result]), [result],
             )
             self.assertNotIn(b"\r\n", (run_dir / "per_game.csv").read_bytes())
+            self.assertIn(
+                "| Reasoning tokens | 4 |",
+                (run_dir / "report.md").read_text(encoding="utf-8"),
+            )
 
     def test_tracks_match_and_token_usage(self) -> None:
         game_data = {

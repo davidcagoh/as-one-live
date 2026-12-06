@@ -164,7 +164,9 @@ def decision_from_call(
         compute = unavailable_compute("provider_usage_unavailable")
         cost = unpriced_cost("provider_usage_unavailable")
     diagnostics = {
-        key: call[key] for key in ("finish_reason", "usage_present") if key in call
+        key: call[key]
+        for key in ("finish_reason", "usage_present", "reasoning_tokens")
+        if key in call
     }
     return decision_record(
         player=player,

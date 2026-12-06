@@ -165,6 +165,7 @@ def summarize_calls(calls: list[dict]) -> dict:
     prompt = sum(int(call.get("prompt_tokens") or 0) for call in calls)
     cached = sum(int(call.get("cached_tokens") or 0) for call in calls)
     completion = sum(int(call.get("completion_tokens") or 0) for call in calls)
+    reasoning = sum(int(call.get("reasoning_tokens") or 0) for call in calls)
     latencies = [
         float(call["latency_ms"])
         for call in calls
@@ -185,6 +186,7 @@ def summarize_calls(calls: list[dict]) -> dict:
         "prompt_tokens": prompt,
         "cached_tokens": cached,
         "completion_tokens": completion,
+        "reasoning_tokens": reasoning,
         "total_tokens": prompt + completion,
         "estimated_cost_usd": (
             materialized_cost
@@ -1181,6 +1183,7 @@ def per_game_row(result: dict) -> dict:
         "prompt_tokens": usage.get("prompt_tokens", 0),
         "cached_tokens": usage.get("cached_tokens", 0),
         "completion_tokens": usage.get("completion_tokens", 0),
+        "reasoning_tokens": usage.get("reasoning_tokens", 0),
         "total_tokens": usage.get("total_tokens", 0),
         "estimated_cost_usd": usage.get("estimated_cost_usd", 0),
         "latency_ms_mean": usage.get("latency_ms_mean") or "",
@@ -1200,8 +1203,8 @@ def spend_lines(summary: dict) -> list[str]:
     lines = [
         "## Player spend",
         "",
-        "| Player | Calls | Prompt | Cached | Completion | Cost |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Player | Calls | Prompt | Cached | Completion | Reasoning | Cost |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for player in ("A", "B"):
         usage = summary["per_player"][player]
@@ -1209,19 +1212,21 @@ def spend_lines(summary: dict) -> list[str]:
             f"| {player} | {usage['calls']} | "
             f"{usage['prompt_tokens']:,} | {usage['cached_tokens']:,} | "
             f"{usage['completion_tokens']:,} | "
+            f"{usage['reasoning_tokens']:,} | "
             f"${usage['estimated_cost_usd']:.6f} |"
         )
     lines.extend([
         "",
         "## Repetition spend",
         "",
-        "| Repetition | Calls | Tokens | Cost |",
-        "|---|---:|---:|---:|",
+        "| Repetition | Calls | Tokens | Reasoning | Cost |",
+        "|---|---:|---:|---:|---:|",
     ])
     for repetition, usage in summary["per_repetition"].items():
         lines.append(
             f"| {repetition} | {usage['calls']} | "
             f"{usage['total_tokens']:,} | "
+            f"{usage['reasoning_tokens']:,} | "
             f"${usage['estimated_cost_usd']:.6f} |"
         )
     return lines
@@ -1272,6 +1277,7 @@ def report_lines(summary: dict, results: list[dict]) -> list[str]:
         f"| Prompt tokens | {usage['prompt_tokens']:,} |",
         f"| Cached prompt tokens | {usage['cached_tokens']:,} |",
         f"| Completion tokens | {usage['completion_tokens']:,} |",
+        f"| Reasoning tokens | {usage['reasoning_tokens']:,} |",
         f"| Total tokens | {usage['total_tokens']:,} |",
         f"| Estimated cost | ${usage['estimated_cost_usd']:.6f} |",
         f"| Mean latency | {summary['latency_ms_mean']:.1f} ms |",

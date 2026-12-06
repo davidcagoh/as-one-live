@@ -148,6 +148,28 @@ class DecisionTraceTests(TestCase):
         )
         self.assertEqual(unflagged["compute"]["kind"], "unavailable")
 
+    def test_decision_diagnostics_include_reasoning_tokens(self) -> None:
+        trace = decision_from_call(
+            {
+                "model": "test-model",
+                "latency_ms": 3.0,
+                "word": "pet",
+                "usage_present": True,
+                "prompt_tokens": 10,
+                "completion_tokens": 7,
+                "reasoning_tokens": 5,
+            },
+            player="A",
+            round_number=1,
+            transport_attempt=1,
+            policy="default",
+            model="test-model",
+            prices=(0.30, 0.006, 1.20),
+            pricing_id="test-price",
+        )
+
+        self.assertEqual(trace["diagnostics"]["reasoning_tokens"], 5)
+
     def test_summary_keeps_token_and_runtime_measurements_separate(self) -> None:
         token_trace = decision_record(
             player="A",
