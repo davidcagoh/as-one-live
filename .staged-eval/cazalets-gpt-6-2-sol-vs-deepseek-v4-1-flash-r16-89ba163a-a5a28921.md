@@ -75,3 +75,21 @@ New half-stage records inspected:
   light/darkness associations, ending on `dusk`.
 - `scotland`/`cat` repetition 1: 9 rounds through Highlands/wildcat and
   big-cat/royalty paths, ending on `crown`.
+
+## Amended Stage 4 — Full
+
+- Size: 96 games (32 starting pairs × 3 repetitions), run concurrently
+  with the reverse orientation at two workers each
+- Measurements: 96/96 complete; 689/689 token traces; zero errors,
+  invalid results, or both-invalid rounds; estimated cost USD 0.1200185
+  with exact reconciliation; mean latency 731.9 ms and p95 1218.5 ms.
+- Outcomes: 96 matches; mean 3.552 rounds; median 2.
+- Scale stability: neither latency nor trace completeness degraded
+  relative to half.
+- Result: **PASS** on the amended technical gate.
+
+New full-stage records inspected:
+
+- `happy`/`one` repetition 1: 10 rounds through birthday/luck and
+  moonlight paths, ending on `radiant`; one repeat was rejected.
+- `gift`/`future` repetition 1: both selected `present` in round 1.

@@ -78,3 +78,25 @@ New half-stage records inspected:
   fairy-tale phrase, ending on `before`; two repeats were rejected.
 - `love`/`model` repetition 2: 5 rounds through beauty/role and royalty
   associations, ending on `king`.
+
+## Amended Stage 4 — Full
+
+- Size: 96 games (32 starting pairs × 3 repetitions), run concurrently
+  with the reverse orientation at two workers each
+- Measurements: 96/96 complete; 681/681 token traces; zero errors and
+  zero invalid results; estimated cost USD 0.1183329 with exact
+  reconciliation; mean latency 719.1 ms and p95 1154.9 ms.
+- Outcomes: 95 matches, 1 draw; mean 3.448 rounds; median 2.
+- Scale stability: neither latency nor trace completeness degraded
+  relative to half.
+- Result: **PASS** on the amended technical gate.
+
+New full-stage records inspected:
+
+- `hop`/`dog` repetition 3: 14 rounds through jump/elastic and
+  wheel/vehicle associations, ending on `vehicle`; one repeat was
+  rejected.
+- `hello`/`cold` repetition 1: 12 rounds from ice/snowflake to
+  design/diagram, ending on `diagram`.
+- `dog`/`tired` repetition 1: 11 rounds from sleepy/nap through
+  vacation/break, ending on `continue`; one repeat was rejected.

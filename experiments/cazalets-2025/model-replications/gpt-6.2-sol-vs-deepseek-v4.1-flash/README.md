@@ -59,3 +59,14 @@ options.
 The director approved an exploratory full-panel run. Its technical-only
 progression rules and inferential status are frozen in
 [Exploratory Amendment 1](exploratory-amendment-1.md).
+
+## Full Exploratory Result
+
+Both orientations completed all 96 games and passed every technical
+gate. Mixed-model play matched 191/192 games with mean 3.50 rounds.
+For the same 32 starting pairs, Sol self-play averaged 1.30 rounds.
+The paired mixed-model increase was 2.20 rounds with a bootstrap 95%
+interval of 1.64 to 2.77 rounds.
+
+See [exploratory results](exploratory-results.md) for arm comparisons,
+seat-orientation analysis, token ownership, and limitations.
