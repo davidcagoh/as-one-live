@@ -24,8 +24,12 @@ def stage_metrics(results: list[dict], expected_results: int) -> dict:
     unparseable = sum(
         decision.get("action", {}).get("word") is None for decision in successful
     )
-    token_coverage = sum(
+    token_responses = sum(
         decision.get("compute", {}).get("kind") == "tokens" for decision in decisions
+    )
+    successful_token_responses = sum(
+        decision.get("compute", {}).get("kind") == "tokens"
+        for decision in successful
     )
     played_rounds = [int(result.get("played_rounds") or 0) for result in complete]
     both_invalid = sum(
@@ -58,10 +62,16 @@ def stage_metrics(results: list[dict], expected_results: int) -> dict:
             statistics.median(played_rounds) if played_rounds else None
         ),
         "decisions": len(decisions),
+        "successful_decisions": len(successful),
+        "transport_error_decisions": len(decisions) - len(successful),
         "unparseable_success_rate": (
             unparseable / len(successful) if successful else 1.0
         ),
-        "token_usage_coverage": (token_coverage / len(decisions) if decisions else 0.0),
+        "token_responses": token_responses,
+        "token_usage_coverage": (
+            successful_token_responses / len(successful)
+            if successful else 0.0
+        ),
         "both_invalid_round_rate": (both_invalid / len(rounds) if rounds else 1.0),
         "calculated_cost_usd": calculated_cost,
         "reported_call_cost_usd": reported_cost,
