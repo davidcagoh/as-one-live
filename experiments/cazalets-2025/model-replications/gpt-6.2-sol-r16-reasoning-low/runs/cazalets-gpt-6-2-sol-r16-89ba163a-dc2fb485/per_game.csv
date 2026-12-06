@@ -1,0 +1,8 @@
+selection_rank,repetition,game_id,starting_pair,player_a_model,player_a_policy,player_b_model,player_b_policy,source_status,source_rounds,model_status,model_rounds,matched_word,calls,usage_present_calls,error_calls,prompt_tokens,cached_tokens,completion_tokens,total_tokens,estimated_cost_usd,latency_ms_mean,latency_ms_p95
+1,1,b00d6863-d05e-43bc-9082-c7275886090c,dog|hello,gpt-6.2-sol,default,gpt-6.2-sol,default,won,2,matched,1,greeting,2,2,0,242,0,10,252,0.000584,1708.2275,2098.859
+2,1,c1502148-bf5f-4fab-90d0-374bd72e4f3b,dog|planet,gpt-6.2-sol,default,gpt-6.2-sol,default,won,5,matched,1,pluto,2,2,0,242,0,10,252,0.000584,991.752,1067.743
+3,1,df75d9ee-38ee-40b1-a9de-543032a62790,hot|hot,gpt-6.2-sol,default,gpt-6.2-sol,default,won,1,matched,1,heat,2,2,0,242,0,8,250,0.000564,1357.798,1589.588
+4,1,5b1ca263-3e3e-4551-8eaf-65838c06b255,hot|rap,gpt-6.2-sol,default,gpt-6.2-sol,default,won,2,matched,1,fire,2,2,0,242,0,8,250,0.000564,971.6800000000001,1156.364
+5,1,9087a2c3-b7d8-4c38-b3ab-933efa0d66a0,sushi|computer,gpt-6.2-sol,default,gpt-6.2-sol,default,won,26,matched,1,roll,2,2,0,242,0,8,250,0.000564,869.3185000000001,920.816
+6,1,a8c260e9-d742-4c09-a0fc-7fe84f41c262,dog|cosmetics,gpt-6.2-sol,default,gpt-6.2-sol,default,won,2,matched,1,grooming,2,2,0,242,0,12,254,0.000604,960.9285,1004.582
+7,1,77a319ec-f198-4d3c-8c11-d0f2d07be788,water|hot,gpt-6.2-sol,default,gpt-6.2-sol,default,won,19,matched,1,steam,2,2,0,242,0,8,250,0.000564,813.442,833.791
