@@ -4,6 +4,11 @@ from __future__ import annotations
 
 import numpy as np
 
+# np.trapezoid was added in NumPy 2.0; np.trapz is the 1.x name for
+# the same function (deprecated in 2.0 but still present). Prefer the
+# modern name and fall back, so the analysis code runs on both.
+_trapezoid = getattr(np, "trapezoid", np.trapz)
+
 
 def normalize_rows(values: np.ndarray) -> np.ndarray:
     values = np.asarray(values, dtype=float)
@@ -106,7 +111,7 @@ def late_retention_area(
     curve = normalized_pre_match_curve(pairs, distances, points)
     if curve is None:
         return None
-    return float(np.trapezoid(curve, dx=1 / (points - 1)))
+    return float(_trapezoid(curve, dx=1 / (points - 1)))
 
 
 def largest_drop_share(
@@ -209,7 +214,7 @@ def trajectory_area(distances: np.ndarray) -> float:
         raise ValueError("Trajectory cannot be empty")
     if len(values) == 1:
         return float(values[0])
-    return float(np.trapezoid(values))
+    return float(_trapezoid(values))
 
 
 def summarize_trajectory(
