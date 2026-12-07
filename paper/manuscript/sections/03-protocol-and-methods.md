@@ -10,7 +10,7 @@ narrow GLM-5.3 fixed-start self-play claim.[^sources]
 As One is a two-player word-association game adapted from the Word
 Synchronization Challenge [@cazalets2025benchmark]. Both players receive
 the same pre-round snapshot with the current pair, rules, used-word
-list, and cap; neither sees the other's current response. A response is
+list, and cap; simultaneous responses stay hidden. A response is
 parsed as one lowercased alphabetic token and must be new. An invalid
 response does not replace that player's word; the player may retry, at
 most three times. The dyad wins only when both submit the same valid,
@@ -32,8 +32,8 @@ chose first words freely before playing simultaneously.
 
 Fixed start freezes each observed human pair and supplies it as round 1.
 Four identical normalized starts are removed, leaving 83 nonidentical
-starts. This is a starting-pair replication, not a replay of human
-interaction. Free choice creates 87 independent slots; the models' first
+starts. This is a starting-pair replication in a different interaction
+context. Free choice creates 87 independent slots; the models' first
 words are outcomes. We do not pool initializations because their opening
 words have different causal status. The fixed-start human source lacks a
 separate harness, but its stored round counts support the same capped

@@ -11,8 +11,8 @@ population, the 10 to 13 paired starts, matched games with at least four
 total rounds, and the registered embeddings, including the Word2Vec
 interval that crosses zero.
 
-These results motivate a policy and representation study rather than
-settle the semantic-world question. Future work should vary prompts,
+These results motivate a policy and representation study and leave the
+semantic-world question open. Future work should vary prompts,
 decoding, search access, and human interfaces, then compare next-token
 players with a preregistered JEPA player. Representation alignment and
 behavior should be measured separately before either is used to test the
