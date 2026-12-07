@@ -1,6 +1,6 @@
 # Public Beads Snapshot
 
-Snapshot date: **2026-12-06**
+Snapshot date: **2026-12-07**
 
 The canonical working tracker is the embedded Beads/Dolt database in the
 maintainer's local checkout. This directory publishes a sanitized,
@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 102 issues: 64 closed, 2 in progress, 36 open
+- 130 issues: 90 closed, 2 in progress, 38 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -23,9 +23,8 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 | `aso-o32` | open | Cross-policy research program epic |
 | `aso-o32.2.4` | in progress | Specify statistical units, repetitions, power, and holdouts |
 | `aso-o32.2.4.7` | ready | Integrate the model panel into the statistical plan and claim register |
-| `aso-o32.7.1` | open | Write the research report and audit claims |
-| `aso-o32.7.2` | open | Package the final reproducible artifact and data documentation |
-| `aso-o32.7.3` | open | Conduct full program completion review |
+| `aso-o32.9` | open | Paper task graph; inspection paper complete, external release pending |
+| `aso-o32.9.27` | ready | Final submission and release gate |
 
 ## Latest Evidence
 
@@ -62,17 +61,23 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 - The paper workspace now builds canonical Markdown with tracked
   citations, footnotes, assets, bibliography, generated LaTeX, PDF
   verification, and stale-source rejection.
-- Public artifact and clean-clone verification completed on 2026-12-06.
+- The 13-page inspection paper is assembled at
+  `paper/latex/as-one-paper.pdf`. All claims, citations, figures, and pages
+  passed the final verification workflow.
+- Four reviewer perspectives have current dispositions. No
+  inspection-paper blocker remains.
+- A clean clone passed 105 tests, paper build and verification, the three
+  archived analysis regenerations, and byte-identical figure reproduction.
 
 The model-panel result remains exploratory. Confirmatory held-out work is
 still required before promoting the main policy-pairing claim.
 
 ## Next Decision
 
-`aso-o32.2.4.7` is now the next statistical-planning task. It should
-integrate the completed GLM panel into the claim register and decide
-whether the cross-family replication warrants a preregistered held-out
-test rather than another exploratory arm.
+`aso-o32.9.27` remains open. External release needs venue formatting,
+anonymity, disclosure and checklist work, service-contributor readiness,
+and explicit author approval. The inspection paper itself is ready for
+author review.
 
 ## Refresh
 
@@ -84,7 +89,7 @@ jq -s -c \
   'sort_by(.id)[] | walk(if type == "string" then gsub("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"; "davidcagoh") else . end)' \
   /tmp/as-one-live-beads-current.jsonl > docs/beads/issues.jsonl
 jq -r -s \
-  '(["id","title","status","priority","issue_type","parent","dependency_count","dependent_count","labels"] | @csv), (.[] | [.id,.title,.status,.priority,.issue_type,(.parent // ""),(.dependency_count // 0),(.dependent_count // 0),(.labels | join(";"))] | @csv)' \
+  '(["id","title","status","priority","issue_type","parent","dependency_count","dependent_count","labels"] | @csv), (.[] | [.id,.title,.status,.priority,.issue_type,(.parent // ""),(.dependency_count // 0),(.dependent_count // 0),((.labels // []) | join(";"))] | @csv)' \
   docs/beads/issues.jsonl > docs/beads/issues.csv
 ```
 
