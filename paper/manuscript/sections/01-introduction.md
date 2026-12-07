@@ -2,8 +2,8 @@
 
 Two people playing a word-association game must repeatedly choose words that a
 partner can also choose through hidden simultaneous moves. Their agreement and
-the route to agreement therefore provide a
-behavioral view of lexical-semantic convergence. We operationalize that view in
+the route to agreement therefore provide a behavioral view of lexical-semantic
+convergence. We operationalize that view in
 As One, a cooperative game derived from the Word Synchronization Challenge
 [@cazalets2025benchmark]. Both players receive the same current word pair and
 history, while simultaneous responses stay hidden. A round is
@@ -27,7 +27,7 @@ efficiency** than matched historical human games. The estimated GLM-minus-human
 difference was +0.150 (95% CI [-0.010, 0.318]) in Word2Vec, +0.135
 ([0.010, 0.247]) in GloVe, and +0.198 ([0.017, 0.359]) in MiniLM. The rule
 promoted C2 because two intervals excluded zero and MiniLM did not reverse
-direction; Word2Vec crossed zero.
+direction. Word2Vec crossed zero.
 
 The distinction between C1 and C2 matters because they answer related but
 unequal questions. C1 concerns whether a dyad matched at all and how many
@@ -40,7 +40,7 @@ trajectory stays within one model condition and leaves the explanation open.
 The game has two initializations, and we keep them separate. With a fixed
 start, an observed human opening pair supplies round 1, leaving up to 15
 submitted moves. The human baseline contains 87 games
-[@cazalets2025human]; four identical normalized starts are removed because
+[@cazalets2025human]. Four identical normalized starts are removed because
 they are immediate matches, leaving 83 nonidentical starts. A fixed start
 prevents the first move from becoming an outcome, so it controls exposure to a
 peaked first-word prior. The human data remain historical and retain their
@@ -53,7 +53,7 @@ first words have different causal status across the two protocols.
 For trajectory analysis, we embed each simultaneous word pair and compute
 cosine distance at every round, using Word2Vec, GloVe, and MiniLM. Path
 efficiency divides the net reduction in distance by the total variation along
-the sequence. A value of 1 denotes monotone movement toward the match; lower
+the sequence. A value of 1 denotes monotone movement toward the match. Lower
 values indicate more backtracking for the same net progress. Higher path
 efficiency therefore means a more direct path in an external,
 embedding-defined space. Internal representation and semantic understanding

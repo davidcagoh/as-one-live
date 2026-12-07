@@ -9,9 +9,9 @@ competence from functional competence, leaving world knowledge open when
 performance is fluent. In a large word-association test,
 Zhang et al. [@zhang2026turing] found that judges identified AI associations
 near chance. These studies establish fitted behavior and single-response
-human-likeness as useful comparisons. Their unit is the individual response;
-repeated interdependent choice remains outside their scope. This paper supplies that
-dyadic behavioral unit for a fixed-start lexical game.
+human-likeness as useful comparisons. Their unit is the individual response.
+Repeated interdependent choice remains outside their scope. This paper supplies
+that dyadic behavioral unit for a fixed-start lexical game.
 
 Word-association research supplies the vocabulary and structure over which such
 interaction can occur. De Deyne et al. [@dedeyne2019swow] established
@@ -22,11 +22,11 @@ entropy and failing to capture all human demographic variation. Cazalets and Dam
 Synchronization Challenge, in which players win only by emitting the same new
 word in a round. The closest comparator is Cazalets et al.
 [@cazalets2025human], who compare human--human and human--GPT-4o play and find
-similar success but slower successful convergence with the model; partnered
-humans also choose words less similar to its previous word, and partner
+similar success but slower successful convergence with the model. Partnered
+humans also choose words less similar to the partner's previous word, and partner
 labeling does not change these measures. Their study establishes direct
 human--LLM synchronization comparison. Its timing describes successful
-convergence; directness across the whole trajectory remains a separate
+convergence. Directness across the whole trajectory remains a separate
 question. We add a preregistered, fixed-start path score and paired
 comparison, with the historical baseline treated as a comparator from a
 different interface.
@@ -44,7 +44,7 @@ Wang et al. [@wang2026aligned] found near-ceiling lexical overlap for model
 dyads, but real and pseudo-dyads were statistically indistinguishable and
 human pairs showed more partner-specific reuse. Together, these results imply
 that shared salience, task vocabulary, interaction rules, and pretrained priors
-can all create agreement. The gap this paper addresses is directness across a
+can all create agreement. This paper addresses directness across a
 common fixed-start sequence in a simultaneous association-only game. Because
 self-play shares prompt and model, correlated output remains a live
 alternative explanation for a direct-looking path.
@@ -58,10 +58,10 @@ predicting target-block representations. Gurnee and Tegmark
 [@gurnee2024space] recovered space and time information from model activations,
 but explicitly noted that decodability does not establish that the model uses
 that information. These approaches measure geometry, learned representations,
-or accessible internal information; dyadic word choice remains outside their scope.
+or accessible internal information. Dyadic word choice remains outside their scope.
 Under the Platonic Representation Hypothesis (PRH), Huh et al.
 [@huh2024platonic] hypothesize increasing representational alignment across
-models and modalities toward a shared statistical model of reality; they report
+models and modalities toward a shared statistical model of reality. They report
 similar representations with acknowledged differences and contested
 alignment metrics. JEPA has since been adapted to language training as an
 early preprint [@huang2025llm-jepa], while a reviewed JEPA experiment playing
@@ -80,5 +80,5 @@ matched historical human play. The inferential gap
 closed is behavioral and conditional: the paper evaluates directness
 under one protocol and reports its embedding-dependent evidence, including the
 Word2Vec interval that crosses zero. Representation probes and a JEPA-trained
-policy remain separate next questions; the present result motivates both
+policy remain separate next questions. The present result motivates both
 representational and policy explanations.

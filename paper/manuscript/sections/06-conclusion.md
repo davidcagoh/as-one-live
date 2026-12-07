@@ -3,7 +3,7 @@
 As One provides a behavioral setting in which dyads reveal both whether
 they converge and how they move toward agreement. On fixed human
 starting pairs, the tested model self-play panels matched more often
-than the historical human sample; this convergence difference remains
+than the historical human sample. This convergence difference remains
 exploratory. Under the frozen path-efficiency rule, GLM-5.3
 fixed-start self-play produced more direct matched trajectories than
 historical human-human play. The supported claim is limited to that

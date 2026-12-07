@@ -26,9 +26,10 @@ remain unidentified.
 Path efficiency also has a specific inferential boundary. The metric projects
 emitted word pairs into Word2Vec, GloVe, or MiniLM and compares their cosine
 distances. It therefore describes movement in an external, embedding-defined
-space; internal traversal remains outside its scope. A higher score means
-less backtracking relative to net distance reduction; it does not identify internal representations.
-A behavioral difference alone cannot locate a representational difference.
+space. Internal traversal remains outside its scope. A higher score means
+less backtracking relative to net distance reduction. It does not identify
+internal representations, and a behavioral difference alone cannot locate a
+representational difference.
 Moreover, the convergence comparison is not evidence of general LLM superiority.
 Mixed model dyads were slower than their self-play baselines in the tested
 panels, and the human data came from a different historical setting.
@@ -42,7 +43,7 @@ preferences and early agreement even when a common human-like semantic
 geometry is absent. The design has no neutral-prompt condition, temperature series,
 seed manipulation, or response-distribution control that would separate
 semantic similarity from correlated policy output. Mixed-model arms are useful
-context; causal isolation of self-play directness remains open.
+context. Causal isolation of self-play directness remains open.
 
 The human comparison retains a historical harness mismatch. Those games used
 the original interface, instructions, timing, population, and free
@@ -55,7 +56,7 @@ search differences with differences in task delivery and participation.
 Selection and sample size further limit C2. The confirmatory sample contains
 matched games with at least four total rounds, paired by canonical starting
 pair. Requiring a match excludes uncoordinated play, while the minimum-length
-rule conditions on duration; path efficiency may therefore remain confounded
+rule conditions on duration. Path efficiency may therefore remain confounded
 by game length. The GLM advance-gate samples were larger, but the paired
 contrasts used only 10 Word2Vec, 10 GloVe, and 13 MiniLM starts. This small
 paired n makes interval boundaries fragile and limits inference to the observed
@@ -63,11 +64,11 @@ samples. C1 is also exploratory, and its mixed-dyad results show heterogeneous
 timing.
 
 Embedding choice and coverage add another boundary. Exact Word2Vec coverage
-was 74/87 human games and 249/261 GLM units; GloVe coverage was 79/87 and
+was 74/87 human games and 249/261 GLM units. GloVe coverage was 79/87 and
 252/261. MiniLM covered all 87 human and 261 GLM units. Word2Vec produced a
 positive difference of 0.150, but its 95% interval crossed zero, from -0.010 to
 0.318. GloVe and MiniLM excluded zero under the frozen rule. This promotion
-keeps the effect embedding-dependent; independent human similarity judgments
+keeps the effect embedding-dependent. Independent human similarity judgments
 remain absent.
 
 ## Future Work
@@ -86,7 +87,7 @@ measures of cross-model representational alignment on common stimuli and test
 whether either entails the other. The Platonic Representation Hypothesis
 hypothesizes increasing alignment toward a shared statistical model of reality
 [@huh2024platonic]. The present study does not test the Platonic Representation Hypothesis.
-Its dependent measures are word choices and embedding-defined paths; alignment
+Its dependent measures are word choices and embedding-defined paths. Alignment
 between internal representations remains outside scope.
 
 JEPA offers another future comparison [@assran2023ijepa]. A defensible test
