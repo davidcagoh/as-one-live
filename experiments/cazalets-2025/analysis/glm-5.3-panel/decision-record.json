@@ -45,5 +45,11 @@
     }
   },
   "decision": "PROMOTE",
-  "decision_detail": "Both primaries pass the preregistered promotion rule: each has confidence intervals excluding zero in at least two embeddings, MiniLM does not reverse in either, and the advance gate passes. Caveat: the paired sample is small (10 to 13 pairs) and two paired intervals are borderline (Word2Vec path efficiency misses zero by 0.010; GloVe path efficiency clears zero by 0.010). The unpaired sensitivity check is significant in all three embeddings for both primaries with comfortable margins, which supports the promotion."
+  "decision_detail": "Both primaries pass the preregistered promotion rule: each has confidence intervals excluding zero in at least two embeddings, MiniLM does not reverse in either, and the advance gate passes. Caveat: the paired sample is small (10 to 13 pairs) and two paired intervals are borderline (Word2Vec path efficiency misses zero by 0.010; GloVe path efficiency clears zero by 0.010). The unpaired sensitivity check is significant in all three embeddings for both primaries with comfortable margins, which supports the promotion.",
+  "supplement_2026_12_06": {
+    "change": "Direction-change count is dropped as a primary. Path efficiency alone now carries the trajectory-shape claim.",
+    "reason": "A length check shows the direction-change count difference is driven by game length, not by a higher per-step reversal rate. Human qualifying games average 7.71 rounds against 5.24 for GLM. The per-transition reversal rate is not significantly different: MiniLM paired 95% CI [-0.063, +0.224] and unpaired [-0.012, +0.131], both crossing zero.",
+    "status": "Post-hoc change, recorded here and in the preregistration amendment of the same date, not silently applied. The PROMOTE decision stands on path efficiency alone: it passes the promotion rule in two embeddings with MiniLM not reversing, and the advance gate passes.",
+    "paper_note": "The paper reports path efficiency as the single primary and states plainly that the direction-change count difference is a length artifact."
+  }
 }
