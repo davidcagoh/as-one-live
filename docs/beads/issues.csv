@@ -87,6 +87,7 @@
 "aso-o32.6.9","Comparative evidence package acceptance gate","open",1,"decision","",1,2,"as-one;decision;evidence;gate;phase-comparison;program;research"
 "aso-o32.7","P6 Publication and artifact release","open",1,"epic","",1,0,"as-one;phase-release;program;research"
 "aso-o32.7.1","Write manuscript/report and audit claims","open",2,"task","",1,1,"analysis;as-one;phase-release;program;research;writing"
+"aso-o32.7.1.1","Install Markdown-to-LaTeX paper workflow","closed",1,"feature","",0,0,"analysis;as-one;phase-release;program;research;writing"
 "aso-o32.7.2","Package reproducible artifact and data documentation","open",2,"task","",1,1,"as-one;phase-release;program;release;reproducibility;research"
 "aso-o32.7.3","Program completion review","open",1,"decision","",2,1,"as-one;decision;phase-release;program;research"
 "aso-o32.7.4","Add MIT licensing and data provenance","closed",2,"task","",1,1,"as-one;license;phase-release;program;provenance;research"

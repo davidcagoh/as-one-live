@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 101 issues: 63 closed, 2 in progress, 36 open
+- 102 issues: 64 closed, 2 in progress, 36 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -59,6 +59,9 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 - Path efficiency is the sole preregistered trajectory-shape primary
   and is narrowly supported for GLM-5.3 fixed-start self-play against
   the human baseline.
+- The paper workspace now builds canonical Markdown with tracked
+  citations, footnotes, assets, bibliography, generated LaTeX, PDF
+  verification, and stale-source rejection.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is
