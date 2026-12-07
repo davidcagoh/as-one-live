@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "As One as a Behavioral Probe of Lexical-Semantic Convergence",
+    "source_commit": "08698e0"
+  },
+  "claims": [
+    {
+      "id": "def-as-one",
+      "kind": "definition",
+      "status": "established",
+      "statement": "Two As One players match when they submit the same new valid word in the same round.",
+      "depends_on": [],
+      "evidence": [
+        {"kind": "artifact", "path": "as_one/game.py"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/protocol.md"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "def-initialization",
+      "kind": "definition",
+      "status": "established",
+      "statement": "Fixed starts are supplied words; free choice makes the first word pair an outcome.",
+      "depends_on": ["def-as-one"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/protocol.md"},
+        {"kind": "artifact", "path": "paper/evidence-map.md"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "def-match",
+      "kind": "definition",
+      "status": "established",
+      "statement": "The cap is 16 total rounds, with a fixed start as round one and nonmatches censored at 16.",
+      "depends_on": ["def-as-one"],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/preregistration-path-efficiency-glm.md"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/free-choice-comparison/summary.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-human-fixed",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "Among 83 nonidentical human fixed starts, 61 matched within 16 rounds, or 73.5%.",
+      "depends_on": ["def-initialization", "def-match"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-sol-fixed",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "Sol fixed-start self-play matched in 249 of 249 corrected units with mean 2.281 total rounds.",
+      "depends_on": ["def-initialization", "def-match"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/fixed-start-corrected-83/arm_outcomes.csv"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-glm-fixed",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "GLM fixed-start self-play matched in 249 of 249 corrected units with mean 2.976 total rounds.",
+      "depends_on": ["def-initialization", "def-match"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/arms.csv"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-mixed-fixed",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "In the tested fixed panels, mixed model dyads took more rounds than their matching self-play baselines.",
+      "depends_on": ["evidence-sol-fixed", "evidence-glm-fixed"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-free-choice",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "Under free choice, the historical human games matched 65 of 87 times and tested model arms matched 99.2% to 100%.",
+      "depends_on": ["def-initialization", "def-match"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/free-choice-comparison/summary.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/free-choice-comparison/report.md"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "claim-c1",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "Tested model dyads matched more often than the historical human baseline, and mixed panels were slower than matching self-play.",
+      "depends_on": [
+        "evidence-human-fixed",
+        "evidence-sol-fixed",
+        "evidence-glm-fixed",
+        "evidence-mixed-fixed",
+        "evidence-free-choice"
+      ],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/research-claims.md"},
+        {"kind": "artifact", "path": "paper/claim-dag.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "abstract",
+          "path": "paper/manuscript/abstract.md",
+          "text": "matched more often"
+        },
+        {
+          "role": "introduction",
+          "path": "paper/manuscript/sections/01-introduction.md",
+          "text": "matched more often"
+        },
+        {
+          "role": "body",
+          "path": "paper/manuscript/sections/04-results.md",
+          "text": "Fixed-start convergence"
+        }
+      ]
+    },
+    {
+      "id": "def-path-efficiency",
+      "kind": "definition",
+      "status": "established",
+      "statement": "Path efficiency is initial-normalized net semantic reduction divided by total variation.",
+      "depends_on": ["def-as-one"],
+      "evidence": [
+        {"kind": "artifact", "path": "as_one/analysis/semantic.py"},
+        {"kind": "artifact", "path": "docs/preregistration-path-efficiency-glm.md"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "assumption-qualifying",
+      "kind": "assumption",
+      "status": "assumption",
+      "statement": "The confirmatory trajectory comparison uses matched games with at least four total rounds.",
+      "depends_on": ["def-path-efficiency"],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/preregistration-path-efficiency-glm.md"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "assumption-pairing",
+      "kind": "assumption",
+      "status": "assumption",
+      "statement": "The primary trajectory contrast pairs games by canonical starting pair and averages GLM repetitions within pair.",
+      "depends_on": ["assumption-qualifying"],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/preregistration-path-efficiency-glm.md"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "assumption-embedding",
+      "kind": "assumption",
+      "status": "assumption",
+      "statement": "Trajectory conclusions are conditional on the three registered embeddings and reported exact-lookup coverage.",
+      "depends_on": ["def-path-efficiency"],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/preregistration-path-efficiency-glm.md"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/trajectories-complete/minilm/exact/manifest.json"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "evidence-glm-qualifying",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "The GLM advance gate passed with 50, 49, and 55 qualifying games in Word2Vec, GloVe, and MiniLM.",
+      "depends_on": ["assumption-qualifying"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md"}
+      ],
+      "required_locations": []
+    },
+    {
+      "id": "claim-c2",
+      "kind": "empirical",
+      "status": "observed",
+      "statement": "GLM-5.3 fixed-start self-play exceeded matched historical-human path efficiency under the frozen selection and pairing rule.",
+      "depends_on": [
+        "assumption-embedding",
+        "assumption-pairing",
+        "evidence-glm-qualifying"
+      ],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json"},
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "abstract",
+          "path": "paper/manuscript/abstract.md",
+          "text": "higher path efficiency"
+        },
+        {
+          "role": "introduction",
+          "path": "paper/manuscript/sections/01-introduction.md",
+          "text": "higher path efficiency"
+        },
+        {
+          "role": "body",
+          "path": "paper/manuscript/sections/04-results.md",
+          "text": "Path efficiency"
+        }
+      ]
+    },
+    {
+      "id": "limit-selection",
+      "kind": "limitation",
+      "status": "boundary",
+      "statement": "The trajectory sample selects matched games and has only 10 to 13 paired starts.",
+      "depends_on": ["claim-c2"],
+      "evidence": [
+        {"kind": "artifact", "path": "experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md"},
+        {"kind": "artifact", "path": "paper/assumption-ledger.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "discussion",
+          "path": "paper/manuscript/sections/05-discussion.md",
+          "text": "at least four total rounds"
+        }
+      ]
+    },
+    {
+      "id": "limit-generalization",
+      "kind": "limitation",
+      "status": "boundary",
+      "statement": "The results do not establish general LLM superiority, a representation mechanism, or a population ranking.",
+      "depends_on": ["claim-c1", "claim-c2"],
+      "evidence": [
+        {"kind": "artifact", "path": "docs/research-claims.md"},
+        {"kind": "artifact", "path": "paper/assumption-ledger.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "discussion",
+          "path": "paper/manuscript/sections/05-discussion.md",
+          "text": "not evidence of general LLM superiority"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-profile",
+      "kind": "verification_boundary",
+      "status": "boundary",
+      "statement": "The measured results are consistent with different convergence profiles and search policies.",
+      "depends_on": ["claim-c1", "claim-c2"],
+      "evidence": [
+        {"kind": "artifact", "path": "paper/assumption-ledger.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "discussion",
+          "path": "paper/manuscript/sections/05-discussion.md",
+          "text": "different convergence profiles"
+        }
+      ]
+    },
+    {
+      "id": "question-semantic-world",
+      "kind": "limitation",
+      "status": "boundary",
+      "statement": "The design does not identify different semantic worlds or internal representations.",
+      "depends_on": ["interpretation-profile"],
+      "evidence": [
+        {"kind": "artifact", "path": "paper/assumption-ledger.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "discussion",
+          "path": "paper/manuscript/sections/05-discussion.md",
+          "text": "does not identify internal representations"
+        }
+      ]
+    },
+    {
+      "id": "question-jepa-prh",
+      "kind": "limitation",
+      "status": "boundary",
+      "statement": "A JEPA player comparison is future work and would not by itself test the Platonic Representation Hypothesis.",
+      "depends_on": ["question-semantic-world"],
+      "evidence": [
+        {"kind": "artifact", "path": "paper/assumption-ledger.md"},
+        {"kind": "artifact", "path": "paper/bibliography-role-map.md"}
+      ],
+      "required_locations": [
+        {
+          "role": "discussion",
+          "path": "paper/manuscript/sections/05-discussion.md",
+          "text": "does not test the Platonic Representation Hypothesis"
+        }
+      ]
+    }
+  ]
+}
