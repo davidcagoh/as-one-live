@@ -157,3 +157,12 @@ Twelve months from submission, a reviewer summarizes the paper as “identical l
 4. Whether an interface-matched human replication is required before any prose says “humans wander.”
 5. Whether to add a prompt/decoding ablation before submission, or disclose the prompt correlation as an unresolved limitation.
 6. Whether “shape, not just speed” can remain when C2 is limited to GLM fixed starts and C1 is exploratory.
+
+## Root decisions
+
+1. Keep the semantic-world question as motivation, but use “behavioral probe of lexical-semantic convergence” in the title and abstract. No result establishes a semantic world.
+2. Keep Figure 3 as an explicitly exploratory descriptive display generated from committed trajectories. Do not test or describe a confirmatory population ranking.
+3. Keep PRH and JEPA only in Discussion/Future Work. Describe PRH as a hypothesis about representational alignment and JEPA as an untested policy comparison.
+4. Do not delay this paper for an interface-matched human replication. Disclose the historical baseline, prompt, and harness mismatch as limitations.
+5. Do not add a prompt/decoding ablation in this paper. Disclose correlated same-model policy output as the leading alternative explanation.
+6. Retain “directness beyond time-to-match” only for the narrow GLM fixed-start path-efficiency result. Elsewhere, say the results are consistent with different convergence profiles, not that a shape mechanism is established.
