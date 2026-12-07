@@ -4,7 +4,7 @@ The complete manuscript was scanned before and after revision. Contrastive
 frames such as "rather than," "instead," "not because," "neither," and "nor"
 were removed from the abstract and section sources.
 
-The scanner still reports 41 protected uses of negation. These fall into four
+The scanner still reports protected uses of negation. These fall into four
 necessary classes:
 
 - game and exclusion rules, such as hidden simultaneous moves and out-of-vocabulary exclusions;
