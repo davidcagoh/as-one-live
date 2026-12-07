@@ -138,7 +138,7 @@ def verify_pdf() -> tuple[int, int]:
         if not pdf or len(pdf) == 0:
             raise RuntimeError("Compiled PDF has no pages")
         pdf_text = "\n".join(page.get_text() for page in pdf)
-        if "As One Live" not in pdf_text:
+        if "As One as a Behavioral Probe" not in pdf_text:
             raise RuntimeError("Compiled PDF is missing the title")
         links = [link for page in pdf for link in page.get_links()]
         if not links:
