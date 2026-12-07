@@ -48,7 +48,9 @@ the tested model arms matched 99.2% to 100% with capped means from 1.79 to 4.39
 rounds. Free choice makes the first words outcomes rather than controlled
 covariates, and the tested model first-word choices were concentrated on a
 small set of frequent words. This comparison is therefore vulnerable to a
-peaked-prior confound and does not replace the fixed-start result.
+peaked-prior confound and does not replace the fixed-start result. One
+Sol/DeepSeek protocol error is preserved but excluded from the 260 valid units;
+treating it as censored adds one unit without changing the matches.
 
 C1 remains exploratory and provisional. The fixed-start analysis supports only
 a descriptive difference between the tested self-play panels and the
