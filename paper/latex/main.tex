@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[
+  Extension=.otf,
+  UprightFont=*-regular,
+  BoldFont=*-bold,
+  ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic
+]
+\usepackage{amsmath}
+\usepackage{graphicx,longtable,booktabs,array,calc,xurl}
+\usepackage{caption,needspace,footnotehyper}
+\makesavenoteenv{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={As One Live: Comparing how agents play As One},
+  pdfauthor={David Goh}
+}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newenvironment{CSLReferences}[2]{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.5em}%
+    \setlength{\itemindent}{-1.5em}%
+    \setlength{\itemsep}{.6em}%
+  }\item[]%
+}{\end{list}}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{#1}
+\newcommand{\CSLRightInline}[1]{#1}
+\newcommand{\CSLIndent}[1]{\hspace{1.5em}#1}
+\providecommand{\citeproctext}{}
+
+\title{As One Live: Comparing how agents play As One}
+\author{David Goh}
+\date{Working draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{build/abstract.tex}
+\end{abstract}
+
+\input{build/body.tex}
+\end{document}

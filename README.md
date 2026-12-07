@@ -50,6 +50,10 @@ docs/
   public-release-checklist.md
   beads/               Sanitized public tracker snapshot
 
+paper/
+  manuscript/          Canonical Markdown sections, bibliography, assets
+  latex/               Generated-source build, layout, and verifier
+
 .staged-eval/          Stage-gate evidence for expensive runs
 tests/                 Standard-library unit tests
 examples/              Rendered game examples
@@ -273,6 +277,23 @@ ruff check as_one tests
 The suite covers environment loading, provider-key routing, dataset
 ordering, invalid-word feedback, token accounting, decision traces,
 result completeness, mixed-player configuration, and stage gates.
+
+## Paper Draft
+
+Canonical paper prose lives in `paper/manuscript/`. Citations use
+Pandoc keys such as `[@cazalets2025human]`, footnotes use `[^name]`,
+and figures live in `paper/manuscript/assets/`.
+
+Build and verify the PDF with:
+
+```bash
+python3 paper/latex/build.py
+python3 paper/latex/verification/verify.py
+```
+
+The verifier rejects stale canonical sources, changed generated files,
+unknown citations, unmatched footnotes, broken local links, and LaTeX
+errors. See [paper/README.md](paper/README.md) for the full workflow.
 
 ## Data, Licensing, and Secrets
 

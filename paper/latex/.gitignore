@@ -1,0 +1,6 @@
+build/
+sources/
+citation-input.md
+as-one-paper.pdf
+verification/source-hashes.json
+verification/verification.json
