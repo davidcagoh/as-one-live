@@ -82,27 +82,3 @@ under one protocol and reports its embedding-dependent evidence, including the
 Word2Vec interval that crosses zero. Representation probes and a JEPA-trained
 policy remain separate next questions; the present result motivates them
 without adjudicating between representational and policy explanations.
-
-<!--
-AUTHOR REVIEW:
-- Confirm Cazalets et al. (2025) as the closest comparator. The claimed delta
-  is the preregistered fixed-start paired whole-trajectory analysis, not the
-  game or the general human--LLM synchronization comparison.
-- Confirm the five-paragraph funnel and theme-then-chronology ordering within
-  themes; retain or trim citation clusters to the final ACL page budget.
-- Confirm the historical human baseline is described as a comparator, not a
-  controlled replication. Verify that later sections preserve this boundary.
-- Confirm the sentence-level separation between emitted-word path measures and
-  activation/embedding probes. Do not relabel path efficiency as internal
-  representation or semantic-world measurement.
-- Confirm PRH and JEPA remain future-work framing. The LLM-JEPA citation is a
-  preprint and is included so the text does not imply that no language-oriented
-  JEPA work exists.
-- Recheck forward citations from Cazalets et al. before submission. This draft
-  avoids first/only assertions; novelty rests on the stated trajectory contrast.
-- Missing citation keys, not edited in references.bib:
-  binz2024cognitive, mahowald2024dissociating, dedeyne2019swow,
-  xiao2025mental, zhang2026turing, selten2007emergence,
-  kumar2021connector, aharon2026tacit, wang2026aligned, lecun2022path,
-  grand2022semantic, gurnee2024space, huang2025llm-jepa.
--->
