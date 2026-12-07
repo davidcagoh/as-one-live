@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 100 issues: 62 closed, 2 in progress, 36 open
+- 101 issues: 63 closed, 2 in progress, 36 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -56,6 +56,9 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
   GloVe, MiniLM, WordNet path, and WordNet Wu-Palmer. Exact WordNet
   first-noun lookup retains 851 games for each WordNet measure; all
   exclusions are recorded by population and reason.
+- Path efficiency is the sole preregistered trajectory-shape primary
+  and is narrowly supported for GLM-5.3 fixed-start self-play against
+  the human baseline.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is

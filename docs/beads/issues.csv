@@ -21,6 +21,7 @@
 "aso-o32.2.4.11","Aggregate GLM-5.3 outcomes and first-word distributions","closed",1,"feature","",1,0,"as-one;phase-measurement;power;program;research;statistics"
 "aso-o32.2.4.12","Compute GLM fixed-start semantic trajectory data","closed",1,"task","",0,0,"as-one;phase-measurement;power;program;research;statistics"
 "aso-o32.2.4.13","Generate complete model trajectory measures","closed",1,"task","",0,0,"as-one;phase-measurement;power;program;research;statistics"
+"aso-o32.2.4.14","Remove direction-change count from trajectory documentation","closed",1,"task","",0,0,"as-one;phase-measurement;power;program;research;statistics"
 "aso-o32.2.4.2","Freeze GPT-6.2 Sol and cross-model pilot protocol","closed",1,"decision","",1,1,"as-one;phase-measurement;pilot;power;preregistration;program;research;statistics"
 "aso-o32.2.4.3","Run staged GPT-6.2 Sol self-play pilot","closed",1,"task","",1,1,"as-one;llm;phase-measurement;pilot;power;program;research;staged-eval;statistics"
 "aso-o32.2.4.4","Analyze Sol self-play replication gate","closed",1,"decision","",1,2,"as-one;gate;phase-measurement;pilot;power;program;research;statistics"
