@@ -1,0 +1,265 @@
+"""Figure 1: cumulative convergence, fixed start.
+
+Cumulative fraction of games matched by total round, on the 83
+nonidentical human starting pairs, cap 16 total rounds.
+
+Round counting (critical, and different per source):
+  - human roundCount INCLUDES the starting pair (total rounds).
+  - Sol / DeepSeek / cross-play per_game.csv model_rounds = PLAYED
+    rounds, so total = played + 1.
+  - GLM per_game.csv model_rounds = TOTAL rounds already (there is a
+    separate model_played_rounds column).
+The 4 identical starting pairs (3x bumble/bumble, 1x hot/hot) are
+excluded via the 83-pair packet, which lists the nonidentical pairs.
+
+Sources (all paths relative to the repo root):
+  - 83-pair packet:
+    experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json
+  - Sol self-play:
+    experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/runs/cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485/per_game.csv
+  - DeepSeek self-play (canonical run dir: the one with 87 games; the
+    other three run dirs under the same parent are 7-game partial runs):
+    experiments/cazalets-2025/model-replications/deepseek-v4.1-flash-r16-t1-reasoning-none/runs/cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6/per_game.csv
+  - GLM self-play:
+    experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-glm/glm53-fixed-start-glm-glm-v1/per_game.csv
+  - Sol/DeepSeek and DeepSeek/Sol cross-play:
+    experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/<run-dir>/per_game.csv
+    (30 pairs x 3 reps = 90 units each; the run files hold 32 pairs
+    and the 83-pair filter leaves 30.)
+
+Checkpoints the output must match:
+  - Sol: 0.799 at round 2, 1.0 by round 5.
+  - DeepSeek: 0.602 at round 2, 1.0 by round 9, mean total 2.67.
+  - GLM: 0.518 at round 2, 1.0 by round 10.
+  - Cross-play: 1.0 by round 13 (Sol/DeepSeek; DeepSeek/Sol is 0.989
+    at 13 and reaches 1.0 at 15).
+  - Humans: plateau 0.735 (61 of 83) at round 16.
+
+Note: the original figure plotted only the Sol/DeepSeek cross-play
+arm. This script plots both cross-play arms, as specified for the
+paper figure; the DeepSeek/Sol arm is the second purple line.
+
+Usage: python3 make_act1_cumulative_convergence.py [--out PATH]
+Writes act1-cumulative-convergence.png next to the script by default.
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+ROOT = Path(__file__).resolve().parents[4]
+PAIRS_PATH = (
+    ROOT
+    / "experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json"
+)
+SOL_CSV = (
+    ROOT
+    / "experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low"
+    / "runs/cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485/per_game.csv"
+)
+DEEPSEEK_CSV = (
+    ROOT
+    / "experiments/cazalets-2025/model-replications/deepseek-v4.1-flash-r16-t1-reasoning-none"
+    / "runs/cazalets-deepseek-v4-1-flash-r16-t1.0-89ba163a-ae0fc9a6/per_game.csv"
+)
+GLM_CSV = (
+    ROOT
+    / "experiments/cazalets-2025/model-replications/glm-5.3-panel"
+    / "runs/fixed-start/glm-glm/glm53-fixed-start-glm-glm-v1/per_game.csv"
+)
+XPLAY_DIR = (
+    ROOT
+    / "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs"
+)
+SOL_DEEPSEEK_CSV = (
+    XPLAY_DIR / "cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-89ba163a-a5a28921/per_game.csv"
+)
+DEEPSEEK_SOL_CSV = (
+    XPLAY_DIR / "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-89ba163a-49b8b52b/per_game.csv"
+)
+
+CAP = 16
+ROUNDS = list(range(1, CAP + 1))
+
+# Colours match the original figure.
+COLOURS = {
+    "sol": "#E67E22",       # orange
+    "deepseek": "#1F77B4",  # blue
+    "glm": "#2CA02C",       # green
+    "sol_deepseek": "#9467BD",  # purple, dashed
+    "deepseek_sol": "#7D3C98",  # deeper purple, dotted
+    "human": "#2F3E46",     # dark slate
+}
+
+
+def load_83_ids():
+    with open(PAIRS_PATH) as f:
+        packet = json.load(f)
+    return {p["gameId"] for p in packet["pairs"]}, packet["pairs"]
+
+
+def model_totals(path, ids83, rounds_col="model_rounds", total_is_played=True):
+    """Return (matched total rounds, denominator) for a model arm.
+
+    total_is_played=True means the rounds column counts played rounds
+    and total = played + 1 (Sol, DeepSeek, cross-play). False means the
+    column already counts total rounds (GLM).
+    """
+    totals = []
+    denom = 0
+    with open(path) as f:
+        for row in csv.DictReader(f):
+            if row["game_id"] not in ids83:
+                continue
+            denom += 1
+            if row["model_status"] == "matched":
+                value = int(row[rounds_col])
+                totals.append(value + 1 if total_is_played else value)
+    return totals, denom
+
+
+def cumulative(totals, denom):
+    return [sum(1 for t in totals if t <= r) / denom for r in ROUNDS]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=None)
+    args = parser.parse_args()
+    out = args.out or Path(__file__).resolve().with_name(
+        "act1-cumulative-convergence.png"
+    )
+
+    ids83, pairs = load_83_ids()
+
+    sol_totals, sol_n = model_totals(SOL_CSV, ids83, total_is_played=True)
+    ds_totals, ds_n = model_totals(DEEPSEEK_CSV, ids83, total_is_played=True)
+    glm_totals, glm_n = model_totals(GLM_CSV, ids83, total_is_played=False)
+    sd_totals, sd_n = model_totals(SOL_DEEPSEEK_CSV, ids83, total_is_played=True)
+    dso_totals, dso_n = model_totals(DEEPSEEK_SOL_CSV, ids83, total_is_played=True)
+
+    human_totals = [p["roundCount"] for p in pairs if p["matched"]]
+    human_n = len(pairs)
+
+    curves = {
+        "Sol self-play": (cumulative(sol_totals, sol_n), COLOURS["sol"], "-", 2.0),
+        "DeepSeek self-play": (
+            cumulative(ds_totals, ds_n),
+            COLOURS["deepseek"],
+            "-",
+            2.0,
+        ),
+        "GLM-5.3 self-play": (
+            cumulative(glm_totals, glm_n),
+            COLOURS["glm"],
+            "-",
+            2.0,
+        ),
+        "Sol/DeepSeek cross-play": (
+            cumulative(sd_totals, sd_n),
+            COLOURS["sol_deepseek"],
+            "--",
+            2.0,
+        ),
+        "DeepSeek/Sol cross-play": (
+            cumulative(dso_totals, dso_n),
+            COLOURS["deepseek_sol"],
+            ":",
+            2.0,
+        ),
+        "Human": (cumulative(human_totals, human_n), COLOURS["human"], "-", 2.5),
+    }
+
+    # Checkpoints printed for verification.
+    sol_c = curves["Sol self-play"][0]
+    ds_c = curves["DeepSeek self-play"][0]
+    glm_c = curves["GLM-5.3 self-play"][0]
+    sd_c = curves["Sol/DeepSeek cross-play"][0]
+    dso_c = curves["DeepSeek/Sol cross-play"][0]
+    hum_c = curves["Human"][0]
+    print(f"Sol: n={sol_n} matched={len(sol_totals)} "
+          f"round2={sol_c[1]:.3f} round5={sol_c[4]:.3f}")
+    print(f"DeepSeek: n={ds_n} matched={len(ds_totals)} "
+          f"round2={ds_c[1]:.3f} round9={ds_c[8]:.3f} "
+          f"mean total={sum(ds_totals) / len(ds_totals):.2f}")
+    print(f"GLM: n={glm_n} matched={len(glm_totals)} "
+          f"round2={glm_c[1]:.3f} round10={glm_c[9]:.3f}")
+    print(f"Sol/DeepSeek: n={sd_n} matched={len(sd_totals)} round13={sd_c[12]:.3f}")
+    print(f"DeepSeek/Sol: n={dso_n} matched={len(dso_totals)} "
+          f"round13={dso_c[12]:.3f} round15={dso_c[14]:.3f}")
+    print(f"Human: n={human_n} matched within 16="
+          f"{sum(1 for t in human_totals if t <= 16)} round16={hum_c[15]:.3f}")
+
+    fig, ax = plt.subplots(figsize=(14, 6.8))
+    for label, (curve, colour, style, width) in curves.items():
+        ax.plot(
+            ROUNDS,
+            curve,
+            color=colour,
+            linestyle=style,
+            linewidth=width,
+            marker="o",
+            markersize=3.5,
+        )
+
+    # Direct labels at the right end, staggered so the five lines that
+    # reach 1.0 do not overlap. xlim is extended to make room.
+    ax.set_xlim(1, 21)
+    ax.set_ylim(-0.03, 1.13)
+    label_y = {
+        "Sol self-play": 1.06,
+        "DeepSeek self-play": 1.01,
+        "GLM-5.3 self-play": 0.96,
+        "Sol/DeepSeek cross-play": 0.91,
+        "DeepSeek/Sol cross-play": 0.86,
+        "Human": 0.735,
+    }
+    for label, (curve, colour, _style, _width) in curves.items():
+        bold = label == "Human"
+        ax.text(
+            16.5,
+            label_y[label],
+            label,
+            color=colour,
+            fontsize=11,
+            fontweight="bold" if bold else "normal",
+            va="center",
+        )
+
+    ax.annotate(
+        "All three models reach 100%",
+        xy=(5.0, 1.0),
+        xytext=(8.0, 0.78),
+        fontsize=11,
+        color="#444444",
+        arrowprops=dict(arrowstyle="->", color="#555555", lw=1.0),
+    )
+    ax.annotate(
+        "Humans plateau at 73.5%\n(61 of 83 pairs)",
+        xy=(16, 0.735),
+        xytext=(11.0, 0.52),
+        fontsize=11,
+        color="#2F3E46",
+        arrowprops=dict(arrowstyle="->", color="#555555", lw=1.0),
+    )
+
+    ax.set_xlabel("Total rounds (round 1 = starting pair; cap 16)", fontsize=12)
+    ax.set_ylabel("Fraction of games matched by that round", fontsize=12)
+    ax.set_title("Models converge faster and more reliably than humans", fontsize=14)
+    ax.set_xticks(ROUNDS)
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0))
+    ax.grid(axis="y", alpha=0.3)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+
+    fig.tight_layout()
+    fig.savefig(out, dpi=100)
+    print(f"Wrote {out}")
+
+
+if __name__ == "__main__":
+    main()
