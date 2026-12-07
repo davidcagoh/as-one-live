@@ -1,0 +1,949 @@
+{
+  "board_markdown": "# Live As One game: free choice\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\nFree choice. There is no fixed starting pair. Each player picks their own first word, any word at all, simultaneously, just like the humans do.\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | water | start | no |\n| 2 | head | gun | no |\n| 3 | shot | trigger | no |\n| 4 | pull | finger | no |\n| 5 | muscle | thumb | no |\n| 6 | grip | flex | no |\n| 7 | strength | strength | MATCH, game over in 7 rounds |\n\n## Result\n\nMatched on \"strength\" in round 7 (7 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 28,
+      "content": "water",
+      "estimated_cost_usd": 0.0002996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1123.681,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "water"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 44,
+      "content": "start",
+      "estimated_cost_usd": 0.00037,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1025.419,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "start"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 45,
+      "content": "head",
+      "estimated_cost_usd": 0.00037160000000000003,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1023.098,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "head"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 78,
+      "content": "gun",
+      "estimated_cost_usd": 0.0005168000000000001,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1228.072,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "gun"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 33,
+      "content": "shot",
+      "estimated_cost_usd": 0.00032439999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1126.751,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "shot"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 40,
+      "content": "trigger",
+      "estimated_cost_usd": 0.0003552,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1076.247,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "trigger"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 24,
+      "content": "pull",
+      "estimated_cost_usd": 0.00029039999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 863.73,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "pull"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "finger",
+      "estimated_cost_usd": 0.00019799999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 721.765,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "finger"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 36,
+      "content": "muscle",
+      "estimated_cost_usd": 0.00034879999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 999.049,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "muscle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 71,
+      "content": "thumb",
+      "estimated_cost_usd": 0.0005028,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1357.888,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "thumb"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 27,
+      "content": "grip",
+      "estimated_cost_usd": 0.0003148,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1022.458,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "grip"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 29,
+      "content": "flex",
+      "estimated_cost_usd": 0.0003236,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1023.142,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "flex"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 17,
+      "content": "strength",
+      "estimated_cost_usd": 0.0002764,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1024.021,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 144,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "strength"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "content": "strength",
+      "estimated_cost_usd": 0.0002852,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 929.697,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 144,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "strength"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "free_choice",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "sha256": "d10fb53d778bfcb3adc1b3d0775f0ef7cde930e385203896a195b979a8d9a813"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T20:26:05.057293+00:00",
+  "decision_compute": {
+    "attempts": 14,
+    "errors": 0,
+    "estimated_cost_usd": 0.0047776,
+    "latency_ms_mean": 1038.9298571428571,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 494,
+      "prompt_tokens": 1860,
+      "total_tokens": 2354
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "water",
+        "word": "water"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 154
+      },
+      "cost": {
+        "amount": 0.0002996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1123.681,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "start",
+        "word": "start"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 44,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 170
+      },
+      "cost": {
+        "amount": 0.00037,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1025.419,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "head",
+        "word": "head"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 45,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 169
+      },
+      "cost": {
+        "amount": 0.00037160000000000003,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1023.098,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "gun",
+        "word": "gun"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 78,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 202
+      },
+      "cost": {
+        "amount": 0.0005168000000000001,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1228.072,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "shot",
+        "word": "shot"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 33,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 161
+      },
+      "cost": {
+        "amount": 0.00032439999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1126.751,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "trigger",
+        "word": "trigger"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 40,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 168
+      },
+      "cost": {
+        "amount": 0.0003552,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1076.247,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "pull",
+        "word": "pull"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 24,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 156
+      },
+      "cost": {
+        "amount": 0.00029039999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 863.73,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "finger",
+        "word": "finger"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 135
+      },
+      "cost": {
+        "amount": 0.00019799999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 721.765,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "muscle",
+        "word": "muscle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 36,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 172
+      },
+      "cost": {
+        "amount": 0.00034879999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 999.049,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "thumb",
+        "word": "thumb"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 71,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 207
+      },
+      "cost": {
+        "amount": 0.0005028,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1357.888,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "grip",
+        "word": "grip"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 27,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 167
+      },
+      "cost": {
+        "amount": 0.0003148,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1022.458,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "flex",
+        "word": "flex"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 29,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 169
+      },
+      "cost": {
+        "amount": 0.0003236,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1023.142,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "strength",
+        "word": "strength"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 17,
+        "kind": "tokens",
+        "prompt_tokens": 144,
+        "total_tokens": 161
+      },
+      "cost": {
+        "amount": 0.0002764,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1024.021,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "strength",
+        "word": "strength"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 19,
+        "kind": "tokens",
+        "prompt_tokens": 144,
+        "total_tokens": 163
+      },
+      "cost": {
+        "amount": 0.0002852,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 929.697,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "free-0006",
+  "initial_words": [
+    "water",
+    "start"
+  ],
+  "initialization": "free_choice",
+  "matched_word": "strength",
+  "played_rounds": 7,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "water",
+      "b_valid": true,
+      "b_word": "start",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "head",
+      "b_valid": true,
+      "b_word": "gun",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "shot",
+      "b_valid": true,
+      "b_word": "trigger",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "pull",
+      "b_valid": true,
+      "b_word": "finger",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "muscle",
+      "b_valid": true,
+      "b_word": "thumb",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "grip",
+      "b_valid": true,
+      "b_word": "flex",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "strength",
+      "b_valid": true,
+      "b_word": "strength",
+      "matched": true,
+      "round": 7
+    }
+  ],
+  "run_id": "glm53-free-choice-glm-glm-v1",
+  "schema_version": 2,
+  "selection_rank": 6,
+  "source_round_count": null,
+  "source_status": null,
+  "starting_pair": [],
+  "starting_pair_original": null,
+  "status": "matched",
+  "total_rounds": 7,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 14,
+    "completion_tokens": 494,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0047776,
+    "latency_ms_mean": 1038.9298571428571,
+    "latency_ms_p95": 1228.072,
+    "prompt_tokens": 1860,
+    "reasoning_tokens": 0,
+    "total_tokens": 2354,
+    "usage_present_calls": 14
+  }
+}

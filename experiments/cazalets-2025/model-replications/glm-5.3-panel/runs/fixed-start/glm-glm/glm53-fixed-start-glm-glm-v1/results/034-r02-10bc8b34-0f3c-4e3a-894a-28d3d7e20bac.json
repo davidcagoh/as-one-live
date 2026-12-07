@@ -1,0 +1,472 @@
+{
+  "board_markdown": "# Live As One game: family # vs sea#\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: family #\n- Player B opens with: sea#\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | family # | sea# | starting pair |\n| 2 | tide | beach | no |\n| 3 | sand | shore | no |\n| 4 | coast | coast | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"coast\" in round 4 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 113,
+      "content": "tide",
+      "estimated_cost_usd": 0.000675,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1329.712,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 127,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "tide"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 25,
+      "content": "beach",
+      "estimated_cost_usd": 0.0002878,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 945.406,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 127,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "beach"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "sand",
+      "estimated_cost_usd": 0.0001938,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 710.467,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sand"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 18,
+      "content": "shore",
+      "estimated_cost_usd": 0.0002598,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 785.223,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "shore"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "coast",
+      "estimated_cost_usd": 0.0002038,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 647.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "coast"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 10,
+      "content": "coast",
+      "estimated_cost_usd": 0.00023019999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 820.489,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "coast"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "sha256": "d10fb53d778bfcb3adc1b3d0775f0ef7cde930e385203896a195b979a8d9a813"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T21:11:17.682520+00:00",
+  "decision_compute": {
+    "attempts": 6,
+    "errors": 0,
+    "estimated_cost_usd": 0.0018504,
+    "latency_ms_mean": 873.077,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 173,
+      "prompt_tokens": 778,
+      "total_tokens": 951
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "tide",
+        "word": "tide"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 113,
+        "kind": "tokens",
+        "prompt_tokens": 127,
+        "total_tokens": 240
+      },
+      "cost": {
+        "amount": 0.000675,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1329.712,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "beach",
+        "word": "beach"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 25,
+        "kind": "tokens",
+        "prompt_tokens": 127,
+        "total_tokens": 152
+      },
+      "cost": {
+        "amount": 0.0002878,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 945.406,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sand",
+        "word": "sand"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 132
+      },
+      "cost": {
+        "amount": 0.0001938,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 710.467,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "shore",
+        "word": "shore"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 18,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 147
+      },
+      "cost": {
+        "amount": 0.0002598,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 785.223,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "coast",
+        "word": "coast"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 137
+      },
+      "cost": {
+        "amount": 0.0002038,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 647.165,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "coast",
+        "word": "coast"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 10,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 143
+      },
+      "cost": {
+        "amount": 0.00023019999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 820.489,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "10bc8b34-0f3c-4e3a-894a-28d3d7e20bac",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "coast",
+  "played_rounds": 3,
+  "repetition": 2,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "tide",
+      "b_valid": true,
+      "b_word": "beach",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "sand",
+      "b_valid": true,
+      "b_word": "shore",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "coast",
+      "b_valid": true,
+      "b_word": "coast",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "glm53-fixed-start-glm-glm-v1",
+  "schema_version": 2,
+  "selection_rank": 34,
+  "source_round_count": 5,
+  "source_status": "won",
+  "starting_pair": [
+    "family #",
+    "sea#"
+  ],
+  "starting_pair_original": [
+    "Family #",
+    "sea#"
+  ],
+  "status": "matched",
+  "total_rounds": 4,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 6,
+    "completion_tokens": 173,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0018504,
+    "latency_ms_mean": 873.077,
+    "latency_ms_p95": 1329.712,
+    "prompt_tokens": 778,
+    "reasoning_tokens": 0,
+    "total_tokens": 951,
+    "usage_present_calls": 6
+  }
+}

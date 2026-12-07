@@ -1,0 +1,832 @@
+{
+  "board_markdown": "# Live As One game: one vs nose\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: one\n- Player B opens with: nose\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | one | nose | starting pair |\n| 2 | sneeze | hole | no |\n| 3 | nostril | dust | no |\n| 4 | booger | allergy | no |\n| 5 | nasal | mucus | no |\n| 6 | snot | congestion | no |\n| 7 | cold | cold | MATCH, game over in 7 rounds |\n\n## Result\n\nMatched on \"cold\" in round 7 (6 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 34,
+      "content": "sneeze",
+      "estimated_cost_usd": 0.00032320000000000005,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 847.869,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sneeze"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 68,
+      "content": "hole",
+      "estimated_cost_usd": 0.00047280000000000005,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1299.744,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "hole"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 37,
+      "content": "nostril",
+      "estimated_cost_usd": 0.0003462,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1065.792,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "nostril"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 134,
+      "content": "dust",
+      "estimated_cost_usd": 0.000773,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1598.225,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "dust"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 37,
+      "content": "booger",
+      "estimated_cost_usd": 0.00035319999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 808.584,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "booger"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 41,
+      "content": "allergy",
+      "estimated_cost_usd": 0.00037079999999999996,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 928.865,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "allergy"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 25,
+      "content": "nasal",
+      "estimated_cost_usd": 0.0003074,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 910.911,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 141,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "nasal"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "mucus",
+      "estimated_cost_usd": 0.00021499999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 753.222,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 141,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mucus"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 21,
+      "content": "snot",
+      "estimated_cost_usd": 0.00029679999999999995,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1040.745,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "snot"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 17,
+      "content": "congestion",
+      "estimated_cost_usd": 0.0002792,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 881.065,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "congestion"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 32,
+      "content": "cold",
+      "estimated_cost_usd": 0.0003522,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 820.046,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cold"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 23,
+      "content": "cold",
+      "estimated_cost_usd": 0.00031259999999999995,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 803.971,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cold"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "sha256": "d10fb53d778bfcb3adc1b3d0775f0ef7cde930e385203896a195b979a8d9a813"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T21:54:28.659126+00:00",
+  "decision_compute": {
+    "attempts": 12,
+    "errors": 0,
+    "estimated_cost_usd": 0.0044024,
+    "latency_ms_mean": 979.9199166666666,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 473,
+      "prompt_tokens": 1658,
+      "total_tokens": 2131
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "sneeze",
+        "word": "sneeze"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 34,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 158
+      },
+      "cost": {
+        "amount": 0.00032320000000000005,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 847.869,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "hole",
+        "word": "hole"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 68,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 192
+      },
+      "cost": {
+        "amount": 0.00047280000000000005,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1299.744,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "nostril",
+        "word": "nostril"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 37,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 168
+      },
+      "cost": {
+        "amount": 0.0003462,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1065.792,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "dust",
+        "word": "dust"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 134,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 265
+      },
+      "cost": {
+        "amount": 0.000773,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1598.225,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "booger",
+        "word": "booger"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 37,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 173
+      },
+      "cost": {
+        "amount": 0.00035319999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 808.584,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "allergy",
+        "word": "allergy"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 41,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 177
+      },
+      "cost": {
+        "amount": 0.00037079999999999996,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 928.865,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "nasal",
+        "word": "nasal"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 25,
+        "kind": "tokens",
+        "prompt_tokens": 141,
+        "total_tokens": 166
+      },
+      "cost": {
+        "amount": 0.0003074,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 910.911,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mucus",
+        "word": "mucus"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 141,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.00021499999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 753.222,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "snot",
+        "word": "snot"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 21,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 167
+      },
+      "cost": {
+        "amount": 0.00029679999999999995,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1040.745,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "congestion",
+        "word": "congestion"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 17,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 163
+      },
+      "cost": {
+        "amount": 0.0002792,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 881.065,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "cold",
+        "word": "cold"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 32,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 183
+      },
+      "cost": {
+        "amount": 0.0003522,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 820.046,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "cold",
+        "word": "cold"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 23,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 174
+      },
+      "cost": {
+        "amount": 0.00031259999999999995,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 803.971,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "e376c096-a368-4759-bbdd-57c521238ed8",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "cold",
+  "played_rounds": 6,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "sneeze",
+      "b_valid": true,
+      "b_word": "hole",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "nostril",
+      "b_valid": true,
+      "b_word": "dust",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "booger",
+      "b_valid": true,
+      "b_word": "allergy",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "nasal",
+      "b_valid": true,
+      "b_word": "mucus",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "snot",
+      "b_valid": true,
+      "b_word": "congestion",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "cold",
+      "b_valid": true,
+      "b_word": "cold",
+      "matched": true,
+      "round": 7
+    }
+  ],
+  "run_id": "glm53-fixed-start-glm-glm-v1",
+  "schema_version": 2,
+  "selection_rank": 87,
+  "source_round_count": 3,
+  "source_status": "won",
+  "starting_pair": [
+    "one",
+    "nose"
+  ],
+  "starting_pair_original": [
+    "one",
+    "nose"
+  ],
+  "status": "matched",
+  "total_rounds": 7,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 12,
+    "completion_tokens": 473,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0044024,
+    "latency_ms_mean": 979.9199166666666,
+    "latency_ms_p95": 1299.744,
+    "prompt_tokens": 1658,
+    "reasoning_tokens": 0,
+    "total_tokens": 2131,
+    "usage_present_calls": 12
+  }
+}

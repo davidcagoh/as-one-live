@@ -1,0 +1,55 @@
+{
+  "claim": "Trajectory shape differs between LLM and human As One play",
+  "preregistration": "docs/preregistration-path-efficiency-glm.md",
+  "preregistration_branch": "muse/prereg-path-efficiency-glm",
+  "preregistration_frozen": "2026-12-06",
+  "model": "glm-5.3",
+  "provider": "Ollama Cloud",
+  "counting_rule": "16 total rounds including the starting pair; a fixed starting pair is round 1, leaving up to 15 submitted moves",
+  "qualifying_games": "matched games with at least 4 total rounds",
+  "statistical_procedure": "paired by canonical starting pair, GLM repetitions averaged within pair, percentile bootstrap, seed 20251205, 5000 repetitions, two-sided 95% CI",
+  "advance_gate": {
+    "required": 16,
+    "qualifying_glm_games": {"word2vec": 50, "glove": 49, "minilm": 55},
+    "pass": true
+  },
+  "primary_1_path_efficiency": {
+    "direction": "GLM minus human, preregistered positive",
+    "paired_pairs": {"word2vec": 10, "glove": 10, "minilm": 13},
+    "word2vec": {"difference": 0.150, "ci_low": -0.010, "ci_high": 0.318, "excludes_zero": false},
+    "glove": {"difference": 0.135, "ci_low": 0.010, "ci_high": 0.247, "excludes_zero": true},
+    "minilm": {"difference": 0.198, "ci_low": 0.017, "ci_high": 0.359, "excludes_zero": true},
+    "minilm_reverses": false,
+    "pass": true
+  },
+  "primary_2_direction_change_count": {
+    "direction": "human minus GLM, preregistered positive",
+    "paired_pairs": {"word2vec": 10, "glove": 10, "minilm": 13},
+    "word2vec": {"difference": 1.88, "ci_low": 0.60, "ci_high": 3.23, "excludes_zero": true},
+    "glove": {"difference": 0.58, "ci_low": -0.47, "ci_high": 1.62, "excludes_zero": false},
+    "minilm": {"difference": 1.70, "ci_low": 0.54, "ci_high": 2.92, "excludes_zero": true},
+    "minilm_reverses": false,
+    "pass": true
+  },
+  "sensitivity_unpaired": {
+    "note": "All qualifying games, not paired by starting pair. Not preregistered; reported as a robustness check.",
+    "path_efficiency_glm_minus_human": {
+      "word2vec": {"difference": 0.176, "ci_low": 0.086, "ci_high": 0.266},
+      "glove": {"difference": 0.105, "ci_low": 0.009, "ci_high": 0.200},
+      "minilm": {"difference": 0.172, "ci_low": 0.083, "ci_high": 0.260}
+    },
+    "direction_change_human_minus_glm": {
+      "word2vec": {"difference": 1.44, "ci_low": 0.69, "ci_high": 2.23},
+      "glove": {"difference": 1.12, "ci_low": 0.39, "ci_high": 1.90},
+      "minilm": {"difference": 1.50, "ci_low": 0.81, "ci_high": 2.23}
+    }
+  },
+  "decision": "PROMOTE",
+  "decision_detail": "Both primaries pass the preregistered promotion rule: each has confidence intervals excluding zero in at least two embeddings, MiniLM does not reverse in either, and the advance gate passes. Caveat: the paired sample is small (10 to 13 pairs) and two paired intervals are borderline (Word2Vec path efficiency misses zero by 0.010; GloVe path efficiency clears zero by 0.010). The unpaired sensitivity check is significant in all three embeddings for both primaries with comfortable margins, which supports the promotion.",
+  "supplement_2026_12_06": {
+    "change": "Direction-change count is dropped as a primary. Path efficiency alone now carries the trajectory-shape claim.",
+    "reason": "A length check shows the direction-change count difference is driven by game length, not by a higher per-step reversal rate. Human qualifying games average 7.71 rounds against 5.24 for GLM. The per-transition reversal rate is not significantly different: MiniLM paired 95% CI [-0.063, +0.224] and unpaired [-0.012, +0.131], both crossing zero.",
+    "status": "Post-hoc change, recorded here and in the preregistration amendment of the same date, not silently applied. The PROMOTE decision stands on path efficiency alone: it passes the promotion rule in two embeddings with MiniLM not reversing, and the advance gate passes.",
+    "paper_note": "The paper reports path efficiency as the single primary and states plainly that the direction-change count difference is a length artifact."
+  }
+}

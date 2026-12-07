@@ -1,0 +1,1309 @@
+{
+  "board_markdown": "# Live As One game: free choice\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\nFree choice. There is no fixed starting pair. Each player picks their own first word, any word at all, simultaneously, just like the humans do.\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | apple | ocean | no |\n| 2 | water | crisp | no |\n| 3 | fresh | ice | no |\n| 4 | cold | mint | no |\n| 5 | cool | menthol | no |\n| 6 | icy | cooling | no |\n| 7 | refreshing | frost | no |\n| 8 | winter | chill | no |\n| 9 | snow | wind | no |\n| 10 | blizzard | blizzard | MATCH, game over in 10 rounds |\n\n## Result\n\nMatched on \"blizzard\" in round 10 (10 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 15,
+      "content": "apple",
+      "estimated_cost_usd": 0.00024239999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 972.58,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 126,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "apple"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Ocean",
+      "estimated_cost_usd": 0.000286,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1068.148,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 123,
+      "reasoning_tokens": 0,
+      "round": 1,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "ocean"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 100,
+      "content": "water",
+      "estimated_cost_usd": 0.0006136000000000001,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1335.519,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "water"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 6,
+      "content": "Crisp",
+      "estimated_cost_usd": 0.000302,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 974.894,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "crisp"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 17,
+      "content": "fresh",
+      "estimated_cost_usd": 0.000254,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 851.596,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "fresh"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Ice",
+      "estimated_cost_usd": 0.00029,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 777.991,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "ice"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 35,
+      "content": "cold",
+      "estimated_cost_usd": 0.00033879999999999994,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 929.958,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cold"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "mint",
+      "estimated_cost_usd": 0.000298,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1176.809,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "mint"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 51,
+      "content": "cool",
+      "estimated_cost_usd": 0.00041479999999999995,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1077.467,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cool"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "menthol",
+      "estimated_cost_usd": 0.000316,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1024.414,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 133,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "menthol"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "icy",
+      "estimated_cost_usd": 0.00021339999999999998,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 713.149,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 143,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "icy"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Cooling",
+      "estimated_cost_usd": 0.00032,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1077.071,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cooling"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 27,
+      "content": "refreshing",
+      "estimated_cost_usd": 0.0003218,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 944.648,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 145,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "refreshing"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Frost",
+      "estimated_cost_usd": 0.000334,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 913.466,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 142,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "frost"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 7,
+      "content": "winter",
+      "estimated_cost_usd": 0.00023940000000000002,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 753.274,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 149,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "winter"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "chill",
+      "estimated_cost_usd": 0.000342,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1227.035,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 146,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "chill"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 20,
+      "content": "snow",
+      "estimated_cost_usd": 0.0003022,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 819.84,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 153,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "snow"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Wind",
+      "estimated_cost_usd": 0.00034,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 968.75,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 150,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "wind"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 16,
+      "content": "blizzard",
+      "estimated_cost_usd": 0.0002902,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 966.582,
+      "model": "glm-5.3",
+      "player": "A",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 157,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blizzard"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "blizzard",
+      "estimated_cost_usd": 0.000358,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 960.915,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 154,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "blizzard"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "free_choice",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+      "sha256": "17f96bd79d98483024d10e7cb936af511def01af8af579f85deac51b97d1ccf6"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T20:59:09.161779+00:00",
+  "decision_compute": {
+    "attempts": 20,
+    "errors": 0,
+    "estimated_cost_usd": 0.0064166,
+    "latency_ms_mean": 976.7053,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 337,
+      "prompt_tokens": 2756,
+      "total_tokens": 3093
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "apple",
+        "word": "apple"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 15,
+        "kind": "tokens",
+        "prompt_tokens": 126,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 0.00024239999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 972.58,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Ocean",
+        "word": "ocean"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 123,
+        "total_tokens": 127
+      },
+      "cost": {
+        "amount": 0.000286,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1068.148,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 1,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "water",
+        "word": "water"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 100,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 224
+      },
+      "cost": {
+        "amount": 0.0006136000000000001,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1335.519,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Crisp",
+        "word": "crisp"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 6,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 127
+      },
+      "cost": {
+        "amount": 0.000302,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 974.894,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "fresh",
+        "word": "fresh"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 17,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 145
+      },
+      "cost": {
+        "amount": 0.000254,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 851.596,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Ice",
+        "word": "ice"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 0.00029,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 777.991,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "cold",
+        "word": "cold"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 35,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 167
+      },
+      "cost": {
+        "amount": 0.00033879999999999994,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 929.958,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "mint",
+        "word": "mint"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 133
+      },
+      "cost": {
+        "amount": 0.000298,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1176.809,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "cool",
+        "word": "cool"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 51,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 187
+      },
+      "cost": {
+        "amount": 0.00041479999999999995,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1077.467,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "menthol",
+        "word": "menthol"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 133,
+        "total_tokens": 138
+      },
+      "cost": {
+        "amount": 0.000316,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1024.414,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "icy",
+        "word": "icy"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 143,
+        "total_tokens": 146
+      },
+      "cost": {
+        "amount": 0.00021339999999999998,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 713.149,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Cooling",
+        "word": "cooling"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 144
+      },
+      "cost": {
+        "amount": 0.00032,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1077.071,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "refreshing",
+        "word": "refreshing"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 27,
+        "kind": "tokens",
+        "prompt_tokens": 145,
+        "total_tokens": 172
+      },
+      "cost": {
+        "amount": 0.0003218,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 944.648,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Frost",
+        "word": "frost"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 142,
+        "total_tokens": 147
+      },
+      "cost": {
+        "amount": 0.000334,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 913.466,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "winter",
+        "word": "winter"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 7,
+        "kind": "tokens",
+        "prompt_tokens": 149,
+        "total_tokens": 156
+      },
+      "cost": {
+        "amount": 0.00023940000000000002,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 753.274,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "chill",
+        "word": "chill"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 146,
+        "total_tokens": 151
+      },
+      "cost": {
+        "amount": 0.000342,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1227.035,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "snow",
+        "word": "snow"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 20,
+        "kind": "tokens",
+        "prompt_tokens": 153,
+        "total_tokens": 173
+      },
+      "cost": {
+        "amount": 0.0003022,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 819.84,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Wind",
+        "word": "wind"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 150,
+        "total_tokens": 154
+      },
+      "cost": {
+        "amount": 0.00034,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 968.75,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "blizzard",
+        "word": "blizzard"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 16,
+        "kind": "tokens",
+        "prompt_tokens": 157,
+        "total_tokens": 173
+      },
+      "cost": {
+        "amount": 0.0002902,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 966.582,
+      "model": "glm-5.3",
+      "player": "A",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "blizzard",
+        "word": "blizzard"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 154,
+        "total_tokens": 159
+      },
+      "cost": {
+        "amount": 0.000358,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 960.915,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "free-0021",
+  "initial_words": [
+    "apple",
+    "ocean"
+  ],
+  "initialization": "free_choice",
+  "matched_word": "blizzard",
+  "played_rounds": 10,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "apple",
+      "b_valid": true,
+      "b_word": "ocean",
+      "matched": false,
+      "round": 1
+    },
+    {
+      "a_valid": true,
+      "a_word": "water",
+      "b_valid": true,
+      "b_word": "crisp",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "fresh",
+      "b_valid": true,
+      "b_word": "ice",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "cold",
+      "b_valid": true,
+      "b_word": "mint",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "cool",
+      "b_valid": true,
+      "b_word": "menthol",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "icy",
+      "b_valid": true,
+      "b_word": "cooling",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "refreshing",
+      "b_valid": true,
+      "b_word": "frost",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "winter",
+      "b_valid": true,
+      "b_word": "chill",
+      "matched": false,
+      "round": 8
+    },
+    {
+      "a_valid": true,
+      "a_word": "snow",
+      "b_valid": true,
+      "b_word": "wind",
+      "matched": false,
+      "round": 9
+    },
+    {
+      "a_valid": true,
+      "a_word": "blizzard",
+      "b_valid": true,
+      "b_word": "blizzard",
+      "matched": true,
+      "round": 10
+    }
+  ],
+  "run_id": "glm53-free-choice-glm-sol-v1",
+  "schema_version": 2,
+  "selection_rank": 21,
+  "source_round_count": null,
+  "source_status": null,
+  "starting_pair": [],
+  "starting_pair_original": null,
+  "status": "matched",
+  "total_rounds": 10,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 20,
+    "completion_tokens": 337,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0064166,
+    "latency_ms_mean": 976.7053,
+    "latency_ms_p95": 1227.035,
+    "prompt_tokens": 2756,
+    "reasoning_tokens": 0,
+    "total_tokens": 3093,
+    "usage_present_calls": 20
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "glove",
+  "embedding_model": "glove-wiki-gigaword-100",
+  "embedding_revision": null,
+  "missing_words": [
+    "family #",
+    "hello#",
+    "jalape",
+    "sea#",
+    "whelm",
+    "zootopia"
+  ],
+  "mode": "exact",
+  "populations": [
+    "glm-glm"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 523
+}

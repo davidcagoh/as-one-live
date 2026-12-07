@@ -1,0 +1,832 @@
+{
+  "board_markdown": "# Live As One game: toaster vs maths\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: toaster\n- Player B opens with: maths\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | toaster | maths | starting pair |\n| 2 | logic | square | no |\n| 3 | puzzle | root | no |\n| 4 | solution | problem | no |\n| 5 | answer | equation | no |\n| 6 | formula | unknown | no |\n| 7 | variable | variable | MATCH, game over in 7 rounds |\n\n## Result\n\nMatched on \"variable\" in round 7 (6 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "logic",
+      "estimated_cost_usd": 3.87e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 421.336,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "logic"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 66,
+      "content": "square",
+      "estimated_cost_usd": 0.000464,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1146.494,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "square"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "puzzle",
+      "estimated_cost_usd": 4.05e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 475.438,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 123,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "puzzle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 11,
+      "content": "root",
+      "estimated_cost_usd": 0.0002276,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 818.73,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "root"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "solution",
+      "estimated_cost_usd": 4.05e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 515.23,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 127,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "solution"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 81,
+      "content": "problem",
+      "estimated_cost_usd": 0.0005412,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1310.473,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 132,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "problem"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "answer",
+      "estimated_cost_usd": 4.17e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 427.232,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 131,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "answer"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 35,
+      "content": "equation",
+      "estimated_cost_usd": 0.00034439999999999997,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 924.035,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "equation"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "formula",
+      "estimated_cost_usd": 4.41e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 427.828,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 135,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "formula"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "content": "unknown",
+      "estimated_cost_usd": 0.0002796,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 916.395,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "unknown"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "variable",
+      "estimated_cost_usd": 4.4099999999999995e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 430.231,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 139,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "variable"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "variable",
+      "estimated_cost_usd": 0.0002236,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 682.173,
+      "model": "glm-5.3",
+      "player": "B",
+      "pricing_id": "ollama-glm-5.3-2026-12-06",
+      "prompt_tokens": 144,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "variable"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "none",
+        "temperature": 1.0
+      },
+      "model": "deepseek-v4.1-flash",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.006,
+        "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "low",
+        "temperature": 1.0
+      },
+      "model": "glm-5.3",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.26,
+        "id": "ollama-glm-5.3-2026-12-06",
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/deepseek-glm.json",
+      "sha256": "a5801f4b69913069133c3d157f8780df18efa55e034cb9f397769103383b6c21"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-06T22:04:13.667657+00:00",
+  "decision_compute": {
+    "attempts": 12,
+    "errors": 0,
+    "estimated_cost_usd": 0.00233,
+    "latency_ms_mean": 707.96625,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 231,
+      "prompt_tokens": 1580,
+      "total_tokens": 1811
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "logic",
+        "word": "logic"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 123
+      },
+      "cost": {
+        "amount": 3.87e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 421.336,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "square",
+        "word": "square"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 66,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 190
+      },
+      "cost": {
+        "amount": 0.000464,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1146.494,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "puzzle",
+        "word": "puzzle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 123,
+        "total_tokens": 126
+      },
+      "cost": {
+        "amount": 4.05e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 475.438,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "root",
+        "word": "root"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 11,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 139
+      },
+      "cost": {
+        "amount": 0.0002276,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 818.73,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "solution",
+        "word": "solution"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 127,
+        "total_tokens": 129
+      },
+      "cost": {
+        "amount": 4.05e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 515.23,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "problem",
+        "word": "problem"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 81,
+        "kind": "tokens",
+        "prompt_tokens": 132,
+        "total_tokens": 213
+      },
+      "cost": {
+        "amount": 0.0005412,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1310.473,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "answer",
+        "word": "answer"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 131,
+        "total_tokens": 133
+      },
+      "cost": {
+        "amount": 4.17e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 427.232,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "equation",
+        "word": "equation"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 35,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 171
+      },
+      "cost": {
+        "amount": 0.00034439999999999997,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 924.035,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "formula",
+        "word": "formula"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 135,
+        "total_tokens": 138
+      },
+      "cost": {
+        "amount": 4.41e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 427.828,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "unknown",
+        "word": "unknown"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 19,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 159
+      },
+      "cost": {
+        "amount": 0.0002796,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 916.395,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "variable",
+        "word": "variable"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 139,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 4.4099999999999995e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 430.231,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "variable",
+        "word": "variable"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 144,
+        "total_tokens": 149
+      },
+      "cost": {
+        "amount": 0.0002236,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-glm-5.3-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 682.173,
+      "model": "glm-5.3",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "31041bfd-3896-40e7-8b34-4ec0162a6ce5",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "variable",
+  "played_rounds": 6,
+  "repetition": 3,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "logic",
+      "b_valid": true,
+      "b_word": "square",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "puzzle",
+      "b_valid": true,
+      "b_word": "root",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "solution",
+      "b_valid": true,
+      "b_word": "problem",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "answer",
+      "b_valid": true,
+      "b_word": "equation",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "formula",
+      "b_valid": true,
+      "b_word": "unknown",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "variable",
+      "b_valid": true,
+      "b_word": "variable",
+      "matched": true,
+      "round": 7
+    }
+  ],
+  "run_id": "glm53-fixed-start-deepseek-glm-v1",
+  "schema_version": 2,
+  "selection_rank": 64,
+  "source_round_count": 7,
+  "source_status": "won",
+  "starting_pair": [
+    "toaster",
+    "maths"
+  ],
+  "starting_pair_original": [
+    "toaster",
+    "maths"
+  ],
+  "status": "matched",
+  "total_rounds": 7,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 12,
+    "completion_tokens": 231,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.00233,
+    "latency_ms_mean": 707.96625,
+    "latency_ms_p95": 1146.494,
+    "prompt_tokens": 1580,
+    "reasoning_tokens": 0,
+    "total_tokens": 1811,
+    "usage_present_calls": 12
+  }
+}

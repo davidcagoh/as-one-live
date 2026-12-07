@@ -1,0 +1,150 @@
+{
+  "decision_compute": {
+    "attempts": 1911,
+    "errors": 0,
+    "estimated_cost_usd": 0.5642474,
+    "latency_ms_mean": 952.2176666666667,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 28018,
+      "prompt_tokens": 245784,
+      "total_tokens": 273802
+    },
+    "unpriced_attempts": 0
+  },
+  "draws": 1,
+  "errors": 1,
+  "games_complete": 260,
+  "games_selected": 261,
+  "generated_at": "2026-12-06T22:17:49.223235+00:00",
+  "human_baseline": {
+    "available": false,
+    "games": 260,
+    "in_progress": 0,
+    "won": 0,
+    "won_at_cap_16": 0,
+    "won_rate_at_cap_16": null,
+    "won_rate_raw": null
+  },
+  "initialization": "free_choice",
+  "latency_ms_mean": 952.2176666666667,
+  "latency_ms_median": 922.384,
+  "latency_ms_p95": 1247.24,
+  "match_rate": 0.9961538461538462,
+  "matches": 259,
+  "per_player": {
+    "A": {
+      "cached_tokens": 0,
+      "calls": 955,
+      "completion_tokens": 4323,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.285436,
+      "latency_ms_mean": 992.547032460733,
+      "latency_ms_p95": 1259.983,
+      "prompt_tokens": 121103,
+      "reasoning_tokens": 0,
+      "total_tokens": 125426,
+      "usage_present_calls": 955
+    },
+    "B": {
+      "cached_tokens": 0,
+      "calls": 956,
+      "completion_tokens": 23695,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.2788114,
+      "latency_ms_mean": 911.9304864016736,
+      "latency_ms_p95": 1240.279,
+      "prompt_tokens": 124681,
+      "reasoning_tokens": 0,
+      "total_tokens": 148376,
+      "usage_present_calls": 956
+    }
+  },
+  "per_repetition": {
+    "1": {
+      "cached_tokens": 0,
+      "calls": 709,
+      "completion_tokens": 9930,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.2090766,
+      "latency_ms_mean": 949.449335684062,
+      "latency_ms_p95": 1227.997,
+      "prompt_tokens": 92249,
+      "reasoning_tokens": 0,
+      "total_tokens": 102179,
+      "usage_present_calls": 709
+    },
+    "2": {
+      "cached_tokens": 0,
+      "calls": 574,
+      "completion_tokens": 8947,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.1703738,
+      "latency_ms_mean": 950.1002613240419,
+      "latency_ms_p95": 1287.399,
+      "prompt_tokens": 73021,
+      "reasoning_tokens": 0,
+      "total_tokens": 81968,
+      "usage_present_calls": 574
+    },
+    "3": {
+      "cached_tokens": 0,
+      "calls": 628,
+      "completion_tokens": 9141,
+      "error_calls": 0,
+      "estimated_cost_usd": 0.184797,
+      "latency_ms_mean": 957.2783949044587,
+      "latency_ms_p95": 1268.953,
+      "prompt_tokens": 80514,
+      "reasoning_tokens": 0,
+      "total_tokens": 89655,
+      "usage_present_calls": 628
+    }
+  },
+  "pricing": {
+    "A": {
+      "cached_input_per_million": 0.1,
+      "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "input_per_million": 2.0,
+      "output_per_million": 10.0
+    },
+    "B": {
+      "cached_input_per_million": 0.26,
+      "id": "ollama-glm-5.3-2026-12-06",
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    }
+  },
+  "repetitions": 3,
+  "round_distribution": {
+    "1": 3,
+    "2": 93,
+    "3": 67,
+    "4": 26,
+    "5": 26,
+    "6": 16,
+    "7": 14,
+    "8": 9,
+    "9": 3,
+    "10": 1,
+    "12": 1,
+    "16": 1
+  },
+  "rounds_mean": 3.673076923076923,
+  "rounds_median": 3.0,
+  "run_id": "glm53-free-choice-sol-glm-v1",
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 1911,
+    "completion_tokens": 28018,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.5642474,
+    "latency_ms_mean": 952.2176666666667,
+    "latency_ms_p95": 1247.24,
+    "prompt_tokens": 245784,
+    "reasoning_tokens": 0,
+    "total_tokens": 273802,
+    "usage_present_calls": 1911
+  }
+}

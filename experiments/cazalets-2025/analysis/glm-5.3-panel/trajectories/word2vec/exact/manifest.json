@@ -1,0 +1,25 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "word2vec",
+  "embedding_model": "word2vec-google-news-300",
+  "embedding_revision": null,
+  "missing_words": [
+    "family #",
+    "garfield",
+    "glamour",
+    "hello#",
+    "hopps",
+    "make-up",
+    "sea#",
+    "zootopia"
+  ],
+  "mode": "exact",
+  "populations": [
+    "glm-glm"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 523
+}

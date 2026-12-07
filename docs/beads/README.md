@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 97 issues: 56 closed, 3 in progress, 38 open
+- 99 issues: 61 closed, 2 in progress, 36 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -20,10 +20,9 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 
 | ID | Status | Work |
 |---|---|---|
-| `aso-o32.2.4.6` | human decision, in progress | Decide whether GLM becomes an exploratory generalization arm |
-| `aso-o32.2.4.9` | open | Freeze Sol-GLM configs if the decision is GO |
-| `aso-o32.2.4.10` | open | Run the staged Sol-GLM panel after configuration |
-| `aso-o32.2.4.7` | dependency-gated | Integrate the model panel into the statistical plan and claim register |
+| `aso-o32` | open | Cross-policy research program epic |
+| `aso-o32.2.4` | in progress | Specify statistical units, repetitions, power, and holdouts |
+| `aso-o32.2.4.7` | ready | Integrate the model panel into the statistical plan and claim register |
 | `aso-o32.7.1` | open | Write the research report and audit claims |
 | `aso-o32.7.2` | open | Package the final reproducible artifact and data documentation |
 | `aso-o32.7.3` | open | Conduct full program completion review |
@@ -41,6 +40,18 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 - Four-arm free-choice panel spend: `$1.032166` under the USD 8 guard.
 - One Sol/DeepSeek unit is preserved as a protocol stop after repeated
   invalid responses.
+- The GLM-5.3 panel completed 2,610 games across five GLM-containing
+  dyads and two initialization regimes. Nine arms passed strict gates;
+  one Sol/GLM protocol stop is preserved.
+- GLM self-play matched 261/261 under free choice in 2.59 capped rounds;
+  mixed GLM arms took 3.42-4.01. The corrected fixed-start means were
+  2.98 for GLM self-play and 3.71-4.44 for mixed arms.
+- The GLM panel used 16,343 calls, 2,398,903 tokens, and `$4.006513`.
+  GLM accounted for `$2.845922` of that spend.
+- Exact distances-only trajectories are available for all three
+  preregistered embeddings. Coverage starts from 261 GLM input games;
+  exact OOV lookup leaves 249 analyzable Word2Vec units, 252 GloVe
+  units, and 261 MiniLM units. OOV words are recorded per manifest.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is
@@ -48,17 +59,10 @@ still required before promoting the main policy-pairing claim.
 
 ## Next Decision
 
-`aso-o32.2.4.6` asks whether to authorize GLM as a third exploratory
-model-family arm.
-
-- **GO:** `aso-o32.2.4.9` freezes the GLM configuration, then
-  `aso-o32.2.4.10` runs the same 32-pair, three-repetition,
-  both-orientation design with technical gates only.
-- **NO-GO:** `.9` and `.10` close with the decision rationale; the
-  current finding remains limited to Sol versus DeepSeek.
-
-The recorded recommendation is GO only if cross-model-family
-generalization is the immediate research goal.
+`aso-o32.2.4.7` is now the next statistical-planning task. It should
+integrate the completed GLM panel into the claim register and decide
+whether the cross-family replication warrants a preregistered held-out
+test rather than another exploratory arm.
 
 ## Refresh
 

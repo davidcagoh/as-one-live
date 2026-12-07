@@ -1,0 +1,38 @@
+{
+  "player_a": {
+    "provider": "ollama",
+    "base_url": "https://ollama.com/v1",
+    "api_key_env": "OLLAMA_API_KEY",
+    "model": "glm-5.3",
+    "policy": "default",
+    "decoding": {
+      "temperature": 1.0,
+      "reasoning_effort": "low",
+      "max_tokens": 2048
+    },
+    "pricing": {
+      "id": "ollama-glm-5.3-2026-12-06",
+      "input_per_million": 1.4,
+      "cached_input_per_million": 0.26,
+      "output_per_million": 4.4
+    }
+  },
+  "player_b": {
+    "provider": "ollama",
+    "base_url": "https://ollama.com/v1",
+    "api_key_env": "OLLAMA_API_KEY",
+    "model": "glm-5.3",
+    "policy": "default",
+    "decoding": {
+      "temperature": 1.0,
+      "reasoning_effort": "low",
+      "max_tokens": 2048
+    },
+    "pricing": {
+      "id": "ollama-glm-5.3-2026-12-06",
+      "input_per_million": 1.4,
+      "cached_input_per_million": 0.26,
+      "output_per_million": 4.4
+    }
+  }
+}

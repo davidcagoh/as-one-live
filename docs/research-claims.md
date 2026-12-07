@@ -1,6 +1,6 @@
 # Research Claim Register
 
-Effective: 2026-12-05
+Effective: 2026-12-06
 
 This register separates claims that have survived a preregistered
 comparison from observations that only motivate the next experiment.
@@ -47,8 +47,18 @@ state which factors were held fixed.
   than Sol self-play; DeepSeek/Sol took 1.74 more than DeepSeek
   self-play. Sol in seat A was 0.79 rounds slower than DeepSeek in seat
   A.
+- **Cross-family evidence:** The
+  [GLM-5.3 panel](../experiments/cazalets-2025/analysis/glm-5.3-panel/report.md)
+  added GLM self-play and both GLM seat orientations against Sol and
+  DeepSeek. Under free choice, GLM self-play matched 261/261 in 2.59
+  capped rounds, while mixed GLM arms took 3.42-4.01. Among 83
+  nonidentical fixed starts, GLM self-play averaged 2.98 total rounds
+  and mixed GLM arms averaged 3.71-4.44. The panel cost `$4.006513`;
+  one Sol/GLM protocol stop is preserved.
 - **Why not promoted:** The cross-model panel was explicitly
   exploratory, and the free-choice panel was analyzed after execution.
+  The GLM panel was also exploratory and included one strict gate
+  failure.
   The original self-play-derived behavioral gate was replaced before
   the larger fixed-pair run because it measured rapid convergence
   rather than technical validity. No held-out or preregistered

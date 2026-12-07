@@ -1,0 +1,2330 @@
+{
+  "analysis": "glm-5.3-cross-pairing-panel",
+  "arms": {
+    "fixed-start-deepseek-glm": {
+      "arm_id": "fixed-start-deepseek-glm",
+      "corrected_83": {
+        "capped_mean_rounds": 4.329317269076305,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 4.329317269076305,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 1.0,
+          "match_rate_ci_low": 0.9848068475849985,
+          "matches": 249,
+          "units": 249
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 1.0,
+        "match_rate_ci_low": 0.9848068475849985,
+        "matches_within_16": 249,
+        "per_player": {
+          "A": {
+            "cached_tokens": 86,
+            "calls": 845,
+            "completion_tokens": 2045,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.034929216,
+            "latency_ms_mean": 510.86702130177514,
+            "latency_ms_p95": 655.04,
+            "prompt_tokens": 108335,
+            "reasoning_tokens": 0,
+            "total_tokens": 110380,
+            "usage_present_calls": 845
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 834,
+            "completion_tokens": 25452,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2679922,
+            "latency_ms_mean": 938.7688237410072,
+            "latency_ms_p95": 1335.244,
+            "prompt_tokens": 111431,
+            "reasoning_tokens": 0,
+            "total_tokens": 136883,
+            "usage_present_calls": 834
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 86,
+          "calls": 1679,
+          "completion_tokens": 27497,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.302921416,
+          "latency_ms_mean": 723.4162191780822,
+          "latency_ms_p95": 1227.989,
+          "prompt_tokens": 219766,
+          "reasoning_tokens": 0,
+          "total_tokens": 247263,
+          "usage_present_calls": 1679
+        },
+        "valid_units": 249
+      },
+      "dyad": "deepseek-glm",
+      "initialization": "fixed_start",
+      "raw_87": {
+        "capped_mean_rounds": 4.176245210727969,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 4.176245210727969,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 86,
+            "calls": 845,
+            "completion_tokens": 2045,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.034929216,
+            "latency_ms_mean": 510.86702130177514,
+            "latency_ms_p95": 655.04,
+            "prompt_tokens": 108335,
+            "reasoning_tokens": 0,
+            "total_tokens": 110380,
+            "usage_present_calls": 845
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 834,
+            "completion_tokens": 25452,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2679922,
+            "latency_ms_mean": 938.7688237410072,
+            "latency_ms_p95": 1335.244,
+            "prompt_tokens": 111431,
+            "reasoning_tokens": 0,
+            "total_tokens": 136883,
+            "usage_present_calls": 834
+          }
+        },
+        "round_1_match_rate": 0.04597701149425287,
+        "round_1_matches": 12,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 86,
+          "calls": 1679,
+          "completion_tokens": 27497,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.302921416,
+          "latency_ms_mean": 723.4162191780822,
+          "latency_ms_p95": 1227.989,
+          "prompt_tokens": 219766,
+          "reasoning_tokens": 0,
+          "total_tokens": 247263,
+          "usage_present_calls": 1679
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-fixed-start-deepseek-glm-v1",
+      "supplied_starts": {
+        "distinct_starts": 85,
+        "identical_start_units": 12,
+        "units": 261
+      }
+    },
+    "fixed-start-glm-deepseek": {
+      "arm_id": "fixed-start-glm-deepseek",
+      "corrected_83": {
+        "capped_mean_rounds": 4.437751004016064,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 4.437751004016064,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 1.0,
+          "match_rate_ci_low": 0.9848068475849985,
+          "matches": 249,
+          "units": 249
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 1.0,
+        "match_rate_ci_low": 0.9848068475849985,
+        "matches_within_16": 249,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 861,
+            "completion_tokens": 26643,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2790986,
+            "latency_ms_mean": 942.6448908246225,
+            "latency_ms_p95": 1331.033,
+            "prompt_tokens": 115621,
+            "reasoning_tokens": 0,
+            "total_tokens": 142264,
+            "usage_present_calls": 861
+          },
+          "B": {
+            "cached_tokens": 124,
+            "calls": 877,
+            "completion_tokens": 2182,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.036543144,
+            "latency_ms_mean": 512.8674469783352,
+            "latency_ms_p95": 644.148,
+            "prompt_tokens": 113204,
+            "reasoning_tokens": 0,
+            "total_tokens": 115386,
+            "usage_present_calls": 877
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 124,
+          "calls": 1738,
+          "completion_tokens": 28825,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.315641744,
+          "latency_ms_mean": 725.7779067894131,
+          "latency_ms_p95": 1226.638,
+          "prompt_tokens": 228825,
+          "reasoning_tokens": 0,
+          "total_tokens": 257650,
+          "usage_present_calls": 1738
+        },
+        "valid_units": 249
+      },
+      "dyad": "glm-deepseek",
+      "initialization": "fixed_start",
+      "raw_87": {
+        "capped_mean_rounds": 4.2796934865900385,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 4.2796934865900385,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 861,
+            "completion_tokens": 26643,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2790986,
+            "latency_ms_mean": 942.6448908246225,
+            "latency_ms_p95": 1331.033,
+            "prompt_tokens": 115621,
+            "reasoning_tokens": 0,
+            "total_tokens": 142264,
+            "usage_present_calls": 861
+          },
+          "B": {
+            "cached_tokens": 124,
+            "calls": 877,
+            "completion_tokens": 2182,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.036543144,
+            "latency_ms_mean": 512.8674469783352,
+            "latency_ms_p95": 644.148,
+            "prompt_tokens": 113204,
+            "reasoning_tokens": 0,
+            "total_tokens": 115386,
+            "usage_present_calls": 877
+          }
+        },
+        "round_1_match_rate": 0.04597701149425287,
+        "round_1_matches": 12,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 124,
+          "calls": 1738,
+          "completion_tokens": 28825,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.315641744,
+          "latency_ms_mean": 725.7779067894131,
+          "latency_ms_p95": 1226.638,
+          "prompt_tokens": 228825,
+          "reasoning_tokens": 0,
+          "total_tokens": 257650,
+          "usage_present_calls": 1738
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-fixed-start-glm-deepseek-v1",
+      "supplied_starts": {
+        "distinct_starts": 85,
+        "identical_start_units": 12,
+        "units": 261
+      }
+    },
+    "fixed-start-glm-glm": {
+      "arm_id": "fixed-start-glm-glm",
+      "corrected_83": {
+        "capped_mean_rounds": 2.9759036144578315,
+        "capped_median_rounds": 2,
+        "complete_case": {
+          "capped_mean_rounds": 2.9759036144578315,
+          "capped_median_rounds": 2,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 1.0,
+          "match_rate_ci_low": 0.9848068475849985,
+          "matches": 249,
+          "units": 249
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 1.0,
+        "match_rate_ci_low": 0.9848068475849985,
+        "matches_within_16": 249,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 493,
+            "completion_tokens": 17344,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.1654068,
+            "latency_ms_mean": 962.0354361054767,
+            "latency_ms_p95": 1407.276,
+            "prompt_tokens": 63638,
+            "reasoning_tokens": 0,
+            "total_tokens": 80982,
+            "usage_present_calls": 493
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 493,
+            "completion_tokens": 16007,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.1595296,
+            "latency_ms_mean": 937.0215294117647,
+            "latency_ms_p95": 1330.145,
+            "prompt_tokens": 63642,
+            "reasoning_tokens": 0,
+            "total_tokens": 79649,
+            "usage_present_calls": 493
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 986,
+          "completion_tokens": 33351,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.3249364,
+          "latency_ms_mean": 949.5284827586207,
+          "latency_ms_p95": 1365.203,
+          "prompt_tokens": 127280,
+          "reasoning_tokens": 0,
+          "total_tokens": 160631,
+          "usage_present_calls": 986
+        },
+        "valid_units": 249
+      },
+      "dyad": "glm-glm",
+      "initialization": "fixed_start",
+      "raw_87": {
+        "capped_mean_rounds": 2.8850574712643677,
+        "capped_median_rounds": 2,
+        "complete_case": {
+          "capped_mean_rounds": 2.8850574712643677,
+          "capped_median_rounds": 2,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 493,
+            "completion_tokens": 17344,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.1654068,
+            "latency_ms_mean": 962.0354361054767,
+            "latency_ms_p95": 1407.276,
+            "prompt_tokens": 63638,
+            "reasoning_tokens": 0,
+            "total_tokens": 80982,
+            "usage_present_calls": 493
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 493,
+            "completion_tokens": 16007,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.1595296,
+            "latency_ms_mean": 937.0215294117647,
+            "latency_ms_p95": 1330.145,
+            "prompt_tokens": 63642,
+            "reasoning_tokens": 0,
+            "total_tokens": 79649,
+            "usage_present_calls": 493
+          }
+        },
+        "round_1_match_rate": 0.04597701149425287,
+        "round_1_matches": 12,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 986,
+          "completion_tokens": 33351,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.3249364,
+          "latency_ms_mean": 949.5284827586207,
+          "latency_ms_p95": 1365.203,
+          "prompt_tokens": 127280,
+          "reasoning_tokens": 0,
+          "total_tokens": 160631,
+          "usage_present_calls": 986
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-fixed-start-glm-glm-v1",
+      "supplied_starts": {
+        "distinct_starts": 85,
+        "identical_start_units": 12,
+        "units": 261
+      }
+    },
+    "fixed-start-glm-sol": {
+      "arm_id": "fixed-start-glm-sol",
+      "corrected_83": {
+        "capped_mean_rounds": 4.008032128514056,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 4.008032128514056,
+          "capped_median_rounds": 3,
+          "match_rate": 0.9879518072289156,
+          "match_rate_ci_high": 0.9958942237912545,
+          "match_rate_ci_low": 0.965182338309768,
+          "matches": 246,
+          "units": 249
+        },
+        "errors": 0,
+        "match_rate": 0.9879518072289156,
+        "match_rate_ci_high": 0.9958942237912545,
+        "match_rate_ci_low": 0.965182338309768,
+        "matches_within_16": 246,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 753,
+            "completion_tokens": 23323,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2440072,
+            "latency_ms_mean": 945.8364621513945,
+            "latency_ms_p95": 1327.775,
+            "prompt_tokens": 100990,
+            "reasoning_tokens": 0,
+            "total_tokens": 124313,
+            "usage_present_calls": 753
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 749,
+            "completion_tokens": 3415,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.229746,
+            "latency_ms_mean": 1006.87555941255,
+            "latency_ms_p95": 1275.535,
+            "prompt_tokens": 97798,
+            "reasoning_tokens": 0,
+            "total_tokens": 101213,
+            "usage_present_calls": 749
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1502,
+          "completion_tokens": 26738,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.4737532,
+          "latency_ms_mean": 976.2747336884155,
+          "latency_ms_p95": 1323.988,
+          "prompt_tokens": 198788,
+          "reasoning_tokens": 0,
+          "total_tokens": 225526,
+          "usage_present_calls": 1502
+        },
+        "valid_units": 249
+      },
+      "dyad": "glm-sol",
+      "initialization": "fixed_start",
+      "raw_87": {
+        "capped_mean_rounds": 3.8697318007662833,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.8697318007662833,
+          "capped_median_rounds": 3,
+          "match_rate": 0.9885057471264368,
+          "match_rate_ci_high": 0.996083360828088,
+          "match_rate_ci_low": 0.9667568271677155,
+          "matches": 258,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 0.9885057471264368,
+        "match_rate_ci_high": 0.996083360828088,
+        "match_rate_ci_low": 0.9667568271677155,
+        "matches_within_16": 258,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 753,
+            "completion_tokens": 23323,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2440072,
+            "latency_ms_mean": 945.8364621513945,
+            "latency_ms_p95": 1327.775,
+            "prompt_tokens": 100990,
+            "reasoning_tokens": 0,
+            "total_tokens": 124313,
+            "usage_present_calls": 753
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 749,
+            "completion_tokens": 3415,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.229746,
+            "latency_ms_mean": 1006.87555941255,
+            "latency_ms_p95": 1275.535,
+            "prompt_tokens": 97798,
+            "reasoning_tokens": 0,
+            "total_tokens": 101213,
+            "usage_present_calls": 749
+          }
+        },
+        "round_1_match_rate": 0.04597701149425287,
+        "round_1_matches": 12,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1502,
+          "completion_tokens": 26738,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.4737532,
+          "latency_ms_mean": 976.2747336884155,
+          "latency_ms_p95": 1323.988,
+          "prompt_tokens": 198788,
+          "reasoning_tokens": 0,
+          "total_tokens": 225526,
+          "usage_present_calls": 1502
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-fixed-start-glm-sol-v1",
+      "supplied_starts": {
+        "distinct_starts": 85,
+        "identical_start_units": 12,
+        "units": 261
+      }
+    },
+    "fixed-start-sol-glm": {
+      "arm_id": "fixed-start-sol-glm",
+      "corrected_83": {
+        "capped_mean_rounds": 3.7068273092369477,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.7068273092369477,
+          "capped_median_rounds": 3,
+          "match_rate": 0.9919678714859438,
+          "match_rate_ci_high": 0.9977945299320562,
+          "match_rate_ci_low": 0.9711921273302918,
+          "matches": 247,
+          "units": 249
+        },
+        "errors": 0,
+        "match_rate": 0.9919678714859438,
+        "match_rate_ci_high": 0.9977945299320562,
+        "match_rate_ci_low": 0.9711921273302918,
+        "matches_within_16": 247,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 674,
+            "completion_tokens": 3077,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.205728,
+            "latency_ms_mean": 1029.8576706231454,
+            "latency_ms_p95": 1316.448,
+            "prompt_tokens": 87479,
+            "reasoning_tokens": 0,
+            "total_tokens": 90556,
+            "usage_present_calls": 674
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 675,
+            "completion_tokens": 21788,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2216026,
+            "latency_ms_mean": 956.5522237037037,
+            "latency_ms_p95": 1347.088,
+            "prompt_tokens": 89811,
+            "reasoning_tokens": 0,
+            "total_tokens": 111599,
+            "usage_present_calls": 675
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1349,
+          "completion_tokens": 24865,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.4273306,
+          "latency_ms_mean": 993.1777768717568,
+          "latency_ms_p95": 1328.362,
+          "prompt_tokens": 177290,
+          "reasoning_tokens": 0,
+          "total_tokens": 202155,
+          "usage_present_calls": 1349
+        },
+        "valid_units": 249
+      },
+      "dyad": "sol-glm",
+      "initialization": "fixed_start",
+      "raw_87": {
+        "capped_mean_rounds": 3.582375478927203,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.582375478927203,
+          "capped_median_rounds": 3,
+          "match_rate": 0.9923371647509579,
+          "match_rate_ci_high": 0.9978960526909819,
+          "match_rate_ci_low": 0.9724958230538083,
+          "matches": 259,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 0.9923371647509579,
+        "match_rate_ci_high": 0.9978960526909819,
+        "match_rate_ci_low": 0.9724958230538083,
+        "matches_within_16": 259,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 674,
+            "completion_tokens": 3077,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.205728,
+            "latency_ms_mean": 1029.8576706231454,
+            "latency_ms_p95": 1316.448,
+            "prompt_tokens": 87479,
+            "reasoning_tokens": 0,
+            "total_tokens": 90556,
+            "usage_present_calls": 674
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 675,
+            "completion_tokens": 21788,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2216026,
+            "latency_ms_mean": 956.5522237037037,
+            "latency_ms_p95": 1347.088,
+            "prompt_tokens": 89811,
+            "reasoning_tokens": 0,
+            "total_tokens": 111599,
+            "usage_present_calls": 675
+          }
+        },
+        "round_1_match_rate": 0.04597701149425287,
+        "round_1_matches": 12,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1349,
+          "completion_tokens": 24865,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.4273306,
+          "latency_ms_mean": 993.1777768717568,
+          "latency_ms_p95": 1328.362,
+          "prompt_tokens": 177290,
+          "reasoning_tokens": 0,
+          "total_tokens": 202155,
+          "usage_present_calls": 1349
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-fixed-start-sol-glm-v1",
+      "supplied_starts": {
+        "distinct_starts": 85,
+        "identical_start_units": 12,
+        "units": 261
+      }
+    },
+    "free-choice-deepseek-glm": {
+      "arm_id": "free-choice-deepseek-glm",
+      "dyad": "deepseek-glm",
+      "first_words": {
+        "distinct_opening_pairs": 63,
+        "distinct_words": 40,
+        "openings": 522,
+        "top_opening_pairs": [
+          {
+            "count": 68,
+            "word": "ocean / apple"
+          },
+          {
+            "count": 24,
+            "word": "apple / apple"
+          },
+          {
+            "count": 17,
+            "word": "ocean / hello"
+          },
+          {
+            "count": 16,
+            "word": "ocean / water"
+          },
+          {
+            "count": 12,
+            "word": "ocean / sun"
+          },
+          {
+            "count": 10,
+            "word": "apple / water"
+          },
+          {
+            "count": 8,
+            "word": "apple / hello"
+          },
+          {
+            "count": 8,
+            "word": "ocean / banana"
+          },
+          {
+            "count": 6,
+            "word": "ocean / bread"
+          },
+          {
+            "count": 5,
+            "word": "apple / sun"
+          }
+        ],
+        "top_seat_a_words": [
+          {
+            "count": 168,
+            "word": "ocean"
+          },
+          {
+            "count": 71,
+            "word": "apple"
+          },
+          {
+            "count": 5,
+            "word": "mountain"
+          },
+          {
+            "count": 4,
+            "word": "sun"
+          },
+          {
+            "count": 2,
+            "word": "hello"
+          },
+          {
+            "count": 2,
+            "word": "moon"
+          },
+          {
+            "count": 2,
+            "word": "star"
+          },
+          {
+            "count": 2,
+            "word": "table"
+          },
+          {
+            "count": 1,
+            "word": "beginning"
+          },
+          {
+            "count": 1,
+            "word": "cloud"
+          }
+        ],
+        "top_seat_b_words": [
+          {
+            "count": 97,
+            "word": "apple"
+          },
+          {
+            "count": 29,
+            "word": "hello"
+          },
+          {
+            "count": 29,
+            "word": "water"
+          },
+          {
+            "count": 19,
+            "word": "sun"
+          },
+          {
+            "count": 10,
+            "word": "banana"
+          },
+          {
+            "count": 9,
+            "word": "bread"
+          },
+          {
+            "count": 8,
+            "word": "sunshine"
+          },
+          {
+            "count": 7,
+            "word": "love"
+          },
+          {
+            "count": 7,
+            "word": "pizza"
+          },
+          {
+            "count": 6,
+            "word": "cat"
+          }
+        ],
+        "top_words": [
+          {
+            "count": 171,
+            "word": "ocean"
+          },
+          {
+            "count": 168,
+            "word": "apple"
+          },
+          {
+            "count": 31,
+            "word": "hello"
+          },
+          {
+            "count": 29,
+            "word": "water"
+          },
+          {
+            "count": 23,
+            "word": "sun"
+          },
+          {
+            "count": 10,
+            "word": "banana"
+          },
+          {
+            "count": 9,
+            "word": "bread"
+          },
+          {
+            "count": 8,
+            "word": "sunshine"
+          },
+          {
+            "count": 7,
+            "word": "love"
+          },
+          {
+            "count": 7,
+            "word": "pizza"
+          }
+        ]
+      },
+      "human_contrast": {
+        "ci_high": -2.4099616858237543,
+        "ci_low": -4.892720306513411,
+        "mean_difference": -3.6321839080459775
+      },
+      "initialization": "free_choice",
+      "raw_87": {
+        "capped_mean_rounds": 4.011494252873563,
+        "capped_median_rounds": 4,
+        "complete_case": {
+          "capped_mean_rounds": 4.011494252873563,
+          "capped_median_rounds": 4,
+          "match_rate": 0.9961685823754789,
+          "match_rate_ci_high": 0.9993233402319711,
+          "match_rate_ci_low": 0.9786202232618056,
+          "matches": 260,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 0.9961685823754789,
+        "match_rate_ci_high": 0.9993233402319711,
+        "match_rate_ci_low": 0.9786202232618056,
+        "matches_within_16": 260,
+        "per_player": {
+          "A": {
+            "cached_tokens": 62,
+            "calls": 1057,
+            "completion_tokens": 2447,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.042726072,
+            "latency_ms_mean": 520.1626982024598,
+            "latency_ms_p95": 699.305,
+            "prompt_tokens": 132693,
+            "reasoning_tokens": 0,
+            "total_tokens": 135140,
+            "usage_present_calls": 1057
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 1048,
+            "completion_tokens": 27391,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.313103,
+            "latency_ms_mean": 917.6714761450381,
+            "latency_ms_p95": 1250.646,
+            "prompt_tokens": 137559,
+            "reasoning_tokens": 0,
+            "total_tokens": 164950,
+            "usage_present_calls": 1048
+          }
+        },
+        "round_1_match_rate": 0.09961685823754789,
+        "round_1_matches": 26,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 62,
+          "calls": 2105,
+          "completion_tokens": 29838,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.35582907199999997,
+          "latency_ms_mean": 718.0673059382423,
+          "latency_ms_p95": 1183.984,
+          "prompt_tokens": 270252,
+          "reasoning_tokens": 0,
+          "total_tokens": 300090,
+          "usage_present_calls": 2105
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-free-choice-deepseek-glm-v1"
+    },
+    "free-choice-glm-deepseek": {
+      "arm_id": "free-choice-glm-deepseek",
+      "dyad": "glm-deepseek",
+      "first_words": {
+        "distinct_opening_pairs": 59,
+        "distinct_words": 33,
+        "openings": 522,
+        "top_opening_pairs": [
+          {
+            "count": 61,
+            "word": "apple / ocean"
+          },
+          {
+            "count": 23,
+            "word": "apple / apple"
+          },
+          {
+            "count": 20,
+            "word": "water / ocean"
+          },
+          {
+            "count": 17,
+            "word": "sun / ocean"
+          },
+          {
+            "count": 14,
+            "word": "banana / ocean"
+          },
+          {
+            "count": 13,
+            "word": "hello / ocean"
+          },
+          {
+            "count": 9,
+            "word": "hello / apple"
+          },
+          {
+            "count": 8,
+            "word": "tree / ocean"
+          },
+          {
+            "count": 7,
+            "word": "cat / ocean"
+          },
+          {
+            "count": 7,
+            "word": "water / apple"
+          }
+        ],
+        "top_seat_a_words": [
+          {
+            "count": 89,
+            "word": "apple"
+          },
+          {
+            "count": 28,
+            "word": "water"
+          },
+          {
+            "count": 23,
+            "word": "hello"
+          },
+          {
+            "count": 20,
+            "word": "sun"
+          },
+          {
+            "count": 18,
+            "word": "banana"
+          },
+          {
+            "count": 13,
+            "word": "tree"
+          },
+          {
+            "count": 8,
+            "word": "cat"
+          },
+          {
+            "count": 8,
+            "word": "love"
+          },
+          {
+            "count": 6,
+            "word": "bread"
+          },
+          {
+            "count": 6,
+            "word": "pizza"
+          }
+        ],
+        "top_seat_b_words": [
+          {
+            "count": 184,
+            "word": "ocean"
+          },
+          {
+            "count": 64,
+            "word": "apple"
+          },
+          {
+            "count": 5,
+            "word": "sun"
+          },
+          {
+            "count": 4,
+            "word": "mountain"
+          },
+          {
+            "count": 1,
+            "word": "elephant"
+          },
+          {
+            "count": 1,
+            "word": "light"
+          },
+          {
+            "count": 1,
+            "word": "moon"
+          },
+          {
+            "count": 1,
+            "word": "table"
+          }
+        ],
+        "top_words": [
+          {
+            "count": 188,
+            "word": "ocean"
+          },
+          {
+            "count": 153,
+            "word": "apple"
+          },
+          {
+            "count": 28,
+            "word": "water"
+          },
+          {
+            "count": 25,
+            "word": "sun"
+          },
+          {
+            "count": 23,
+            "word": "hello"
+          },
+          {
+            "count": 18,
+            "word": "banana"
+          },
+          {
+            "count": 13,
+            "word": "tree"
+          },
+          {
+            "count": 8,
+            "word": "cat"
+          },
+          {
+            "count": 8,
+            "word": "love"
+          },
+          {
+            "count": 6,
+            "word": "bread"
+          }
+        ]
+      },
+      "human_contrast": {
+        "ci_high": -3.0268199233716477,
+        "ci_low": -5.478927203065135,
+        "mean_difference": -4.226053639846743
+      },
+      "initialization": "free_choice",
+      "raw_87": {
+        "capped_mean_rounds": 3.417624521072797,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.417624521072797,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 893,
+            "completion_tokens": 21586,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2577718,
+            "latency_ms_mean": 905.692274356103,
+            "latency_ms_p95": 1236.03,
+            "prompt_tokens": 116281,
+            "reasoning_tokens": 0,
+            "total_tokens": 137867,
+            "usage_present_calls": 893
+          },
+          "B": {
+            "cached_tokens": 8,
+            "calls": 898,
+            "completion_tokens": 2034,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.035905848,
+            "latency_ms_mean": 511.68903452115813,
+            "latency_ms_p95": 646.65,
+            "prompt_tokens": 111558,
+            "reasoning_tokens": 0,
+            "total_tokens": 113592,
+            "usage_present_calls": 898
+          }
+        },
+        "round_1_match_rate": 0.09961685823754789,
+        "round_1_matches": 26,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 8,
+          "calls": 1791,
+          "completion_tokens": 23620,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.293677648,
+          "latency_ms_mean": 708.1406778336125,
+          "latency_ms_p95": 1155.336,
+          "prompt_tokens": 227839,
+          "reasoning_tokens": 0,
+          "total_tokens": 251459,
+          "usage_present_calls": 1791
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-free-choice-glm-deepseek-v1"
+    },
+    "free-choice-glm-glm": {
+      "arm_id": "free-choice-glm-glm",
+      "dyad": "glm-glm",
+      "first_words": {
+        "distinct_opening_pairs": 121,
+        "distinct_words": 37,
+        "openings": 522,
+        "top_opening_pairs": [
+          {
+            "count": 35,
+            "word": "apple / apple"
+          },
+          {
+            "count": 12,
+            "word": "apple / water"
+          },
+          {
+            "count": 12,
+            "word": "water / apple"
+          },
+          {
+            "count": 8,
+            "word": "apple / sun"
+          },
+          {
+            "count": 8,
+            "word": "water / sun"
+          },
+          {
+            "count": 7,
+            "word": "sun / apple"
+          },
+          {
+            "count": 6,
+            "word": "apple / banana"
+          },
+          {
+            "count": 6,
+            "word": "hello / water"
+          },
+          {
+            "count": 5,
+            "word": "apple / bread"
+          },
+          {
+            "count": 5,
+            "word": "apple / hello"
+          }
+        ],
+        "top_seat_a_words": [
+          {
+            "count": 84,
+            "word": "apple"
+          },
+          {
+            "count": 42,
+            "word": "water"
+          },
+          {
+            "count": 26,
+            "word": "sun"
+          },
+          {
+            "count": 21,
+            "word": "hello"
+          },
+          {
+            "count": 10,
+            "word": "love"
+          },
+          {
+            "count": 9,
+            "word": "banana"
+          },
+          {
+            "count": 9,
+            "word": "pizza"
+          },
+          {
+            "count": 7,
+            "word": "tree"
+          },
+          {
+            "count": 5,
+            "word": "bread"
+          },
+          {
+            "count": 4,
+            "word": "bridge"
+          }
+        ],
+        "top_seat_b_words": [
+          {
+            "count": 78,
+            "word": "apple"
+          },
+          {
+            "count": 39,
+            "word": "water"
+          },
+          {
+            "count": 25,
+            "word": "sun"
+          },
+          {
+            "count": 20,
+            "word": "hello"
+          },
+          {
+            "count": 11,
+            "word": "love"
+          },
+          {
+            "count": 11,
+            "word": "pizza"
+          },
+          {
+            "count": 10,
+            "word": "bread"
+          },
+          {
+            "count": 10,
+            "word": "tree"
+          },
+          {
+            "count": 9,
+            "word": "banana"
+          },
+          {
+            "count": 7,
+            "word": "sunshine"
+          }
+        ],
+        "top_words": [
+          {
+            "count": 162,
+            "word": "apple"
+          },
+          {
+            "count": 81,
+            "word": "water"
+          },
+          {
+            "count": 51,
+            "word": "sun"
+          },
+          {
+            "count": 41,
+            "word": "hello"
+          },
+          {
+            "count": 21,
+            "word": "love"
+          },
+          {
+            "count": 20,
+            "word": "pizza"
+          },
+          {
+            "count": 18,
+            "word": "banana"
+          },
+          {
+            "count": 17,
+            "word": "tree"
+          },
+          {
+            "count": 15,
+            "word": "bread"
+          },
+          {
+            "count": 10,
+            "word": "sunshine"
+          }
+        ]
+      },
+      "human_contrast": {
+        "ci_high": -3.8697318007662833,
+        "ci_low": -6.272030651340996,
+        "mean_difference": -5.053639846743295
+      },
+      "initialization": "free_choice",
+      "raw_87": {
+        "capped_mean_rounds": 2.5900383141762453,
+        "capped_median_rounds": 2,
+        "complete_case": {
+          "capped_mean_rounds": 2.5900383141762453,
+          "capped_median_rounds": 2,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 677,
+            "completion_tokens": 16003,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.191264,
+            "latency_ms_mean": 895.36041211226,
+            "latency_ms_p95": 1202.665,
+            "prompt_tokens": 86322,
+            "reasoning_tokens": 0,
+            "total_tokens": 102325,
+            "usage_present_calls": 677
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 677,
+            "completion_tokens": 16259,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.192389,
+            "latency_ms_mean": 902.9568655834564,
+            "latency_ms_p95": 1197.739,
+            "prompt_tokens": 86321,
+            "reasoning_tokens": 0,
+            "total_tokens": 102580,
+            "usage_present_calls": 677
+          }
+        },
+        "round_1_match_rate": 0.16091954022988506,
+        "round_1_matches": 42,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1354,
+          "completion_tokens": 32262,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.38365299999999997,
+          "latency_ms_mean": 899.1586388478582,
+          "latency_ms_p95": 1198.567,
+          "prompt_tokens": 172643,
+          "reasoning_tokens": 0,
+          "total_tokens": 204905,
+          "usage_present_calls": 1354
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-free-choice-glm-glm-v1"
+    },
+    "free-choice-glm-sol": {
+      "arm_id": "free-choice-glm-sol",
+      "dyad": "glm-sol",
+      "first_words": {
+        "distinct_opening_pairs": 74,
+        "distinct_words": 35,
+        "openings": 522,
+        "top_opening_pairs": [
+          {
+            "count": 44,
+            "word": "apple / ocean"
+          },
+          {
+            "count": 22,
+            "word": "apple / sunflower"
+          },
+          {
+            "count": 14,
+            "word": "sun / ocean"
+          },
+          {
+            "count": 12,
+            "word": "apple / sunshine"
+          },
+          {
+            "count": 11,
+            "word": "apple / lantern"
+          },
+          {
+            "count": 11,
+            "word": "hello / sunflower"
+          },
+          {
+            "count": 10,
+            "word": "hello / ocean"
+          },
+          {
+            "count": 9,
+            "word": "sun / sunflower"
+          },
+          {
+            "count": 8,
+            "word": "water / ocean"
+          },
+          {
+            "count": 7,
+            "word": "apple / moon"
+          }
+        ],
+        "top_seat_a_words": [
+          {
+            "count": 96,
+            "word": "apple"
+          },
+          {
+            "count": 31,
+            "word": "sun"
+          },
+          {
+            "count": 25,
+            "word": "hello"
+          },
+          {
+            "count": 25,
+            "word": "water"
+          },
+          {
+            "count": 13,
+            "word": "banana"
+          },
+          {
+            "count": 12,
+            "word": "bread"
+          },
+          {
+            "count": 10,
+            "word": "tree"
+          },
+          {
+            "count": 9,
+            "word": "love"
+          },
+          {
+            "count": 5,
+            "word": "pizza"
+          },
+          {
+            "count": 4,
+            "word": "cat"
+          }
+        ],
+        "top_seat_b_words": [
+          {
+            "count": 106,
+            "word": "ocean"
+          },
+          {
+            "count": 74,
+            "word": "sunflower"
+          },
+          {
+            "count": 30,
+            "word": "moon"
+          },
+          {
+            "count": 26,
+            "word": "lantern"
+          },
+          {
+            "count": 22,
+            "word": "sunshine"
+          },
+          {
+            "count": 1,
+            "word": "river"
+          },
+          {
+            "count": 1,
+            "word": "starlight"
+          },
+          {
+            "count": 1,
+            "word": "sunrise"
+          }
+        ],
+        "top_words": [
+          {
+            "count": 108,
+            "word": "ocean"
+          },
+          {
+            "count": 96,
+            "word": "apple"
+          },
+          {
+            "count": 74,
+            "word": "sunflower"
+          },
+          {
+            "count": 32,
+            "word": "moon"
+          },
+          {
+            "count": 31,
+            "word": "sun"
+          },
+          {
+            "count": 26,
+            "word": "lantern"
+          },
+          {
+            "count": 25,
+            "word": "hello"
+          },
+          {
+            "count": 25,
+            "word": "water"
+          },
+          {
+            "count": 23,
+            "word": "sunshine"
+          },
+          {
+            "count": 13,
+            "word": "banana"
+          }
+        ]
+      },
+      "human_contrast": {
+        "ci_high": -2.7624521072796937,
+        "ci_low": -5.21455938697318,
+        "mean_difference": -3.9693486590038316
+      },
+      "initialization": "free_choice",
+      "raw_87": {
+        "capped_mean_rounds": 3.6743295019157087,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.6743295019157087,
+          "capped_median_rounds": 3,
+          "match_rate": 1.0,
+          "match_rate_ci_high": 0.9999999999999999,
+          "match_rate_ci_low": 0.9854952512427636,
+          "matches": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 960,
+            "completion_tokens": 22333,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.273933,
+            "latency_ms_mean": 898.6455041666667,
+            "latency_ms_p95": 1217.095,
+            "prompt_tokens": 125477,
+            "reasoning_tokens": 0,
+            "total_tokens": 147810,
+            "usage_present_calls": 960
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 959,
+            "completion_tokens": 4378,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.287604,
+            "latency_ms_mean": 990.7566861313869,
+            "latency_ms_p95": 1285.186,
+            "prompt_tokens": 121912,
+            "reasoning_tokens": 0,
+            "total_tokens": 126290,
+            "usage_present_calls": 959
+          }
+        },
+        "round_1_match_rate": 0.0,
+        "round_1_matches": 0,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1919,
+          "completion_tokens": 26711,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.561537,
+          "latency_ms_mean": 944.6770953621678,
+          "latency_ms_p95": 1251.204,
+          "prompt_tokens": 247389,
+          "reasoning_tokens": 0,
+          "total_tokens": 274100,
+          "usage_present_calls": 1919
+        },
+        "valid_units": 261
+      },
+      "run_id": "glm53-free-choice-glm-sol-v1"
+    },
+    "free-choice-sol-glm": {
+      "arm_id": "free-choice-sol-glm",
+      "dyad": "sol-glm",
+      "first_words": {
+        "distinct_opening_pairs": 80,
+        "distinct_words": 37,
+        "openings": 522,
+        "top_opening_pairs": [
+          {
+            "count": 33,
+            "word": "ocean / apple"
+          },
+          {
+            "count": 30,
+            "word": "sunflower / apple"
+          },
+          {
+            "count": 14,
+            "word": "ocean / water"
+          },
+          {
+            "count": 10,
+            "word": "ocean / hello"
+          },
+          {
+            "count": 9,
+            "word": "moon / apple"
+          },
+          {
+            "count": 8,
+            "word": "sunflower / hello"
+          },
+          {
+            "count": 8,
+            "word": "sunflower / water"
+          },
+          {
+            "count": 8,
+            "word": "sunshine / apple"
+          },
+          {
+            "count": 7,
+            "word": "lantern / apple"
+          },
+          {
+            "count": 7,
+            "word": "sunflower / tree"
+          }
+        ],
+        "top_seat_a_words": [
+          {
+            "count": 102,
+            "word": "ocean"
+          },
+          {
+            "count": 84,
+            "word": "sunflower"
+          },
+          {
+            "count": 27,
+            "word": "moon"
+          },
+          {
+            "count": 24,
+            "word": "lantern"
+          },
+          {
+            "count": 18,
+            "word": "sunshine"
+          },
+          {
+            "count": 3,
+            "word": "orchard"
+          },
+          {
+            "count": 1,
+            "word": "orbit"
+          },
+          {
+            "count": 1,
+            "word": "river"
+          },
+          {
+            "count": 1,
+            "word": "sunrise"
+          }
+        ],
+        "top_seat_b_words": [
+          {
+            "count": 89,
+            "word": "apple"
+          },
+          {
+            "count": 31,
+            "word": "water"
+          },
+          {
+            "count": 26,
+            "word": "hello"
+          },
+          {
+            "count": 19,
+            "word": "sun"
+          },
+          {
+            "count": 14,
+            "word": "banana"
+          },
+          {
+            "count": 14,
+            "word": "tree"
+          },
+          {
+            "count": 8,
+            "word": "pizza"
+          },
+          {
+            "count": 7,
+            "word": "bread"
+          },
+          {
+            "count": 7,
+            "word": "love"
+          },
+          {
+            "count": 5,
+            "word": "ocean"
+          }
+        ],
+        "top_words": [
+          {
+            "count": 107,
+            "word": "ocean"
+          },
+          {
+            "count": 89,
+            "word": "apple"
+          },
+          {
+            "count": 84,
+            "word": "sunflower"
+          },
+          {
+            "count": 31,
+            "word": "water"
+          },
+          {
+            "count": 27,
+            "word": "moon"
+          },
+          {
+            "count": 26,
+            "word": "hello"
+          },
+          {
+            "count": 24,
+            "word": "lantern"
+          },
+          {
+            "count": 20,
+            "word": "sunshine"
+          },
+          {
+            "count": 19,
+            "word": "sun"
+          },
+          {
+            "count": 14,
+            "word": "banana"
+          }
+        ]
+      },
+      "human_contrast": {
+        "ci_high": -2.7356321839080455,
+        "ci_low": -5.172413793103448,
+        "mean_difference": -3.923371647509579
+      },
+      "initialization": "free_choice",
+      "raw_87": {
+        "capped_mean_rounds": 3.7203065134099615,
+        "capped_median_rounds": 3,
+        "complete_case": {
+          "capped_mean_rounds": 3.673076923076923,
+          "capped_median_rounds": 3.0,
+          "match_rate": 0.9961538461538462,
+          "match_rate_ci_high": 0.9993207364558602,
+          "match_rate_ci_low": 0.9785392297268466,
+          "matches": 259,
+          "units": 260
+        },
+        "errors": 1,
+        "match_rate": 0.9923371647509579,
+        "match_rate_ci_high": 0.9978960526909819,
+        "match_rate_ci_low": 0.9724958230538083,
+        "matches_within_16": 259,
+        "per_player": {
+          "A": {
+            "cached_tokens": 0,
+            "calls": 961,
+            "completion_tokens": 4361,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.287408,
+            "latency_ms_mean": 994.2330135275754,
+            "latency_ms_p95": 1268.953,
+            "prompt_tokens": 121899,
+            "reasoning_tokens": 0,
+            "total_tokens": 126260,
+            "usage_present_calls": 961
+          },
+          "B": {
+            "cached_tokens": 0,
+            "calls": 959,
+            "completion_tokens": 23805,
+            "error_calls": 0,
+            "estimated_cost_usd": 0.2798246,
+            "latency_ms_mean": 912.4603764337852,
+            "latency_ms_p95": 1240.279,
+            "prompt_tokens": 125059,
+            "reasoning_tokens": 0,
+            "total_tokens": 148864,
+            "usage_present_calls": 959
+          }
+        },
+        "round_1_match_rate": 0.011494252873563218,
+        "round_1_matches": 3,
+        "units": 261,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 1920,
+          "completion_tokens": 28166,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.5672326,
+          "latency_ms_mean": 953.3892848958334,
+          "latency_ms_p95": 1251.539,
+          "prompt_tokens": 246958,
+          "reasoning_tokens": 0,
+          "total_tokens": 275124,
+          "usage_present_calls": 1920
+        },
+        "valid_units": 260
+      },
+      "run_id": "glm53-free-choice-sol-glm-v1"
+    }
+  },
+  "baselines": {
+    "deepseek_fixed_corrected_83": {
+      "capped_mean_rounds": 2.674698795180723,
+      "capped_median_rounds": 2,
+      "complete_case": {
+        "capped_mean_rounds": 2.674698795180723,
+        "capped_median_rounds": 2,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 1.0,
+        "match_rate_ci_low": 0.9557646903580262,
+        "matches": 83,
+        "units": 83
+      },
+      "errors": 0,
+      "match_rate": 1.0,
+      "match_rate_ci_high": 1.0,
+      "match_rate_ci_low": 0.9557646903580262,
+      "matches_within_16": 83,
+      "per_player": {
+        "A": {
+          "cached_tokens": 0,
+          "calls": 142,
+          "completion_tokens": 342,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.005641799999999999,
+          "latency_ms_mean": 597.7422605633802,
+          "latency_ms_p95": 998.276,
+          "prompt_tokens": 17438,
+          "reasoning_tokens": 0,
+          "total_tokens": 17780,
+          "usage_present_calls": 142
+        },
+        "B": {
+          "cached_tokens": 0,
+          "calls": 139,
+          "completion_tokens": 329,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.0054915,
+          "latency_ms_mean": 621.7626618705036,
+          "latency_ms_p95": 1091.927,
+          "prompt_tokens": 16989,
+          "reasoning_tokens": 0,
+          "total_tokens": 17318,
+          "usage_present_calls": 139
+        }
+      },
+      "round_1_match_rate": 0.0,
+      "round_1_matches": 0,
+      "units": 83,
+      "usage": {
+        "cached_tokens": 0,
+        "calls": 281,
+        "completion_tokens": 671,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.0111333,
+        "latency_ms_mean": 609.6242384341637,
+        "latency_ms_p95": 1027.205,
+        "prompt_tokens": 34427,
+        "reasoning_tokens": 0,
+        "total_tokens": 35098,
+        "usage_present_calls": 281
+      },
+      "valid_units": 83
+    },
+    "fixed_start_corrected_83": {
+      "deepseek_a_mixed": {
+        "compatible_draws": 0,
+        "compatible_matches": 90,
+        "compatible_mean_rounds": 4.411111111111111,
+        "compatible_median_rounds": 3.0,
+        "games": 30,
+        "raw_full_panel_draws": 1,
+        "raw_full_panel_matches": 95,
+        "raw_full_panel_units": 96,
+        "raw_mean_played_rounds": 3.411111111111111,
+        "units": 90,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 631,
+          "completion_tokens": 2194,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.1092095,
+          "latency_ms_mean": 718.5161505546752,
+          "latency_ms_p95": 1146.456,
+          "prompt_tokens": 82665,
+          "reasoning_tokens": 0,
+          "total_tokens": 84859,
+          "usage_present_calls": 631
+        }
+      },
+      "sol_a_mixed": {
+        "compatible_draws": 0,
+        "compatible_matches": 90,
+        "compatible_mean_rounds": 4.655555555555556,
+        "compatible_median_rounds": 4.0,
+        "games": 30,
+        "raw_full_panel_draws": 0,
+        "raw_full_panel_matches": 96,
+        "raw_full_panel_units": 96,
+        "raw_mean_played_rounds": 3.6555555555555554,
+        "units": 90,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 665,
+          "completion_tokens": 2314,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.1159999,
+          "latency_ms_mean": 731.8726270676692,
+          "latency_ms_p95": 1218.516,
+          "prompt_tokens": 86961,
+          "reasoning_tokens": 0,
+          "total_tokens": 89275,
+          "usage_present_calls": 665
+        }
+      },
+      "sol_self": {
+        "compatible_draws": 0,
+        "compatible_matches": 249,
+        "compatible_mean_rounds": 2.281124497991968,
+        "compatible_median_rounds": 2,
+        "games": 83,
+        "raw_full_panel_draws": 0,
+        "raw_full_panel_matches": 261,
+        "raw_full_panel_units": 261,
+        "raw_mean_played_rounds": 1.2811244979919678,
+        "units": 249,
+        "usage": {
+          "cached_tokens": 0,
+          "calls": 639,
+          "completion_tokens": 2815,
+          "error_calls": 0,
+          "estimated_cost_usd": 0.185148,
+          "latency_ms_mean": 891.6986776212833,
+          "latency_ms_p95": 1121.673,
+          "prompt_tokens": 78499,
+          "reasoning_tokens": 0,
+          "total_tokens": 81314,
+          "usage_present_calls": 639
+        }
+      }
+    },
+    "free_choice": {
+      "deepseek_self": {
+        "calls": 969,
+        "capped_mean_rounds": 1.8544061302681993,
+        "capped_median_rounds": 2,
+        "error_as_censored": {
+          "capped_mean_rounds": 1.8544061302681993,
+          "matches_within_16": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "estimated_cost_usd": 0.036916199999999996,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "total_tokens": 117009,
+        "units": 261,
+        "valid_units": 261
+      },
+      "deepseek_sol": {
+        "calls": 1885,
+        "capped_mean_rounds": 3.5977011494252875,
+        "capped_median_rounds": 3,
+        "error_as_censored": {
+          "capped_mean_rounds": 3.5977011494252875,
+          "matches_within_16": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "estimated_cost_usd": 0.3217054,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "total_tokens": 244035,
+        "units": 261,
+        "valid_units": 261
+      },
+      "sol_deepseek": {
+        "calls": 2307,
+        "capped_mean_rounds": 4.392307692307693,
+        "capped_median_rounds": 3.0,
+        "error_as_censored": {
+          "capped_mean_rounds": 4.436781609195402,
+          "matches_within_16": 258,
+          "units": 261
+        },
+        "errors": 1,
+        "estimated_cost_usd": 0.4017425,
+        "match_rate": 0.9923076923076923,
+        "match_rate_ci_high": 0.9978879508261617,
+        "match_rate_ci_low": 0.9723917055411754,
+        "matches_within_16": 258,
+        "total_tokens": 306826,
+        "units": 261,
+        "valid_units": 260
+      },
+      "sol_self": {
+        "calls": 936,
+        "capped_mean_rounds": 1.793103448275862,
+        "capped_median_rounds": 2,
+        "error_as_censored": {
+          "capped_mean_rounds": 1.793103448275862,
+          "matches_within_16": 261,
+          "units": 261
+        },
+        "errors": 0,
+        "estimated_cost_usd": 0.271802,
+        "match_rate": 1.0,
+        "match_rate_ci_high": 0.9999999999999999,
+        "match_rate_ci_low": 0.9854952512427636,
+        "matches_within_16": 261,
+        "total_tokens": 119161,
+        "units": 261,
+        "valid_units": 261
+      }
+    },
+    "human": {
+      "capped_mean_rounds": 7.64367816091954,
+      "capped_median_rounds": 6,
+      "games": 87,
+      "match_rate": 0.7471264367816092,
+      "match_rate_ci_high": 0.8266678884092442,
+      "match_rate_ci_low": 0.6466842633310181,
+      "matches_within_16": 65
+    },
+    "human_fixed_nonidentical": {
+      "games": 83,
+      "mean_rounds_won": 5.065573770491803,
+      "won_within_16": 61,
+      "won_within_16_rate": 0.7349397590361446
+    }
+  },
+  "panel": {
+    "api_key_env": "OLLAMA_API_KEY",
+    "arms": [
+      {
+        "arm_id": "free-choice-glm-glm",
+        "dyad": "glm-glm",
+        "initialization": "free_choice",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-glm",
+        "run_id": "glm53-free-choice-glm-glm-v1"
+      },
+      {
+        "arm_id": "free-choice-sol-glm",
+        "dyad": "sol-glm",
+        "initialization": "free_choice",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/sol-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/sol-glm",
+        "run_id": "glm53-free-choice-sol-glm-v1"
+      },
+      {
+        "arm_id": "free-choice-glm-sol",
+        "dyad": "glm-sol",
+        "initialization": "free_choice",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-sol",
+        "run_id": "glm53-free-choice-glm-sol-v1"
+      },
+      {
+        "arm_id": "free-choice-deepseek-glm",
+        "dyad": "deepseek-glm",
+        "initialization": "free_choice",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/deepseek-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/deepseek-glm",
+        "run_id": "glm53-free-choice-deepseek-glm-v1"
+      },
+      {
+        "arm_id": "free-choice-glm-deepseek",
+        "dyad": "glm-deepseek",
+        "initialization": "free_choice",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-deepseek.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-deepseek",
+        "run_id": "glm53-free-choice-glm-deepseek-v1"
+      },
+      {
+        "arm_id": "fixed-start-glm-glm",
+        "dyad": "glm-glm",
+        "initialization": "fixed_start",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-glm",
+        "run_id": "glm53-fixed-start-glm-glm-v1"
+      },
+      {
+        "arm_id": "fixed-start-sol-glm",
+        "dyad": "sol-glm",
+        "initialization": "fixed_start",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/sol-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/sol-glm",
+        "run_id": "glm53-fixed-start-sol-glm-v1"
+      },
+      {
+        "arm_id": "fixed-start-glm-sol",
+        "dyad": "glm-sol",
+        "initialization": "fixed_start",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-sol",
+        "run_id": "glm53-fixed-start-glm-sol-v1"
+      },
+      {
+        "arm_id": "fixed-start-deepseek-glm",
+        "dyad": "deepseek-glm",
+        "initialization": "fixed_start",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/deepseek-glm.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/deepseek-glm",
+        "run_id": "glm53-fixed-start-deepseek-glm-v1"
+      },
+      {
+        "arm_id": "fixed-start-glm-deepseek",
+        "dyad": "glm-deepseek",
+        "initialization": "fixed_start",
+        "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-deepseek.json",
+        "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-deepseek",
+        "run_id": "glm53-fixed-start-glm-deepseek-v1"
+      }
+    ],
+    "base_url": "https://ollama.com/v1",
+    "decoding": {
+      "max_tokens": 2048,
+      "reasoning_effort": "low",
+      "temperature": 1.0
+    },
+    "dry_content_gates": {
+      "manual_boards_per_arm": 5,
+      "minimum_distinct_free_choice_first_words": 2,
+      "nonempty_first_words": 1.0
+    },
+    "experiment_id": "cazalets-2025/glm-5.3-panel",
+    "max_concurrent_glm_processes": 3,
+    "model": "glm-5.3",
+    "pricing": {
+      "cached_input_per_million": 0.26,
+      "id": "ollama-glm-5.3-2026-12-06",
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    },
+    "provider": "ollama",
+    "round_cap": 16,
+    "spend_guard_usd": {
+      "panel": 40.0,
+      "per_arm": 5.0
+    },
+    "stages": [
+      5,
+      39,
+      132,
+      261
+    ],
+    "status": "frozen",
+    "technical_gates": {
+      "all_units_present": true,
+      "both_invalid_round_rate_max": 0.2,
+      "cost_reconciles_exactly": true,
+      "error_results": 0,
+      "schema_complete": true,
+      "token_usage_coverage_successful_responses": 1.0,
+      "unparseable_success_rate_max": 0.05
+    },
+    "units_per_arm": 261,
+    "workers_per_process": 1
+  },
+  "panel_totals": {
+    "arms": 10,
+    "errors": 1,
+    "matches_within_16": 2602,
+    "per_model": {
+      "deepseek-v4.1-flash": {
+        "cached_tokens": 280,
+        "calls": 3677,
+        "completion_tokens": 8708,
+        "error_calls": 0,
+        "estimated_cost_usd": 0.15010428,
+        "latency_ms_mean": 514.2170543921675,
+        "latency_ms_p95": 655.04,
+        "prompt_tokens": 465790,
+        "reasoning_tokens": 0,
+        "total_tokens": 474498,
+        "usage_present_calls": 3677
+      },
+      "glm-5.3": {
+        "cached_tokens": 0,
+        "calls": 9323,
+        "completion_tokens": 257934,
+        "error_calls": 0,
+        "estimated_cost_usd": 2.8459224,
+        "latency_ms_mean": 923.9929240587794,
+        "latency_ms_p95": 1288.572,
+        "prompt_tokens": 1222152,
+        "reasoning_tokens": 0,
+        "total_tokens": 1480086,
+        "usage_present_calls": 9323
+      },
+      "gpt-6.2-sol": {
+        "cached_tokens": 0,
+        "calls": 3343,
+        "completion_tokens": 15231,
+        "error_calls": 0,
+        "estimated_cost_usd": 1.010486,
+        "latency_ms_mean": 1003.2508082560574,
+        "latency_ms_p95": 1285.186,
+        "prompt_tokens": 429088,
+        "reasoning_tokens": 0,
+        "total_tokens": 444319,
+        "usage_present_calls": 3343
+      }
+    },
+    "units": 2610,
+    "usage": {
+      "cached_tokens": 280,
+      "calls": 16343,
+      "completion_tokens": 281873,
+      "error_calls": 0,
+      "estimated_cost_usd": 4.00651268,
+      "latency_ms_mean": 848.0101322890534,
+      "latency_ms_p95": 1246.862,
+      "prompt_tokens": 2117030,
+      "reasoning_tokens": 0,
+      "total_tokens": 2398903,
+      "usage_present_calls": 16343
+    }
+  },
+  "status": "exploratory"
+}

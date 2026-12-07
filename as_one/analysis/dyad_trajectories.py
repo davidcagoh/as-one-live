@@ -175,7 +175,9 @@ def sequence_distances(pairs: list[tuple[str, str]],
 
 
 def analyze_population(
-    sequences: list[dict], vectors: dict[str, np.ndarray],
+    sequences: list[dict],
+    vectors: dict[str, np.ndarray],
+    include_metrics: bool = True,
 ) -> tuple[list[dict], list[dict], dict]:
     metrics = []
     trajectories = []
@@ -191,32 +193,37 @@ def analyze_population(
             continue
         covered_rounds += len(pairs)
         distances = sequence_distances(pairs, vectors)
-        mirror_a, mirror_b = _lagged_distances(pairs, vectors, "mirror")
-        balance_a, balance_b = _lagged_distances(pairs, vectors, "balance")
-        summary = summarize_trajectory(
-            distances, mirror_a, mirror_b, balance_a, balance_b,
-        )
-        transitions = len(pairs) - 1
-        metrics.append({
-            "population": sequence["population"],
-            "game_id": sequence["game_id"],
-            "unit_id": sequence["unit_id"],
-            "repetition": sequence["repetition"],
-            "starting_pair": "|".join(pairs[0]),
-            "status": sequence["status"],
-            "source_rounds": sequence["source_rounds"],
-            "visibility": sequence["visibility"] or "",
-            "observed_pairs": len(pairs),
-            "transitions": transitions,
-            "matched": pairs[-1][0] == pairs[-1][1],
-            "terminal_collapse_fraction": (
-                terminal_collapse_fraction(pairs, distances)
-            ),
-            "nonterminal_mean_ratio": nonterminal_mean_ratio(
-                pairs, distances,
-            ),
-            **summary,
-        })
+        if include_metrics:
+            mirror_a, mirror_b = _lagged_distances(
+                pairs, vectors, "mirror",
+            )
+            balance_a, balance_b = _lagged_distances(
+                pairs, vectors, "balance",
+            )
+            summary = summarize_trajectory(
+                distances, mirror_a, mirror_b, balance_a, balance_b,
+            )
+            transitions = len(pairs) - 1
+            metrics.append({
+                "population": sequence["population"],
+                "game_id": sequence["game_id"],
+                "unit_id": sequence["unit_id"],
+                "repetition": sequence["repetition"],
+                "starting_pair": "|".join(pairs[0]),
+                "status": sequence["status"],
+                "source_rounds": sequence["source_rounds"],
+                "visibility": sequence["visibility"] or "",
+                "observed_pairs": len(pairs),
+                "transitions": transitions,
+                "matched": pairs[-1][0] == pairs[-1][1],
+                "terminal_collapse_fraction": (
+                    terminal_collapse_fraction(pairs, distances)
+                ),
+                "nonterminal_mean_ratio": nonterminal_mean_ratio(
+                    pairs, distances,
+                ),
+                **summary,
+            })
         for index, ((word_a, word_b), distance) in enumerate(
             zip(pairs, distances, strict=True),
         ):
@@ -458,16 +465,19 @@ def write_report(
 def analyze_embedding(
     sequences: list[dict], embedding: str, mode: str,
     output_root: Path, seed: int, bootstrap_repetitions: int,
+    data_only: bool = False,
 ) -> Path:
     words = unique_words(sequences)
     if embedding == "minilm":
         vectors = mini_lm_vectors(words)
         missing = []
         model_id = MINILM_MODEL
+        model_revision = MINILM_REVISION
     else:
         model = static_model(embedding)
         vectors, missing = normalized_vector_map(words, model, mode == "fallback")
         model_id = STATIC_MODELS[embedding]
+        model_revision = None
     metrics = []
     trajectories = []
     coverage = []
@@ -477,24 +487,22 @@ def analyze_embedding(
             analyze_population(
                 [s for s in sequences if s["population"] == population],
                 vectors,
+                include_metrics=not data_only,
             )
         )
         metrics.extend(population_metrics)
         trajectories.extend(population_trajectories)
         coverage.append(population_coverage)
-    comparisons = comparison_rows(metrics) + paired_comparison_rows(metrics)
-    strata = stratum_rows(metrics)
     output_dir = output_root / embedding / mode
-    atomic_write_csv(output_dir / "game_metrics.csv", metrics)
     atomic_write_csv(output_dir / "trajectories.csv", trajectories)
     atomic_write_csv(output_dir / "coverage.csv", coverage)
-    atomic_write_csv(output_dir / "comparisons.csv", comparisons)
-    atomic_write_csv(output_dir / "strata.csv", strata)
     manifest = {
         "schema_version": 1,
         "embedding": embedding,
         "embedding_model": model_id,
+        "embedding_revision": model_revision,
         "mode": mode,
+        "data_only": data_only,
         "round_cap": ROUND_CAP,
         "seed": seed,
         "bootstrap_repetitions": bootstrap_repetitions,
@@ -503,18 +511,33 @@ def analyze_embedding(
         "populations": populations,
     }
     atomic_write_json(output_dir / "manifest.json", manifest)
-    write_report(
-        output_dir / "report.md", embedding, mode, coverage,
-        comparisons, strata, manifest,
-    )
+    if not data_only:
+        comparisons = (
+            comparison_rows(metrics) + paired_comparison_rows(metrics)
+        )
+        strata = stratum_rows(metrics)
+        atomic_write_csv(output_dir / "game_metrics.csv", metrics)
+        atomic_write_csv(output_dir / "comparisons.csv", comparisons)
+        atomic_write_csv(output_dir / "strata.csv", strata)
+        write_report(
+            output_dir / "report.md", embedding, mode, coverage,
+            comparisons, strata, manifest,
+        )
     return output_dir
 
 
 def run(args: argparse.Namespace) -> int:
-    sequences = human_population(
-        Path(args.human_human), "human-human",
-    ) + human_population(Path(args.human_bot), "human-bot")
-    for value in args.model_run:
+    sequences = []
+    if not args.data_only:
+        sequences = human_population(
+            Path(args.human_human), "human-human",
+        ) + human_population(Path(args.human_bot), "human-bot")
+    model_runs = args.model_run
+    if model_runs is None:
+        if args.data_only:
+            raise ValueError("--data-only requires at least one --model-run")
+        model_runs = [f"deepseek-bridge={DEFAULT_MODEL_RUN}"]
+    for value in model_runs:
         label, path = parse_model_arg(value)
         sequences.extend(model_population(path, label))
     if args.embedding == "all":
@@ -531,6 +554,7 @@ def run(args: argparse.Namespace) -> int:
             output = analyze_embedding(
                 sequences, embedding, mode, Path(args.output_root),
                 args.seed, args.bootstrap_repetitions,
+                data_only=args.data_only,
             )
             print(output)
     return 0
@@ -543,7 +567,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--model-run",
         action="append",
-        default=[f"deepseek-bridge={DEFAULT_MODEL_RUN}"],
     )
     parser.add_argument("--output-root", default=str(DEFAULT_OUTPUT_ROOT))
     parser.add_argument(
@@ -555,6 +578,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--bootstrap-repetitions", type=int, default=5000)
+    parser.add_argument(
+        "--data-only",
+        action="store_true",
+        help="write per-round distances and coverage without metrics or humans",
+    )
     return parser
 
 

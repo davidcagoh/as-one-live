@@ -1,0 +1,124 @@
+{
+  "experiment_id": "cazalets-2025/glm-5.3-panel",
+  "status": "frozen",
+  "provider": "ollama",
+  "base_url": "https://ollama.com/v1",
+  "api_key_env": "OLLAMA_API_KEY",
+  "model": "glm-5.3",
+  "decoding": {
+    "temperature": 1.0,
+    "reasoning_effort": "low",
+    "max_tokens": 2048
+  },
+  "pricing": {
+    "id": "ollama-glm-5.3-2026-12-06",
+    "input_per_million": 1.4,
+    "cached_input_per_million": 0.26,
+    "output_per_million": 4.4
+  },
+  "round_cap": 16,
+  "units_per_arm": 261,
+  "stages": [5, 39, 132, 261],
+  "spend_guard_usd": {
+    "per_arm": 5.0,
+    "panel": 40.0
+  },
+  "max_concurrent_glm_processes": 3,
+  "workers_per_process": 1,
+  "technical_gates": {
+    "all_units_present": true,
+    "schema_complete": true,
+    "error_results": 0,
+    "token_usage_coverage_successful_responses": 1.0,
+    "unparseable_success_rate_max": 0.05,
+    "both_invalid_round_rate_max": 0.2,
+    "cost_reconciles_exactly": true
+  },
+  "dry_content_gates": {
+    "nonempty_first_words": 1.0,
+    "minimum_distinct_free_choice_first_words": 2,
+    "manual_boards_per_arm": 5
+  },
+  "arms": [
+    {
+      "arm_id": "free-choice-glm-glm",
+      "dyad": "glm-glm",
+      "initialization": "free_choice",
+      "run_id": "glm53-free-choice-glm-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-glm"
+    },
+    {
+      "arm_id": "free-choice-sol-glm",
+      "dyad": "sol-glm",
+      "initialization": "free_choice",
+      "run_id": "glm53-free-choice-sol-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/sol-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/sol-glm"
+    },
+    {
+      "arm_id": "free-choice-glm-sol",
+      "dyad": "glm-sol",
+      "initialization": "free_choice",
+      "run_id": "glm53-free-choice-glm-sol-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-sol"
+    },
+    {
+      "arm_id": "free-choice-deepseek-glm",
+      "dyad": "deepseek-glm",
+      "initialization": "free_choice",
+      "run_id": "glm53-free-choice-deepseek-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/deepseek-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/deepseek-glm"
+    },
+    {
+      "arm_id": "free-choice-glm-deepseek",
+      "dyad": "glm-deepseek",
+      "initialization": "free_choice",
+      "run_id": "glm53-free-choice-glm-deepseek-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-deepseek.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/free-choice/glm-deepseek"
+    },
+    {
+      "arm_id": "fixed-start-glm-glm",
+      "dyad": "glm-glm",
+      "initialization": "fixed_start",
+      "run_id": "glm53-fixed-start-glm-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-glm"
+    },
+    {
+      "arm_id": "fixed-start-sol-glm",
+      "dyad": "sol-glm",
+      "initialization": "fixed_start",
+      "run_id": "glm53-fixed-start-sol-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/sol-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/sol-glm"
+    },
+    {
+      "arm_id": "fixed-start-glm-sol",
+      "dyad": "glm-sol",
+      "initialization": "fixed_start",
+      "run_id": "glm53-fixed-start-glm-sol-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-sol.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-sol"
+    },
+    {
+      "arm_id": "fixed-start-deepseek-glm",
+      "dyad": "deepseek-glm",
+      "initialization": "fixed_start",
+      "run_id": "glm53-fixed-start-deepseek-glm-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/deepseek-glm.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/deepseek-glm"
+    },
+    {
+      "arm_id": "fixed-start-glm-deepseek",
+      "dyad": "glm-deepseek",
+      "initialization": "fixed_start",
+      "run_id": "glm53-fixed-start-glm-deepseek-v1",
+      "players_config": "experiments/cazalets-2025/model-replications/glm-5.3-panel/players/glm-deepseek.json",
+      "results_root": "experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-deepseek"
+    }
+  ]
+}
