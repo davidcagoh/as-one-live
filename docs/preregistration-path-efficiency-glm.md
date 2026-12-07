@@ -11,6 +11,18 @@ model is `glm-5.3` on Ollama Cloud. The original text said GLM without
 naming the version; this amendment records the version the run actually
 uses. No outcome, primary, or promotion rule is changed.
 
+Amendment, 2026-12-06, after the GLM run results were read:
+direction-change count is dropped as a primary. The count passes its
+preregistered test, but a length check shows the difference is driven
+by game length, not by a higher per-step reversal rate. Human
+qualifying games average 7.71 rounds against 5.24 for GLM, so humans
+accumulate more reversals by playing longer. The per-transition
+reversal rate is not significantly different: MiniLM paired 95% CI
+[-0.063, +0.224] and unpaired [-0.012, +0.131], both crossing zero.
+Path efficiency alone now carries the trajectory-shape claim. This is
+a post-hoc change to the claim, recorded here rather than silently
+applied, because the validity problem was found only after the test.
+
 ## Research Question
 
 Do LLM and human As One trajectories differ in path efficiency, the
