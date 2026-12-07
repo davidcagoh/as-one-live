@@ -153,10 +153,10 @@ Expected 95% mean intervals at this snapshot:
 
 | Row | 95% source-start bootstrap interval |
 |---|---|
-| Human-human | `[6.7831, 9.1687]` |
+| Human-human | `[6.8072, 9.1687]` |
 | Sol self-play | `[2.1807, 2.3936]` |
-| DeepSeek self-play | `[2.4217, 2.9639]` |
-| GLM-5.3 self-play | `[2.7590, 3.1968]` |
+| DeepSeek self-play | `[2.4337, 2.9759]` |
+| GLM-5.3 self-play | `[2.7631, 3.2048]` |
 
 ### Caption
 
@@ -354,13 +354,13 @@ For each population and unit:
 
 | Display row | Eligible dots / observed game IDs | Mean | Median |
 |---|---:|---:|---:|
-| Human-human | 35/87 | 0.5380 | 0.5203 |
+| Human-human | 33/87 | 0.5619 | 0.5346 |
 | DeepSeek to GLM | 63/87 | 0.6834 | 0.6977 |
 | DeepSeek to Sol | 22/32 | 0.6464 | 0.6779 |
 | GLM to DeepSeek | 66/87 | 0.6345 | 0.6426 |
-| GLM to Sol | 59/87 | 0.6611 | 0.6592 |
+| GLM to Sol | 59/87 | 0.6754 | 0.6690 |
 | Sol to DeepSeek | 21/32 | 0.6221 | 0.5860 |
-| Sol to GLM | 52/87 | 0.6374 | 0.6468 |
+| Sol to GLM | 52/87 | 0.6458 | 0.6551 |
 | DeepSeek self-play | 10/87 | 0.7500 | 0.7590 |
 | GLM-5.3 self-play | 36/87 | 0.7210 | 0.7547 |
 | Sol self-play | 11/87 | 0.7235 | 0.7243 |
