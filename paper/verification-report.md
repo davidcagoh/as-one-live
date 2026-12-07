@@ -120,6 +120,13 @@ inspected at full page resolution for the three figures. The final checks found
 no clipped text, overlap, missing glyphs, duplicated author-year citations, or
 missing section headings.
 
+A clean local clone at commit
+`b52a41874d07b7d18647bae00d7454d7d20033d2` passed all 105 tests, the paper
+build and workflow verifier, the three archived analysis regenerations, and the
+three figure generators. The regenerated archives and figures matched the
+committed hashes byte-for-byte, and the clean-clone PDF hash matched the
+workspace PDF.
+
 ## Residual open items
 
 - The exact C2 qualification, pairing, bootstrap, and promotion calculation is

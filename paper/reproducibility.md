@@ -101,6 +101,20 @@ mkdir -p /tmp/as-one-pages
 pdftoppm -png -r 120 paper/latex/as-one-paper.pdf /tmp/as-one-pages/page
 ```
 
+## Clean-clone validation
+
+A clean local clone at commit `b52a41874d07b7d18647bae00d7454d7d20033d2`
+passed:
+
+- all 105 unit tests;
+- the paper build, verifier, and stale-build workflow test;
+- fixed-start, free-choice, and GLM panel regeneration;
+- all three figure generation scripts.
+
+The regenerated fixed-start, free-choice, and GLM `summary.json` files matched
+the committed SHA-256 values. The three regenerated PNGs matched the committed
+assets byte-for-byte. The clean-clone PDF hash matched the workspace PDF hash.
+
 ## Inputs and provenance
 
 - Human data: `experiments/cazalets-2025/human-baseline/`.
