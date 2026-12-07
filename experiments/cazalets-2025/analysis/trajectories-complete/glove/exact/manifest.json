@@ -1,0 +1,131 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "glove",
+  "embedding_model": "glove-wiki-gigaword-100",
+  "embedding_revision": null,
+  "measure": "cosine-distance",
+  "missing_words": [
+    "family #",
+    "flipflops",
+    "hello#",
+    "hydrosol",
+    "jalape",
+    "joyny",
+    "konnichiwa",
+    "officejet",
+    "rolemodel",
+    "scottishfold",
+    "sea#",
+    "settimeout",
+    "skotch"
+  ],
+  "mode": "exact",
+  "per_population": {
+    "deepseek-deepseek": {
+      "games": 87,
+      "games_excluded_missing_words": 3,
+      "games_included": 84,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "joyny",
+        "sea#"
+      ],
+      "unique_words": 253
+    },
+    "deepseek-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 7,
+      "games_included": 254,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "konnichiwa",
+        "sea#"
+      ],
+      "unique_words": 845
+    },
+    "deepseek-sol": {
+      "games": 96,
+      "games_excluded_missing_words": 1,
+      "games_included": 95,
+      "missing_words": [
+        "skotch"
+      ],
+      "unique_words": 428
+    },
+    "glm-deepseek": {
+      "games": 261,
+      "games_excluded_missing_words": 6,
+      "games_included": 255,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "sea#"
+      ],
+      "unique_words": 888
+    },
+    "glm-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 11,
+      "games_included": 250,
+      "missing_words": [
+        "family #",
+        "flipflops",
+        "hello#",
+        "jalape",
+        "officejet",
+        "scottishfold",
+        "sea#",
+        "settimeout"
+      ],
+      "unique_words": 859
+    },
+    "sol-deepseek": {
+      "games": 96,
+      "games_excluded_missing_words": 0,
+      "games_included": 96,
+      "missing_words": [],
+      "unique_words": 410
+    },
+    "sol-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 8,
+      "games_included": 253,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "hydrosol",
+        "rolemodel",
+        "sea#"
+      ],
+      "unique_words": 748
+    },
+    "sol-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 6,
+      "games_included": 255,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "sea#"
+      ],
+      "unique_words": 274
+    }
+  },
+  "populations": [
+    "deepseek-deepseek",
+    "deepseek-glm",
+    "deepseek-sol",
+    "glm-deepseek",
+    "glm-sol",
+    "sol-deepseek",
+    "sol-glm",
+    "sol-sol"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 2341
+}

@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 99 issues: 61 closed, 2 in progress, 36 open
+- 100 issues: 62 closed, 2 in progress, 36 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -52,6 +52,10 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
   preregistered embeddings. Coverage starts from 261 GLM input games;
   exact OOV lookup leaves 249 analyzable Word2Vec units, 252 GloVe
   units, and 261 MiniLM units. OOV words are recorded per manifest.
+- The complete eight-arm model trajectory artifact now covers Word2Vec,
+  GloVe, MiniLM, WordNet path, and WordNet Wu-Palmer. Exact WordNet
+  first-noun lookup retains 851 games for each WordNet measure; all
+  exclusions are recorded by population and reason.
 - Public artifact and clean-clone verification completed on 2026-12-06.
 
 The model-panel result remains exploratory. Confirmatory held-out work is

@@ -225,4 +225,5 @@ class PopulationMetricTests(TestCase):
                 (output / "manifest.json").read_text(encoding="utf-8")
             )
             self.assertTrue(manifest["data_only"])
+            self.assertEqual(manifest["measure"], "cosine-distance")
             self.assertIsNone(manifest["embedding_revision"])

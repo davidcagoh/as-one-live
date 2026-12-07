@@ -1,0 +1,173 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "word2vec",
+  "embedding_model": "word2vec-google-news-300",
+  "embedding_revision": null,
+  "measure": "cosine-distance",
+  "missing_words": [
+    "aladdin",
+    "anakin",
+    "boltzmann",
+    "cassini",
+    "colour",
+    "family #",
+    "garfield",
+    "grey",
+    "hello#",
+    "jiro",
+    "joyny",
+    "konnichiwa",
+    "laika",
+    "make-up",
+    "officejet",
+    "pinocchio",
+    "planck",
+    "rowling",
+    "schulz",
+    "scottie",
+    "scottishfold",
+    "sea#",
+    "settimeout",
+    "simba",
+    "skotch",
+    "tyre",
+    "whisky",
+    "yellowstone"
+  ],
+  "mode": "exact",
+  "per_population": {
+    "deepseek-deepseek": {
+      "games": 87,
+      "games_excluded_missing_words": 4,
+      "games_included": 83,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "joyny",
+        "make-up",
+        "sea#"
+      ],
+      "unique_words": 253
+    },
+    "deepseek-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 11,
+      "games_included": 250,
+      "missing_words": [
+        "family #",
+        "grey",
+        "hello#",
+        "konnichiwa",
+        "make-up",
+        "sea#"
+      ],
+      "unique_words": 845
+    },
+    "deepseek-sol": {
+      "games": 96,
+      "games_excluded_missing_words": 6,
+      "games_included": 90,
+      "missing_words": [
+        "boltzmann",
+        "cassini",
+        "colour",
+        "planck",
+        "schulz",
+        "skotch",
+        "tyre"
+      ],
+      "unique_words": 428
+    },
+    "glm-deepseek": {
+      "games": 261,
+      "games_excluded_missing_words": 10,
+      "games_included": 251,
+      "missing_words": [
+        "aladdin",
+        "family #",
+        "hello#",
+        "make-up",
+        "sea#"
+      ],
+      "unique_words": 888
+    },
+    "glm-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 16,
+      "games_included": 245,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "jiro",
+        "laika",
+        "make-up",
+        "officejet",
+        "pinocchio",
+        "scottie",
+        "scottishfold",
+        "sea#",
+        "settimeout"
+      ],
+      "unique_words": 859
+    },
+    "sol-deepseek": {
+      "games": 96,
+      "games_excluded_missing_words": 2,
+      "games_included": 94,
+      "missing_words": [
+        "scottie",
+        "simba"
+      ],
+      "unique_words": 410
+    },
+    "sol-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 17,
+      "games_included": 244,
+      "missing_words": [
+        "anakin",
+        "family #",
+        "garfield",
+        "hello#",
+        "jiro",
+        "make-up",
+        "scottie",
+        "sea#",
+        "whisky",
+        "yellowstone"
+      ],
+      "unique_words": 748
+    },
+    "sol-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 13,
+      "games_included": 248,
+      "missing_words": [
+        "family #",
+        "hello#",
+        "jiro",
+        "make-up",
+        "pinocchio",
+        "rowling",
+        "scottie",
+        "sea#"
+      ],
+      "unique_words": 274
+    }
+  },
+  "populations": [
+    "deepseek-deepseek",
+    "deepseek-glm",
+    "deepseek-sol",
+    "glm-deepseek",
+    "glm-sol",
+    "sol-deepseek",
+    "sol-glm",
+    "sol-sol"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 2341
+}
