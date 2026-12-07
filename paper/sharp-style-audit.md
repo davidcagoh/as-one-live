@@ -31,11 +31,11 @@ Checks run after the edits:
 
 - claim ledger: 20/20 claims covered, 38/38 evidence anchors valid, 11/11
   required reader locations present, no orphans or cycles;
-- controlled-language linter: 0 hard findings and 24 advisory findings;
+- controlled-language linter: 0 hard findings and 25 advisory findings;
 - LaTeX workflow verifier: pass, 13 pages, 21 citations;
 - contrastive-negation scan: no matches for the excluded constructions.
 
-The 24 advisory findings are passive voice or one conventional present-perfect
+The 25 advisory findings are passive voice or one conventional present-perfect
 construction. They remain because the actor is unspecified or irrelevant, the
 observation is conventional scientific prose, or a mechanical rewrite would
 lose precision. No unresolved claim or scope trade-off remains.

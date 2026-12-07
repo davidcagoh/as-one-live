@@ -6,10 +6,10 @@ dictionary compliance.
 
 Final linter result:
 
-- 4,950 whitespace-separated words;
+- 5,020 whitespace-separated words;
 - 0 hard findings;
-- 24 advisory findings;
-- 23 passive-voice candidates;
+- 25 advisory findings;
+- 24 passive-voice candidates;
 - 1 present-perfect candidate.
 
 The advisory findings remain after review:
@@ -61,3 +61,4 @@ Ambiguity checks:
 | Appendix | "is distributed" | Distribution describes the data artifact and its license. The repository location follows. |
 | Appendix | "are stored" | Storage describes the immutable artifact record. The path follows. |
 | Appendix | "are generated" | Generation describes the figure-artifact workflow. The scripts and directory follow. |
+| Appendix | "are documented" | The provenance location is the subject of the sentence. The records themselves define the documentation. |

@@ -9,7 +9,7 @@ canonical-to-LaTeX build, tests, and rendered pages.
 Final inspection artifact:
 
 - PDF: `paper/latex/as-one-paper.pdf`
-- PDF SHA-256: `8f6a12a2196ee80cfbf83d2b94305eb207bfc402869d69e2216e007001ee15d6`
+- PDF SHA-256: `c445744612c8f7b6b84ef92de1ef4f79e6e4708d6e958017faf2937aa31173c5`
 - Pages: 13
 - Citations: 21
 - LaTeX workflow status: pass

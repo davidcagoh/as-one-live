@@ -37,6 +37,11 @@ undefined or unused footnotes, broken local links, unknown citation
 keys, missing PDF output, and LaTeX errors. The resulting PDF is
 `latex/as-one-paper.pdf`.
 
+The inspection artifact is `latex/as-one-paper.pdf`. Reproduction details,
+environment versions, data provenance, exclusions, and licensing are in
+[reproducibility.md](reproducibility.md). Verification evidence is in
+[verification-report.md](verification-report.md).
+
 ## Layout
 
 ```text

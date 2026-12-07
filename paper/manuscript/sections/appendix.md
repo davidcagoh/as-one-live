@@ -21,8 +21,19 @@ the rendered paper from the repository root:
 - `python3 paper/latex/verification/verify.py`
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`
 
+The full environment, regeneration commands, input provenance, denominators,
+and licensing notes are in `paper/reproducibility.md`. Archived reports
+reproduce from committed data without provider credentials. A live rerun needs
+provider access and may incur cost.
+
 Semantic trajectories use exact lowercased Word2Vec and GloVe lookup and the
 pinned sentence-transformers all-MiniLM-L6-v2 checkpoint, with its exact
 revision recorded in the trajectory manifests. Out-of-vocabulary games remain
 explicit exclusions. The frozen GLM decision record is the canonical source for
 the preregistered path-efficiency promotion values.
+
+The local harness is MIT licensed. The human source commit is MIT licensed,
+with its attribution retained in `THIRD_PARTY_NOTICES.md`. Extraction,
+de-identification, and source hashes are documented in
+`experiments/cazalets-2025/human-baseline/DATA_PROVENANCE.md`. No API key is
+part of the public artifact.

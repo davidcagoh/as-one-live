@@ -278,7 +278,7 @@ The suite covers environment loading, provider-key routing, dataset
 ordering, invalid-word feedback, token accounting, decision traces,
 result completeness, mixed-player configuration, and stage gates.
 
-## Paper Draft
+## Inspection Paper
 
 Canonical paper prose lives in `paper/manuscript/`. Citations use
 Pandoc keys such as `[@cazalets2025human]`, footnotes use `[^name]`,
@@ -293,7 +293,10 @@ python3 paper/latex/verification/verify.py
 
 The verifier rejects stale canonical sources, changed generated files,
 unknown citations, unmatched footnotes, broken local links, and LaTeX
-errors. See [paper/README.md](paper/README.md) for the full workflow.
+errors. The inspection PDF is `paper/latex/as-one-paper.pdf`. See
+[paper/README.md](paper/README.md), [paper/reproducibility.md](paper/reproducibility.md),
+and [paper/verification-report.md](paper/verification-report.md) for the
+workflow, data availability, and verification evidence.
 
 ## Data, Licensing, and Secrets
 
