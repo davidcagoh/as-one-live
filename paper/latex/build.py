@@ -174,6 +174,11 @@ def verify_citations(markdown: str) -> set[str]:
 def normalize_references() -> None:
     path = BUILD / "body.tex"
     text = path.read_text(encoding="utf-8")
+    text = text.replace(
+        r"\begin{CSLReferences}{1}{1}",
+        "\\clearpage\n\\section*{References}\n\\begin{CSLReferences}{1}{1}",
+        1,
+    )
     text = re.sub(
         r"\\bibitem\[\\citeproctext\]\{([^}]+)\}",
         lambda match: (

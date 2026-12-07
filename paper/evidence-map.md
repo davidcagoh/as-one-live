@@ -56,6 +56,9 @@ means `git show 215d9c903d8af0a8ae77506b19c4285440a5f864:<path>`.
 | `A35` | `experiments/cazalets-2025/analysis/trajectory-shape-qualification/report.md` | `2357b4de247d56c5108f495c82e682e5df53dcb59232ba1497aa1befba501c47` |
 | `A36` | `experiments/cazalets-2025/analysis/reduction-timing-qualification/report.md` | `a51eee8a6e4e4d2193514bca3ab24b0d6524f44f605b662ed2d6b7959529a535` |
 | `A37` | `experiments/cazalets-2025/analysis/length-conditional-qualification/report.md` | `b63772b311f6c0d52dcff1692135ae5ff302bbcdec7ffcc68ec1c18302e0c377` |
+| `A38` | `paper/manuscript/assets/fig1-fixed-start-convergence.png` | `fe26aa42736232e54e3730353c054e19a05cc53252f69c778c7978562fe3473e` |
+| `A39` | `paper/manuscript/assets/fig2-path-efficiency-explainer.png` | `35b7e0015a59fca31d188a883e5ea7486e22607f622f0441d52b2b977d5f8cf3` |
+| `A40` | `paper/manuscript/assets/fig3-path-efficiency-populations.png` | `ac203831a05d4cc49a2023b55cd2581dee88df2fad5f98c27a2f8c3ecef7e408` |
 
 The eight analysis reports read for this task are `A07`, `A10`, `A14`, `A15`,
 `A31`, `A32`, `A33`, and `A34`. Reports `A35`-`A37` are metric-qualification
@@ -130,9 +133,9 @@ the accepted DAG, not that every upstream calculation has a committed generator.
 | `question:jepa-prh` | open-gap | `A01` Open questions; `A02` C4 | No JEPA player, pilot, or PRH test in repository | Future-work question; citations do not supply evidence |
 | `question:wup` | open-gap | `A30`; repository search | Eight model populations; no `human-human`; no path-efficiency report | Do not claim Wu-Palmer robustness; drop from outline |
 | `question:free-association` | open-gap | `A02` C2; repository search | No output artifact | Do not claim free-association robustness |
-| `artifact:fig1` | planned | C1 anchors `A04`, `A08`, `A11`; `A01` Results C1 | 83 nonidentical starts; misses censored at round 16 | No generated asset |
-| `artifact:fig2` | planned | `A03`; `A20`; `A21`-`A26`; `A01` Results C2 | Choose one real GLM fixed-start game and one human game without altering estimand | No generated asset |
-| `artifact:fig3` | planned | `A21`-`A29`; coverage CSVs | Ten descriptions: eight model arms, human-human, GLM self; OOV varies by embedding | No committed aggregate or generated asset; `G3` |
+| `artifact:fig1` | verified | C1 anchors `A04`, `A08`, `A11`; `A01` Results C1; `A38` | 83 nonidentical starts; misses censored at round 16 | Canonical script reproduces `A38` byte-for-byte |
+| `artifact:fig2` | verified | `A03`; `A20`; `A21`-`A26`; `A01` Results C2; `A39` | One real GLM fixed-start game and one human game; path efficiencies 1.00 and 0.21 | Canonical script reproduces `A39` byte-for-byte |
+| `artifact:fig3` | exploratory | `A27`-`A29`; coverage CSVs; `A40` | Ten populations: eight model arms, human-human, GLM self; unequal OOV coverage | Canonical script reproduces `A40`; descriptive only |
 
 ## Quantitative claim register
 
@@ -262,10 +265,10 @@ shasum -a 256 \
 |---|---|---|
 | `G1` | `A15`/`A16`: no committed generator for exact C2 qualification, pairing, bootstrap, unpaired sensitivity, or independent recalc | Preserve frozen decision values; do not present repository-alone reproduction until a generator and outputs are committed |
 | `G2` | C2 recalc exists only in `paper/claim-dag.md`; recalculated borderline intervals differ from frozen values | Audit only; canonical paper numbers remain the rounded decision-record values |
-| `G3` | Figure 3 has raw trajectories but no committed analysis, exact eight-run command, or materialized figure | Exploratory descriptive display only; do not report a confirmatory ordering |
+| `G3` | Figure 3 has a committed generator and materialized asset, with unequal population denominators | Exploratory descriptive display only; do not report a confirmatory ordering |
 | `G4` | Wu-Palmer has no human-human population and no path-efficiency report | Drop the outline's Wu-Palmer robustness sentence unless new evidence is added |
 | `G5` | No free-association path-efficiency artifact | Drop the outline's free-association robustness sentence |
-| `G6` | Figures 1-3 have no materialized assets | Treat all figure references as planning targets |
+| `G6` | Figure assets formerly had no materialized files | Resolved by `A38`-`A40`; all three canonical scripts reproduced their assets byte-for-byte |
 | `G7` | Human fixed-start report gives `5.07 among wins`, not a cap-censored match-time mean | Fixed-start C1 supports match rate; capped-round timing comparison uses free choice |
 | `G8` | No independent held-out confirmatory behavioral panel exists for C1 | Keep C1 exploratory; no general LLM-superiority claim |
 
@@ -288,4 +291,7 @@ shasum -a 256 \
   prose appears in `Q01`-`Q30`.
 - SHA-256 values in `A01`-`A30` were checked against the reviewed worktree and
   match the hashes recorded in `paper/claim-dag.md` where those hashes exist.
-- No manuscript, figure asset, LaTeX source, or other paper section was changed.
+- Figure assets `A38`-`A40` were regenerated from their canonical scripts and
+  matched byte-for-byte.
+- The final manuscript was checked against the current claim ledger, citation
+  role map, figure contracts, and LaTeX verifier.

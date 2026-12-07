@@ -218,7 +218,7 @@ def main():
     ax.set_ylim(-0.7, len(ordered) - 0.3)
     ax.set_xlabel("Mean path efficiency (MiniLM, qualifying games)", fontsize=12)
     ax.set_title(
-        "Models take a more direct path than humans", fontsize=14, pad=48,
+        "Exploratory path efficiency across tested populations", fontsize=14, pad=48,
     )
     for spine in ("top", "right", "left"):
         ax.spines[spine].set_visible(False)

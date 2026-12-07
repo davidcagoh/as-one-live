@@ -25,10 +25,11 @@ wins. $p_{\mathrm{match}}$ is the probability of a valid match by round
 
 ## Human baseline and initializations
 
-Human evaluation uses the public English human-human games from
-Cazalets et al. [@cazalets2025human] [@finebouche2025word]. The baseline
-contains 87 games, including 78 wins and 9 in-progress records. Humans
-chose first words freely before playing simultaneously.
+Human evaluation uses the public English human-human games from the Word
+Synchronization Challenge [@cazalets2025human]. The source repository is
+@finebouche2025word. The baseline contains 87 games, including 78 wins and 9
+in-progress records. Humans chose first words freely before playing
+simultaneously.
 
 Fixed start freezes each observed human pair and supplies it as round 1.
 Four identical normalized starts are removed, leaving 83 nonidentical

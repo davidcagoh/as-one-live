@@ -6,7 +6,7 @@ dictionary compliance.
 
 Final linter result:
 
-- 4,995 whitespace-separated words;
+- 4,950 whitespace-separated words;
 - 0 hard findings;
 - 24 advisory findings;
 - 23 passive-voice candidates;

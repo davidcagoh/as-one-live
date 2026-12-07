@@ -61,8 +61,8 @@ remain outside its scope. The confirmatory contrast also
 conditions on games that matched with at least four total rounds and pairs GLM
 and human games by canonical starting pair.
 
-The closest prior comparison is Cazalets et al. [@cazalets2025human], who
-compare human-human and human-GPT-4o synchronization and find similar task
+The closest prior comparison is @cazalets2025human, who compare human-human and
+human-GPT-4o synchronization and find similar task
 success but slower successful convergence with the model. Their study
 establishes direct human-model comparison and motivates fixing human opening
 pairs for replication. Here we add a paired, whole-trajectory score and

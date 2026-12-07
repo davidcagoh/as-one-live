@@ -1,74 +1,70 @@
 # Related Work
 
 Human--model comparisons increasingly use psychological tasks to ask whether
-language models reproduce human behavior. Binz and Schulz
-[@binz2024cognitive] fitted model outputs to cognitive-experiment data and
-found that a learned adaptation could compete with task-specific accounts.
-Mahowald et al. [@mahowald2024dissociating] distinguish formal linguistic
-competence from functional competence, leaving world knowledge open when
-performance is fluent. In a large word-association test,
-Zhang et al. [@zhang2026turing] found that judges identified AI associations
+language models reproduce human behavior. @binz2024cognitive fitted model
+outputs to cognitive-experiment data and found that a learned adaptation could
+compete with task-specific accounts. @mahowald2024dissociating distinguish
+formal linguistic competence from functional competence, leaving world
+knowledge open when performance is fluent. In a large word-association test,
+@zhang2026turing found that judges identified AI associations
 near chance. These studies establish fitted behavior and single-response
 human-likeness as useful comparisons. Their unit is the individual response.
 Repeated interdependent choice remains outside their scope. This paper supplies
 that dyadic behavioral unit for a fixed-start lexical game.
 
 Word-association research supplies the vocabulary and structure over which such
-interaction can occur. De Deyne et al. [@dedeyne2019swow] established
-large-scale human association norms, and Xiao et al. [@xiao2025mental] found
-that LLM lexicons reproduce semantic relatedness while compressing association
-entropy and failing to capture all human demographic variation. Cazalets and Dambre
-[@cazalets2025benchmark] then turned association into the cooperative Word
-Synchronization Challenge, in which players win only by emitting the same new
-word in a round. The closest comparator is Cazalets et al.
-[@cazalets2025human], who compare human--human and human--GPT-4o play and find
-similar success but slower successful convergence with the model. Partnered
-humans also choose words less similar to the partner's previous word, and partner
-labeling does not change these measures. Their study establishes direct
-human--LLM synchronization comparison. Its timing describes successful
+interaction can occur. @dedeyne2019swow established large-scale human
+association norms, and @xiao2025mental found that LLM lexicons reproduce
+semantic relatedness while compressing association entropy and failing to
+capture all human demographic variation. @cazalets2025benchmark then turned
+association into the cooperative Word Synchronization Challenge, in which
+players win only by emitting the same new word in a round. The closest
+comparator is @cazalets2025human, who compare human--human and human--GPT-4o
+play and find similar success but slower successful convergence with the model.
+Partnered humans also choose words less similar to the partner's previous word,
+and partner labeling does not change these measures. Their study establishes
+direct human--LLM synchronization comparison. Its timing describes successful
 convergence. Directness across the whole trajectory remains a separate
-question. We add a preregistered, fixed-start path score and paired
-comparison, with the historical baseline treated as a comparator from a
-different interface.
+question. We add a preregistered, fixed-start path score and paired comparison,
+with the historical baseline treated as a comparator from a different
+interface.
 
 Coordination research helps explain why this interaction cannot be reduced to
-individual lexical knowledge. Selten and Warglien [@selten2007emergence] showed
-that repeated interaction supports common codes whose emergence depends on the
-available repertoire and the roles of the players. Kumar et al.
-[@kumar2021connector] found that association models predict behavior in a
-cooperative clue-and-guess game, where speakers adjust later clues in response
-to earlier failures. Aharon et al. [@aharon2026tacit] found that many LLMs can
-match or exceed human focal-point coordination under hidden simultaneous
-choice, although performance depends on the type of salience required. In a referential task,
-Wang et al. [@wang2026aligned] found near-ceiling lexical overlap for model
-dyads, but real and pseudo-dyads were statistically indistinguishable and
-human pairs showed more partner-specific reuse. Together, these results imply
-that shared salience, task vocabulary, interaction rules, and pretrained priors
-can all create agreement. This paper addresses directness across a
-common fixed-start sequence in a simultaneous association-only game. Because
-self-play shares prompt and model, correlated output remains a live
-alternative explanation for a direct-looking path.
+individual lexical knowledge. @selten2007emergence showed that repeated
+interaction supports common codes whose emergence depends on the available
+repertoire and the roles of the players. @kumar2021connector found that
+association models predict behavior in a cooperative clue-and-guess game, where
+speakers adjust later clues in response to earlier failures.
+@aharon2026tacit found that many LLMs can match or exceed human focal-point
+coordination under hidden simultaneous choice, although performance depends on
+the type of salience required. In a referential task, @wang2026aligned found
+near-ceiling lexical overlap for model dyads, but real and pseudo-dyads were
+statistically indistinguishable and human pairs showed more partner-specific
+reuse. Together, these results imply that shared salience, task vocabulary,
+interaction rules, and pretrained priors can all create agreement. This paper
+addresses directness across a common fixed-start sequence in a simultaneous
+association-only game. Because self-play shares prompt and model, correlated
+output remains a live alternative explanation for a direct-looking path.
 
 Behavioral word-choice measures are distinct from representation probes.
-LeCun [@lecun2022path] proposed joint-embedding predictive architectures as
-world models that predict target representations in latent space. Grand et al. [@grand2022semantic] showed that semantic projection
-over word embeddings recovers rich human feature judgments, while Assran et al.
-[@assran2023ijepa] showed that I-JEPA learns useful image representations by
-predicting target-block representations. Gurnee and Tegmark
-[@gurnee2024space] recovered space and time information from model activations,
+@lecun2022path proposed joint-embedding predictive architectures as world models
+that predict target representations in latent space. @grand2022semantic showed
+that semantic projection over word embeddings recovers rich human feature
+judgments, while @assran2023ijepa showed that I-JEPA learns useful image
+representations by predicting target-block representations.
+@gurnee2024space recovered space and time information from model activations,
 but explicitly noted that decodability does not establish that the model uses
 that information. These approaches measure geometry, learned representations,
-or accessible internal information. Dyadic word choice remains outside their scope.
-Under the Platonic Representation Hypothesis (PRH), Huh et al.
-[@huh2024platonic] hypothesize increasing representational alignment across
+or accessible internal information. Dyadic word choice remains outside their
+scope. Under the Platonic Representation Hypothesis (PRH),
+@huh2024platonic hypothesize increasing representational alignment across
 models and modalities toward a shared statistical model of reality. They report
-similar representations with acknowledged differences and contested
-alignment metrics. JEPA has since been adapted to language training as an
-early preprint [@huang2025llm-jepa], while a reviewed JEPA experiment playing
-this game and linking representational alignment to its trajectory score
-remains absent. We therefore measure emitted words projected into external
-embeddings, leaving internal traversal, a JEPA player, and PRH alignment
-outside this study.
+similar representations with acknowledged differences and contested alignment
+metrics. JEPA has since been adapted to language training as an early preprint
+[@huang2025llm-jepa], while a reviewed JEPA experiment playing this game and
+linking representational alignment to its trajectory score remains absent. We
+therefore measure emitted words projected into external embeddings, leaving
+internal traversal, a JEPA player, and PRH alignment outside this study.
 
 Across these literatures, the separate lines establish human--model imitation,
 model lexicon alignment, interactive synchronization, coordination mechanisms,

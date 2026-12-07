@@ -126,54 +126,69 @@ def cumulative(totals, denom):
     return [sum(1 for t in totals if t <= r) / denom for r in ROUNDS]
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=None)
-    args = parser.parse_args()
-    out = args.out or Path(__file__).resolve().with_name(
-        "act1-cumulative-convergence.png"
-    )
-
-    ids83, pairs = load_83_ids()
-
+def load_series(ids83, pairs):
     sol_totals, sol_n = model_totals(SOL_CSV, ids83, total_is_played=True)
     ds_totals, ds_n = model_totals(DEEPSEEK_CSV, ids83, total_is_played=True)
     glm_totals, glm_n = model_totals(GLM_CSV, ids83, total_is_played=False)
     sd_totals, sd_n = model_totals(SOL_DEEPSEEK_CSV, ids83, total_is_played=True)
     dso_totals, dso_n = model_totals(DEEPSEEK_SOL_CSV, ids83, total_is_played=True)
-
     human_totals = [p["roundCount"] for p in pairs if p["matched"]]
     human_n = len(pairs)
 
-    curves = {
-        "Sol self-play": (cumulative(sol_totals, sol_n), COLOURS["sol"], "-", 2.0),
+    return {
+        "Sol self-play": (
+            sol_totals,
+            sol_n,
+            COLOURS["sol"],
+            "-",
+            2.0,
+        ),
         "DeepSeek self-play": (
-            cumulative(ds_totals, ds_n),
+            ds_totals,
+            ds_n,
             COLOURS["deepseek"],
             "-",
             2.0,
         ),
         "GLM-5.3 self-play": (
-            cumulative(glm_totals, glm_n),
+            glm_totals,
+            glm_n,
             COLOURS["glm"],
             "-",
             2.0,
         ),
         "Sol/DeepSeek cross-play": (
-            cumulative(sd_totals, sd_n),
+            sd_totals,
+            sd_n,
             COLOURS["sol_deepseek"],
             "--",
             2.0,
         ),
         "DeepSeek/Sol cross-play": (
-            cumulative(dso_totals, dso_n),
+            dso_totals,
+            dso_n,
             COLOURS["deepseek_sol"],
             ":",
             2.0,
         ),
-        "Human": (cumulative(human_totals, human_n), COLOURS["human"], "-", 2.5),
+        "Human": (
+            human_totals,
+            human_n,
+            COLOURS["human"],
+            "-",
+            2.5,
+        ),
     }
 
+
+def build_curves(series):
+    return {
+        label: (cumulative(totals, denom), colour, style, width)
+        for label, (totals, denom, colour, style, width) in series.items()
+    }
+
+
+def print_checkpoints(curves, series):
     # Checkpoints printed for verification.
     sol_c = curves["Sol self-play"][0]
     ds_c = curves["DeepSeek self-play"][0]
@@ -181,6 +196,12 @@ def main():
     sd_c = curves["Sol/DeepSeek cross-play"][0]
     dso_c = curves["DeepSeek/Sol cross-play"][0]
     hum_c = curves["Human"][0]
+    sol_totals, sol_n = series["Sol self-play"][:2]
+    ds_totals, ds_n = series["DeepSeek self-play"][:2]
+    glm_totals, glm_n = series["GLM-5.3 self-play"][:2]
+    sd_totals, sd_n = series["Sol/DeepSeek cross-play"][:2]
+    dso_totals, dso_n = series["DeepSeek/Sol cross-play"][:2]
+    human_totals, human_n = series["Human"][:2]
     print(f"Sol: n={sol_n} matched={len(sol_totals)} "
           f"round2={sol_c[1]:.3f} round5={sol_c[4]:.3f}")
     print(f"DeepSeek: n={ds_n} matched={len(ds_totals)} "
@@ -194,6 +215,8 @@ def main():
     print(f"Human: n={human_n} matched within 16="
           f"{sum(1 for t in human_totals if t <= 16)} round16={hum_c[15]:.3f}")
 
+
+def draw_curves(curves, out):
     fig, ax = plt.subplots(figsize=(14, 6.8))
     for label, (curve, colour, style, width) in curves.items():
         ax.plot(
@@ -231,7 +254,7 @@ def main():
         )
 
     ax.annotate(
-        "All three models reach 100%",
+        "All three self-play panels reach 100%",
         xy=(5.0, 1.0),
         xytext=(8.0, 0.78),
         fontsize=11,
@@ -249,7 +272,9 @@ def main():
 
     ax.set_xlabel("Total rounds (round 1 = starting pair; cap 16)", fontsize=12)
     ax.set_ylabel("Fraction of games matched by that round", fontsize=12)
-    ax.set_title("Models converge faster and more reliably than humans", fontsize=14)
+    ax.set_title(
+        "Tested model panels match more often than historical humans", fontsize=14
+    )
     ax.set_xticks(ROUNDS)
     ax.yaxis.set_major_formatter(PercentFormatter(1.0))
     ax.grid(axis="y", alpha=0.3)
@@ -259,6 +284,20 @@ def main():
     fig.tight_layout()
     fig.savefig(out, dpi=100)
     print(f"Wrote {out}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=None)
+    args = parser.parse_args()
+    out = args.out or Path(__file__).resolve().with_name(
+        "act1-cumulative-convergence.png"
+    )
+    ids83, pairs = load_83_ids()
+    series = load_series(ids83, pairs)
+    curves = build_curves(series)
+    print_checkpoints(curves, series)
+    draw_curves(curves, out)
 
 
 if __name__ == "__main__":
