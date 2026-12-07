@@ -210,16 +210,23 @@ Detailed records:
 - [Cross-model decision and dry stop](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/cross-model-dry-decision.md)
 - [Cross-model full exploratory results](experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
 - [GLM-5.3 full panel](experiments/cazalets-2025/model-replications/glm-5.3-panel/README.md)
+- [GLM path-efficiency confirmatory report](experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md)
 
 ## Claims Ladder
 
 - **Supported within this artifact:** the harness executes valid,
-  fully traced games and self-play reproduces rapid convergence.
+  fully traced games and self-play reproduces rapid convergence. The
+  preregistered GLM-5.3 fixed-start comparison also supports higher
+  path efficiency than the human baseline under its frozen
+  two-of-three-embedding rule.
 - **Exploratory:** mixed-model dyads converge more slowly than
-  identical-model dyads while retaining nearly all matches.
+  identical-model dyads while retaining nearly all matches; other
+  dyads, initializations, and trajectory-shape measures remain
+  exploratory.
 - **Not established:** LLMs are generally better than humans, one model
-  is universally better, semantic-distance trajectories have a stable
-  human/model signature, or seat has a population-level advantage.
+  is universally better, path efficiency generalizes to every model or
+  initialization, there is one universal trajectory signature, or seat
+  has a population-level advantage.
 
 The authoritative claim status and promotion rules are in the
 [research claim register](docs/research-claims.md).
@@ -290,8 +297,9 @@ result completeness, mixed-player configuration, and stage gates.
   samples, initialization regimes, and provider controls.
 - Provider sampling defaults and reasoning controls differ by model and
   are frozen in each configuration.
-- Semantic trajectory metrics remain exploratory; earlier metric and
-  promotion rules did not pass all qualification gates.
+- Path-efficiency support is limited to GLM-5.3 fixed-start self-play
+  and the frozen qualifying-game rule. Other trajectory metrics remain
+  exploratory.
 
 ## Citation
 

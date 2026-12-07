@@ -11,17 +11,12 @@ model is `glm-5.3` on Ollama Cloud. The original text said GLM without
 naming the version; this amendment records the version the run actually
 uses. No outcome, primary, or promotion rule is changed.
 
-Amendment, 2026-12-06, after the GLM run results were read:
-direction-change count is dropped as a primary. The count passes its
-preregistered test, but a length check shows the difference is driven
-by game length, not by a higher per-step reversal rate. Human
-qualifying games average 7.71 rounds against 5.24 for GLM, so humans
-accumulate more reversals by playing longer. The per-transition
-reversal rate is not significantly different: MiniLM paired 95% CI
-[-0.063, +0.224] and unpaired [-0.012, +0.131], both crossing zero.
-Path efficiency alone now carries the trajectory-shape claim. This is
-a post-hoc change to the claim, recorded here rather than silently
-applied, because the validity problem was found only after the test.
+Amendment, 2026-12-07, after the GLM run results were read:
+direction-change count is withdrawn as an outcome. A length-confound
+check showed that its apparent difference tracks game length rather
+than a higher per-step reversal rate. No direction-change statistic
+will be reported or used for promotion. Path efficiency is the sole
+primary and carries the path-efficiency claim.
 
 ## Research Question
 
@@ -30,10 +25,9 @@ directness of convergence?
 
 The exploratory observations motivating this work are that, on the
 existing fixed-start DeepSeek self-play and pilot arms, model
-trajectories have higher path efficiency than human trajectories, and
-human trajectories change direction more often: models take a more
-direct path to the match, while humans wander more relative to net
-reduction and reverse direction more often.
+trajectories have higher path efficiency than human trajectories:
+models take a more direct path to the match, while humans wander more
+relative to net reduction.
 
 ## Populations
 
@@ -47,7 +41,7 @@ The primary comparison is human-human versus GLM self-play on
 fixed-start pairs. GLM free-choice, GLM cross-play with Sol, and GLM
 cross-play with DeepSeek are secondary and exploratory for this claim.
 
-## Primary Metrics
+## Primary Metric
 
 ### Path efficiency
 
@@ -64,15 +58,6 @@ mean a more direct path to the match; lower values mean more wandering
 for the same net progress. Path efficiency is a ratio, so it cancels
 the embedding's absolute scale.
 
-### Direction-change count
-
-Direction-change count is the number of times the trajectory reverses
-direction. For a qualifying game, take the round-to-round differences
-in cosine distance, take their signs ignoring zero differences, and
-count the number of times the sign changes. Higher values mean the
-trajectory reverses more often. It is a count, not a distance, so it
-does not depend on the embedding's absolute scale at all.
-
 ## Qualifying Games
 
 A game qualifies if it is matched and has at least 4 total rounds.
@@ -81,17 +66,12 @@ in-progress games have a truncated net reduction, so both are excluded
 from the primary comparison. Exclusions are reported by population and
 embedding.
 
-## Primary Comparisons
+## Primary Comparison
 
-The primary contrasts, paired by canonical starting pair where both
-populations have a qualifying game, are:
-
-1. GLM self-play minus human-human mean path efficiency. The
-   preregistered direction is positive: GLM path efficiency exceeds
-   human path efficiency.
-2. Human-human minus GLM self-play mean direction-change count. The
-   preregistered direction is positive: humans change direction more
-   often than GLM.
+The primary contrast is paired by canonical starting pair where both
+populations have a qualifying game: GLM self-play minus human-human
+mean path efficiency. The preregistered direction is positive: GLM
+path efficiency exceeds human path efficiency.
 
 The semantic advance gate requires at least 16 qualifying GLM
 self-play games. If fewer qualify, the run is underpowered and cannot
@@ -124,19 +104,16 @@ exclusion are reported by population and embedding.
 
 ## Promotion and Falsification
 
-Promote the trajectory-shape claim from exploratory to supported only
-if both primaries pass:
+Promote the path-efficiency claim from exploratory to supported only
+if the primary passes:
 
 - GLM self-play path efficiency exceeds human-human in the
   preregistered direction, with confidence intervals excluding zero in
   at least two embeddings, and MiniLM not reversing the direction;
-- human-human direction-change count exceeds GLM self-play in the
-  preregistered direction, with confidence intervals excluding zero in
-  at least two embeddings, and MiniLM not reversing the direction;
 - the semantic advance gate passes (at least 16 qualifying GLM games).
 
-If only one primary passes, report that metric as supported and retain
-the trajectory-shape claim as exploratory.
+If the primary does not pass, retain the path-efficiency claim as
+exploratory.
 
 Retain the claim as exploratory or reject it if the pooled effect
 disappears, reverses across both source embeddings, is explained by

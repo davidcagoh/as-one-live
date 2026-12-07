@@ -90,6 +90,7 @@ Implemented and evaluated:
 - Human versus free-choice model comparison with capped timing
 - Exploratory MiniLM semantic trajectories
 - Cross-embedding semantic dyad analysis
+- Preregistered GLM-5.3 path-efficiency confirmatory comparison
 - Staged DeepSeek mirror/bridge pilot
 
 Not yet operationalized:
@@ -100,10 +101,10 @@ Not yet operationalized:
 - A unified compute-cost metric across token and non-token players
 
 Claim status and promotion rules are recorded in
-[Research Claim Register](research-claims.md). The semantic-style
-observation is exploratory until the source embeddings, 16-round
-censoring, match-length controls, human-GPT-4o replication, and
-mirror/bridge pilot pass the registered gate.
+[Research Claim Register](research-claims.md). Path efficiency is
+supported narrowly for GLM-5.3 fixed-start self-play versus the
+historical human baseline. Other dyads, initializations, and
+trajectory-shape measures remain exploratory.
 
 The frozen comparison design, exclusions, statistical procedure, and
 pilot budget are in
@@ -141,8 +142,16 @@ panel cost `$4.006513`; one Sol/GLM protocol stop is preserved. This
 reproduces the slower-mixed-dyad direction in a third model family
 without promoting the claim out of exploratory status.
 
-These results remain exploratory because the behavioral analyses were
-not preregistered and the free-choice panel was run after prior model
-observations. They motivate held-out confirmatory work; they do not
-establish general model superiority or interchangeability with human
-players.
+The preregistered GLM path-efficiency comparison found higher model
+path efficiency in GloVe (`+0.135`, 95% CI `[+0.010, +0.247]`) and
+MiniLM (`+0.198`, `[+0.017, +0.359]`). Word2Vec was directionally
+positive (`+0.150`) but crossed zero (`[-0.010, +0.318]`). The
+qualifying-game gate passed in all three embeddings, so path efficiency
+is supported under the frozen rule. See the
+[confirmatory report](../experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md).
+
+The C1 panel results remain exploratory because those behavioral
+analyses were not preregistered and the free-choice panel was run after
+prior model observations. The supported path-efficiency result does
+not establish general model superiority, a broader trajectory
+signature, or interchangeability with human players.
