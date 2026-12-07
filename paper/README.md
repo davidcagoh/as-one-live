@@ -40,7 +40,9 @@ keys, missing PDF output, and LaTeX errors. The resulting PDF is
 The inspection artifact is `latex/as-one-paper.pdf`. Reproduction details,
 environment versions, data provenance, exclusions, and licensing are in
 [reproducibility.md](reproducibility.md). Verification evidence is in
-[verification-report.md](verification-report.md).
+[verification-report.md](verification-report.md). The four review perspectives
+and consolidated dispositions are in
+[review-disposition.md](review-disposition.md).
 
 ## Layout
 
