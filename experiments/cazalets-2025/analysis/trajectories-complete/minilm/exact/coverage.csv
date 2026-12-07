@@ -1,0 +1,9 @@
+population,games,games_complete,games_excluded_oov,round_pairs,round_pairs_complete,coverage_rate
+deepseek-deepseek,87,87,0,230,230,1.0
+deepseek-glm,261,261,0,1090,1090,1.0
+deepseek-sol,96,96,0,427,427,1.0
+glm-deepseek,261,261,0,1117,1117,1.0
+glm-sol,261,261,0,1010,1010,1.0
+sol-deepseek,96,96,0,437,437,1.0
+sol-glm,261,261,0,935,935,1.0
+sol-sol,261,261,0,594,594,1.0

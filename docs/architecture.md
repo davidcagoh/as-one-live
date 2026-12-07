@@ -12,6 +12,8 @@ as_one/
   analysis/
     stage_gate.py     Deterministic staged-run gates
     glm_panel.py      GLM-5.3 panel outcomes, first words, and spend
+    wordnet_trajectories.py
+                      WordNet path and Wu-Palmer distance trajectories
     dyad_trajectories.py
                       Semantic trajectory and bootstrap analysis
     semantic_pilot.py

@@ -1,0 +1,82 @@
+{
+  "bootstrap_repetitions": 5000,
+  "data_only": true,
+  "embedding": "minilm",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "measure": "cosine-distance",
+  "missing_words": [],
+  "mode": "exact",
+  "per_population": {
+    "deepseek-deepseek": {
+      "games": 87,
+      "games_excluded_missing_words": 0,
+      "games_included": 87,
+      "missing_words": [],
+      "unique_words": 253
+    },
+    "deepseek-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 0,
+      "games_included": 261,
+      "missing_words": [],
+      "unique_words": 845
+    },
+    "deepseek-sol": {
+      "games": 96,
+      "games_excluded_missing_words": 0,
+      "games_included": 96,
+      "missing_words": [],
+      "unique_words": 428
+    },
+    "glm-deepseek": {
+      "games": 261,
+      "games_excluded_missing_words": 0,
+      "games_included": 261,
+      "missing_words": [],
+      "unique_words": 888
+    },
+    "glm-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 0,
+      "games_included": 261,
+      "missing_words": [],
+      "unique_words": 859
+    },
+    "sol-deepseek": {
+      "games": 96,
+      "games_excluded_missing_words": 0,
+      "games_included": 96,
+      "missing_words": [],
+      "unique_words": 410
+    },
+    "sol-glm": {
+      "games": 261,
+      "games_excluded_missing_words": 0,
+      "games_included": 261,
+      "missing_words": [],
+      "unique_words": 748
+    },
+    "sol-sol": {
+      "games": 261,
+      "games_excluded_missing_words": 0,
+      "games_included": 261,
+      "missing_words": [],
+      "unique_words": 274
+    }
+  },
+  "populations": [
+    "deepseek-deepseek",
+    "deepseek-glm",
+    "deepseek-sol",
+    "glm-deepseek",
+    "glm-sol",
+    "sol-deepseek",
+    "sol-glm",
+    "sol-sol"
+  ],
+  "round_cap": 16,
+  "schema_version": 1,
+  "seed": 20251205,
+  "unique_words": 2341
+}

@@ -13,6 +13,7 @@ dependencies = []
 analysis = [
   "gensim>=4.3,<5",
   "matplotlib>=3.10,<4",
+  "nltk>=3.9,<4",
   "numpy>=2,<3",
   "sentence-transformers>=5.2,<6",
 ]
@@ -30,6 +31,7 @@ as-one-stage-gate = "as_one.analysis.stage_gate:main"
 as-one-fixed-start = "as_one.analysis.fixed_start_correction:main"
 as-one-free-choice-comparison = "as_one.analysis.free_choice_comparison:main"
 as-one-glm-panel = "as_one.analysis.glm_panel:main"
+as-one-wordnet-trajectories = "as_one.analysis.wordnet_trajectories:main"
 
 [tool.setuptools.packages.find]
 include = ["as_one*"]

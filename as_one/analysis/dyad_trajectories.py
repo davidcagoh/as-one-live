@@ -462,6 +462,26 @@ def write_report(
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _population_manifest(
+    population_sequences: dict[str, list[dict]],
+    coverage: list[dict],
+    missing_words: list[str],
+) -> dict:
+    missing_set = set(missing_words)
+    result = {}
+    for row in coverage:
+        population = row["population"]
+        words = set(unique_words(population_sequences[population]))
+        result[population] = {
+            "games": row["games"],
+            "games_included": row["games_complete"],
+            "games_excluded_missing_words": row["games_excluded_oov"],
+            "unique_words": len(words),
+            "missing_words": sorted(missing_set & words),
+        }
+    return result
+
+
 def analyze_embedding(
     sequences: list[dict], embedding: str, mode: str,
     output_root: Path, seed: int, bootstrap_repetitions: int,
@@ -481,11 +501,20 @@ def analyze_embedding(
     metrics = []
     trajectories = []
     coverage = []
-    populations = sorted({sequence["population"] for sequence in sequences})
+    population_sequences = {
+        population: [
+            sequence for sequence in sequences
+            if sequence["population"] == population
+        ]
+        for population in sorted({
+            sequence["population"] for sequence in sequences
+        })
+    }
+    populations = list(population_sequences)
     for population in populations:
         population_metrics, population_trajectories, population_coverage = (
             analyze_population(
-                [s for s in sequences if s["population"] == population],
+                population_sequences[population],
                 vectors,
                 include_metrics=not data_only,
             )
@@ -498,6 +527,7 @@ def analyze_embedding(
     atomic_write_csv(output_dir / "coverage.csv", coverage)
     manifest = {
         "schema_version": 1,
+        "measure": "cosine-distance",
         "embedding": embedding,
         "embedding_model": model_id,
         "embedding_revision": model_revision,
@@ -509,6 +539,9 @@ def analyze_embedding(
         "unique_words": len(words),
         "missing_words": missing,
         "populations": populations,
+        "per_population": _population_manifest(
+            population_sequences, coverage, missing,
+        ),
     }
     atomic_write_json(output_dir / "manifest.json", manifest)
     if not data_only:
