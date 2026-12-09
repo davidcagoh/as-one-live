@@ -7,9 +7,7 @@ import numpy as np
 # np.trapezoid was added in NumPy 2.0; np.trapz is the 1.x name for
 # the same function (deprecated in 2.0 but still present). Prefer the
 # modern name and fall back, so the analysis code runs on both.
-_trapezoid = getattr(np, "trapezoid", None)
-if _trapezoid is None:
-    _trapezoid = np.trapz
+_trapezoid = getattr(np, "trapezoid", None) or getattr(np, "trapz", None)
 
 
 def normalize_rows(values: np.ndarray) -> np.ndarray:
