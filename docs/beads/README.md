@@ -1,6 +1,6 @@
 # Public Beads Snapshot
 
-Snapshot date: **2026-12-08**
+Snapshot date: **2026-12-09**
 
 The canonical working tracker is the embedded Beads/Dolt database in the
 maintainer's local checkout. This directory publishes a sanitized,
@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 132 issues: 92 closed, 2 in progress, 38 open
+- 133 issues: 93 closed, 2 in progress, 38 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -59,6 +59,10 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
   MiniLM qualifying path efficiency is 0.644 [0.608, 0.679] for
   Sol/DeepSeek and 0.636 [0.601, 0.672] for DeepSeek/Sol. WordNet
   trajectories remain unchanged and retain 851 games per measure.
+- The figure pipeline has been rebuilt and verified: corrected
+  cumulative round accounting, a three-embedding path-efficiency dot
+  plot, and the 27-row paired comparison table. All supplied
+  checkpoint tables reproduce.
 - Path efficiency is the sole preregistered trajectory-shape primary
   and is narrowly supported for GLM-5.3 fixed-start self-play against
   the human baseline.
