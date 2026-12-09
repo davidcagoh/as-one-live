@@ -1,6 +1,6 @@
 # Public Beads Snapshot
 
-Snapshot date: **2026-12-07**
+Snapshot date: **2026-12-08**
 
 The canonical working tracker is the embedded Beads/Dolt database in the
 maintainer's local checkout. This directory publishes a sanitized,
@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 130 issues: 90 closed, 2 in progress, 38 open
+- 131 issues: 91 closed, 2 in progress, 38 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -30,7 +30,10 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
 
 - Corrected fixed-start Sol self-play: 249/249 matches, mean 2.28
   total rounds after excluding identical starts.
-- Corrected fixed-start mixed pairings: 4.66 and 4.41 total rounds.
+- Corrected fixed-start mixed pairings now cover all 83 nonidentical
+  starts: 4.49 total rounds with Sol in seat A and 4.40 with
+  DeepSeek in seat A. The mixed-minus-Sol-self effect is 2.16 rounds
+  [1.81, 2.52], slower on 72 starts, equal on 10, and faster on one.
 - Human free choice matched within 16 rounds in 65/87 games (74.7%).
 - Free-choice model arms matched at or above 99.2%, with means from
   1.79 to 4.39 total rounds.
