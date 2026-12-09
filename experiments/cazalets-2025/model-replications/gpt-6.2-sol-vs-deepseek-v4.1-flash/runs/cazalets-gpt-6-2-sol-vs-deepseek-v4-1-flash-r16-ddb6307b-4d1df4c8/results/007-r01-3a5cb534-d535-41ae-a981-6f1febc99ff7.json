@@ -1,0 +1,472 @@
+{
+  "board_markdown": "# Live As One game: tree vs blue\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: tree\n- Player B opens with: blue\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | tree | blue | starting pair |\n| 2 | spruce | sky | no |\n| 3 | evergreen | needle | no |\n| 4 | pine | pine | MATCH, game over in 4 rounds |\n\n## Result\n\nMatched on \"pine\" in round 4 (3 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "spruce",
+      "estimated_cost_usd": 0.000292,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1059.282,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "spruce"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sky",
+      "estimated_cost_usd": 3.75e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 705.89,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 117,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sky"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Evergreen",
+      "estimated_cost_usd": 0.0003,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 923.113,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "evergreen"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "needle",
+      "estimated_cost_usd": 3.99e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 688.181,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "needle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "pine",
+      "estimated_cost_usd": 0.000298,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1091.093,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "pine"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "Pine",
+      "estimated_cost_usd": 4.11e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 439.378,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 125,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "pine"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "player_b": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "none",
+        "temperature": 1.0
+      },
+      "model": "deepseek-v4.1-flash",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.006,
+        "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
+      },
+      "provider": "ollama"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/players-gpt-deepseek.json",
+      "sha256": "635b748b33914c68f998865f4912fda83aa521198d0e976c8a07cd6f8b7e5c29"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-09T04:08:09.233108+00:00",
+  "decision_compute": {
+    "attempts": 6,
+    "errors": 0,
+    "estimated_cost_usd": 0.0010084999999999998,
+    "latency_ms_mean": 817.8228333333334,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 22,
+      "prompt_tokens": 738,
+      "total_tokens": 760
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "spruce",
+        "word": "spruce"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 126
+      },
+      "cost": {
+        "amount": 0.000292,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1059.282,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sky",
+        "word": "sky"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 117,
+        "total_tokens": 119
+      },
+      "cost": {
+        "amount": 3.75e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 705.89,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Evergreen",
+        "word": "evergreen"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 130
+      },
+      "cost": {
+        "amount": 0.0003,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 923.113,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "needle",
+        "word": "needle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 124
+      },
+      "cost": {
+        "amount": 3.99e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 688.181,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "pine",
+        "word": "pine"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 133
+      },
+      "cost": {
+        "amount": 0.000298,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1091.093,
+      "model": "gpt-6.2-sol",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Pine",
+        "word": "pine"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 125,
+        "total_tokens": 128
+      },
+      "cost": {
+        "amount": 4.11e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 439.378,
+      "model": "deepseek-v4.1-flash",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "3a5cb534-d535-41ae-a981-6f1febc99ff7",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "pine",
+  "played_rounds": 3,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "spruce",
+      "b_valid": true,
+      "b_word": "sky",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "evergreen",
+      "b_valid": true,
+      "b_word": "needle",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "pine",
+      "b_valid": true,
+      "b_word": "pine",
+      "matched": true,
+      "round": 4
+    }
+  ],
+  "run_id": "cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-ddb6307b-4d1df4c8",
+  "schema_version": 2,
+  "selection_rank": 7,
+  "source_round_count": 5,
+  "source_status": "won",
+  "starting_pair": [
+    "tree",
+    "blue"
+  ],
+  "starting_pair_original": [
+    "Tree",
+    "blue"
+  ],
+  "status": "matched",
+  "total_rounds": 4,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 6,
+    "completion_tokens": 22,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0010084999999999998,
+    "latency_ms_mean": 817.8228333333334,
+    "latency_ms_p95": 1091.093,
+    "prompt_tokens": 738,
+    "reasoning_tokens": 0,
+    "total_tokens": 760,
+    "usage_present_calls": 6
+  }
+}

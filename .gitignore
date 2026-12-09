@@ -16,6 +16,8 @@ htmlcov/
 
 # Local-only workspace helpers
 Assets
+!paper/manuscript/assets/
+!paper/manuscript/assets/**
 task-graph.html
 /live-game*.md
 /human-game*.md

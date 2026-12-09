@@ -49,6 +49,20 @@ DEEPSEEK_A_RUN = (
     "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-"
     "89ba163a-49b8b52b"
 )
+TOPUP_SOL_A_RUN = (
+    ROOT / "experiments/cazalets-2025/model-replications/"
+    "gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/"
+    "cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-"
+    "ddb6307b-4d1df4c8"
+)
+TOPUP_DEEPSEEK_A_RUN = (
+    ROOT / "experiments/cazalets-2025/model-replications/"
+    "gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/"
+    "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-"
+    "ddb6307b-a94c8ecd"
+)
+SOL_A_RUNS = (SOL_A_RUN, TOPUP_SOL_A_RUN)
+DEEPSEEK_A_RUNS = (DEEPSEEK_A_RUN, TOPUP_DEEPSEEK_A_RUN)
 DEFAULT_OUTPUT = (
     ROOT / "experiments/cazalets-2025/analysis/fixed-start-corrected-83"
 )
@@ -165,16 +179,26 @@ def _load_json(path: Path) -> dict:
     return value
 
 
-def _load_arm(run_dir: Path, allowed_ids: set[str]) -> tuple[list[dict],
-                                                             list[dict]]:
+def _load_arm(
+    run_dirs: tuple[Path, ...],
+    allowed_ids: set[str],
+) -> tuple[list[dict], list[dict]]:
     all_rows = []
     rows = []
-    for path in sorted((run_dir / "results").glob("*.json")):
-        raw = _load_json(path)
-        all_rows.append(raw)
-        projected = compatible_result(raw)
-        if projected["game_id"] in allowed_ids:
-            rows.append(projected)
+    seen: set[tuple[str, int]] = set()
+    for run_dir in run_dirs:
+        for path in sorted((run_dir / "results").glob("*.json")):
+            raw = _load_json(path)
+            projected = compatible_result(raw)
+            key = (projected["game_id"], int(raw.get("repetition") or 1))
+            if key in seen:
+                raise ValueError(
+                    f"Duplicate game/repetition across run shards: {key}"
+                )
+            seen.add(key)
+            all_rows.append(raw)
+            if projected["game_id"] in allowed_ids:
+                rows.append(projected)
     return all_rows, rows
 
 
@@ -246,17 +270,33 @@ def _paired_summary(rows: list[dict], game_ids: list[str]) -> dict:
     }
 
 
+def _input_hashes() -> dict:
+    return {
+        "sol_self_manifest_sha256": sha256_file(
+            SOL_RUN / "manifest.json"
+        ),
+        "sol_a_mixed_manifest_sha256": [
+            sha256_file(run_dir / "manifest.json")
+            for run_dir in SOL_A_RUNS
+        ],
+        "deepseek_a_mixed_manifest_sha256": [
+            sha256_file(run_dir / "manifest.json")
+            for run_dir in DEEPSEEK_A_RUNS
+        ],
+    }
+
+
 def build_corrected_analysis(packet_path: Path = DEFAULT_DERIVED) -> dict:
     packet = _load_json(packet_path)
     allowed_ids = {game["gameId"] for game in packet["pairs"]}
     runs = {
-        "sol_self": SOL_RUN,
-        "sol_a_mixed": SOL_A_RUN,
-        "deepseek_a_mixed": DEEPSEEK_A_RUN,
+        "sol_self": (SOL_RUN,),
+        "sol_a_mixed": SOL_A_RUNS,
+        "deepseek_a_mixed": DEEPSEEK_A_RUNS,
     }
     loaded = {
-        name: _load_arm(run_dir, allowed_ids)
-        for name, run_dir in runs.items()
+        name: _load_arm(run_dirs, allowed_ids)
+        for name, run_dirs in runs.items()
     }
     arms = {
         name: _arm_summary(all_rows, rows)
@@ -300,17 +340,7 @@ def build_corrected_analysis(packet_path: Path = DEFAULT_DERIVED) -> dict:
         "model_calls": 0,
         "input_packet": _display_path(packet_path),
         "input_packet_sha256": sha256_file(packet_path),
-        "input_runs": {
-            "sol_self_manifest_sha256": sha256_file(
-                SOL_RUN / "manifest.json"
-            ),
-            "sol_a_mixed_manifest_sha256": sha256_file(
-                SOL_A_RUN / "manifest.json"
-            ),
-            "deepseek_a_mixed_manifest_sha256": sha256_file(
-                DEEPSEEK_A_RUN / "manifest.json"
-            ),
-        },
+        "input_runs": _input_hashes(),
         "human": {
             "nonidentical_games": len(allowed_ids),
             "won_within_16": won_within_16,
