@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-08",
+  "derived_games": 53,
+  "derived_path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/sol-deepseek-topup-53-pairs.json",
+  "derived_sha256": "ddb6307befb03274ed7ba54aaf94a71b298ffad9b164e623593eb3bcfaef6670",
+  "excluded_identical_starts": 2,
+  "pilot_manifest_path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-89ba163a-a5a28921/manifest.json",
+  "pilot_manifest_sha256": "62fe45dd4fbc426bb1ae60735250f11c6f8cfb34936abe3e785ae3d0fcc57727",
+  "pilot_ranked_prefix_games": 32,
+  "schema_version": 1,
+  "selection_rule": "Preserve the pilot manifest's SHA-256(gameId) ascending order, take positions 33-87, then exclude identical normalized starting pairs.",
+  "source_games": 87,
+  "source_path": "experiments/cazalets-2025/human-baseline/data/human-first-word-pairs.json",
+  "source_sha256": "89ba163ad9dd8400a3f4383461eca985f9fee9e8e55e4e43fb853f189eeea254",
+  "tail_games_before_exclusion": 55
+}

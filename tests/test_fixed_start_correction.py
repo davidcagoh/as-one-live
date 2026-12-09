@@ -1,3 +1,5 @@
+import hashlib
+import json
 import tempfile
 from pathlib import Path
 from unittest import TestCase
@@ -30,6 +32,48 @@ class CorrectedDatasetTests(TestCase):
         ))
         self.assertEqual(len(manifest["source_sha256"]), 64)
         self.assertEqual(len(manifest["derived_sha256"]), 64)
+
+    def test_topup_packet_completes_the_83_start_sample(self) -> None:
+        experiment = (
+            Path("experiments/cazalets-2025/model-replications")
+            / "gpt-6.2-sol-vs-deepseek-v4.1-flash"
+        )
+        topup = json.loads(
+            (experiment / "sol-deepseek-topup-53-pairs.json").read_text()
+        )
+        manifest = json.loads(
+            (
+                experiment / "sol-deepseek-topup-53-pairs.manifest.json"
+            ).read_text()
+        )
+        derived, _ = build_corrected_packet()
+        pilot = json.loads(
+            (
+                experiment
+                / "runs/cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-"
+                "89ba163a-a5a28921/manifest.json"
+            ).read_text()
+        )
+
+        topup_ids = {pair["gameId"] for pair in topup["pairs"]}
+        pilot_ids = set(pilot["ranked_game_ids"][:32])
+        nonidentical_ids = {pair["gameId"] for pair in derived["pairs"]}
+        topup_bytes = (
+            experiment / "sol-deepseek-topup-53-pairs.json"
+        ).read_bytes()
+
+        self.assertEqual(topup["n_games"], 53)
+        self.assertEqual(len(topup_ids), 53)
+        self.assertEqual(
+            hashlib.sha256(topup_bytes).hexdigest(),
+            manifest["derived_sha256"],
+        )
+        self.assertFalse(topup_ids & pilot_ids)
+        self.assertEqual(
+            topup_ids | (pilot_ids & nonidentical_ids),
+            nonidentical_ids,
+        )
+        self.assertEqual(len(nonidentical_ids), 83)
 
 
 class CorrectedArchivedAnalysisTests(TestCase):

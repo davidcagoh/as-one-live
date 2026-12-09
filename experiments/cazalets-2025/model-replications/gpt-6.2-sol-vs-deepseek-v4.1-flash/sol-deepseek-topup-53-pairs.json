@@ -1,0 +1,485 @@
+{
+  "n_games": 53,
+  "n_matched": 47,
+  "note": "Human-human games only (trueGameConfig == human_vs_human). Each player picks their own first word freely and simultaneously, so there is no frozen starting pair; a pair is the two first words of one game. Words are not restricted to nouns or single tokens. Top-up shard: SHA-ranked positions 33-87, excluding identical observed starts.",
+  "pairs": [
+    {
+      "gameId": "dba2a937-d307-42dc-abd4-77b57dd28ab3",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Family",
+      "player2_first": "Bear",
+      "roundCount": 5,
+      "status": "won"
+    },
+    {
+      "gameId": "10bc8b34-0f3c-4e3a-894a-28d3d7e20bac",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Family #",
+      "player2_first": "sea#",
+      "roundCount": 5,
+      "status": "won"
+    },
+    {
+      "gameId": "32bc3b99-cf8d-41bf-a437-b02fd982e1a7",
+      "language": "en",
+      "matched": true,
+      "player1_first": "bed",
+      "player2_first": "play",
+      "roundCount": 14,
+      "status": "won"
+    },
+    {
+      "gameId": "3fb8cca3-2d3e-4660-88be-c4f7e83755fc",
+      "language": "en",
+      "matched": true,
+      "player1_first": "dog",
+      "player2_first": "bin",
+      "roundCount": 21,
+      "status": "won"
+    },
+    {
+      "gameId": "1ea65b82-b50f-44c2-8676-b50e803fa378",
+      "language": "en",
+      "matched": true,
+      "player1_first": "big",
+      "player2_first": "cat",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "81800cbf-defb-4139-90d0-1d1c49a0822a",
+      "language": "en",
+      "matched": false,
+      "player1_first": "dog",
+      "player2_first": "car",
+      "roundCount": 2,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "3a5cb534-d535-41ae-a981-6f1febc99ff7",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Tree",
+      "player2_first": "blue",
+      "roundCount": 5,
+      "status": "won"
+    },
+    {
+      "gameId": "00f3f3d6-9b0c-44a1-a2fc-4132d83e3f9f",
+      "language": "en",
+      "matched": true,
+      "player1_first": "dog",
+      "player2_first": "Cat",
+      "roundCount": 6,
+      "status": "won"
+    },
+    {
+      "gameId": "f8b86715-87b2-4ef7-a2da-829291f3626d",
+      "language": "en",
+      "matched": true,
+      "player1_first": "flour",
+      "player2_first": "bumble",
+      "roundCount": 6,
+      "status": "won"
+    },
+    {
+      "gameId": "72320000-69ae-411e-9dc7-2454d0da4ede",
+      "language": "en",
+      "matched": true,
+      "player1_first": "one",
+      "player2_first": "apple",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "08637c26-01ec-4bdc-b3fe-f3c8465fd900",
+      "language": "en",
+      "matched": true,
+      "player1_first": "robot",
+      "player2_first": "star",
+      "roundCount": 7,
+      "status": "won"
+    },
+    {
+      "gameId": "59ea4a7f-61ca-4861-9876-a72d79182b59",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Make-up",
+      "player2_first": "Blanket",
+      "roundCount": 4,
+      "status": "won"
+    },
+    {
+      "gameId": "9e9fc04b-1679-44d1-baf3-926b31288602",
+      "language": "en",
+      "matched": true,
+      "player1_first": "hot",
+      "player2_first": "blue",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "0ed20aad-accb-482c-8eb1-f84e9b7c380c",
+      "language": "en",
+      "matched": true,
+      "player1_first": "tree",
+      "player2_first": "cat",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "5e56c5d0-f773-48c1-8abb-94b198ef2489",
+      "language": "en",
+      "matched": true,
+      "player1_first": "door",
+      "player2_first": "one",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "5bed4812-f5b2-40a6-96bb-1c505810ae35",
+      "language": "en",
+      "matched": true,
+      "player1_first": "water",
+      "player2_first": "bumble",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "87c3d560-e9ae-4f81-ad67-d142d086a9bc",
+      "language": "en",
+      "matched": true,
+      "player1_first": "dog",
+      "player2_first": "blue",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "92266ba6-f5ef-4c59-a643-af6eb30439f9",
+      "language": "en",
+      "matched": true,
+      "player1_first": "red",
+      "player2_first": "foot",
+      "roundCount": 8,
+      "status": "won"
+    },
+    {
+      "gameId": "f59d8ee5-3eaa-4a6a-95e5-6dee6784f82e",
+      "language": "en",
+      "matched": true,
+      "player1_first": "time",
+      "player2_first": "nose",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "7c1007d1-1ccc-4c91-92db-1213ab809f91",
+      "language": "en",
+      "matched": true,
+      "player1_first": "leg",
+      "player2_first": "shoes",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "df54a253-6457-4646-bb1a-7ceea640508f",
+      "language": "en",
+      "matched": false,
+      "player1_first": "Hello#",
+      "player2_first": "rain",
+      "roundCount": 1,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "1cbe65c5-27b4-4295-9f87-03eeb5d8b583",
+      "language": "en",
+      "matched": true,
+      "player1_first": "arm",
+      "player2_first": "Bumble",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "1c2e3821-63b1-4f67-995d-6b11ae60340d",
+      "language": "en",
+      "matched": true,
+      "player1_first": "fire",
+      "player2_first": "garden",
+      "roundCount": 8,
+      "status": "won"
+    },
+    {
+      "gameId": "3b1759e7-fff3-42c2-b7e5-e33dc6afe250",
+      "language": "en",
+      "matched": true,
+      "player1_first": "refresh",
+      "player2_first": "cat",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "0a32afb4-8952-45e0-8935-1a0a8974da93",
+      "language": "en",
+      "matched": true,
+      "player1_first": "bumble",
+      "player2_first": "cat",
+      "roundCount": 6,
+      "status": "won"
+    },
+    {
+      "gameId": "fed80256-ac46-49ad-87a5-30693385857a",
+      "language": "en",
+      "matched": true,
+      "player1_first": "apple",
+      "player2_first": "happy",
+      "roundCount": 21,
+      "status": "won"
+    },
+    {
+      "gameId": "44260898-b476-49bc-b78a-0a6270cda90f",
+      "language": "en",
+      "matched": true,
+      "player1_first": "hi",
+      "player2_first": "Hot",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "08cee6d5-9e92-4cc2-a219-ab83d72b446a",
+      "language": "en",
+      "matched": true,
+      "player1_first": "laptop",
+      "player2_first": "puppy",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "6f258f82-b8b4-4bf8-818b-8013c4fb38dd",
+      "language": "en",
+      "matched": true,
+      "player1_first": "people",
+      "player2_first": "free",
+      "roundCount": 25,
+      "status": "won"
+    },
+    {
+      "gameId": "31041bfd-3896-40e7-8b34-4ec0162a6ce5",
+      "language": "en",
+      "matched": true,
+      "player1_first": "toaster",
+      "player2_first": "maths",
+      "roundCount": 7,
+      "status": "won"
+    },
+    {
+      "gameId": "fdc6f6ed-f8d3-4639-b2e1-72801e8c1ac7",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Sushi",
+      "player2_first": "Magic",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "7969d90a-2b20-46be-b2bf-09e4c5f8c181",
+      "language": "en",
+      "matched": true,
+      "player1_first": "forest",
+      "player2_first": "boat",
+      "roundCount": 10,
+      "status": "won"
+    },
+    {
+      "gameId": "13358abf-ff6a-4e8b-9f17-7442f3125cfc",
+      "language": "en",
+      "matched": true,
+      "player1_first": "apple",
+      "player2_first": "dog",
+      "roundCount": 5,
+      "status": "won"
+    },
+    {
+      "gameId": "64bdca10-9682-439a-8460-ca3a5bcfe878",
+      "language": "en",
+      "matched": true,
+      "player1_first": "pen",
+      "player2_first": "bumble",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "b5c3df59-4f57-4a95-bbc8-998e04170198",
+      "language": "en",
+      "matched": true,
+      "player1_first": "chair",
+      "player2_first": "Potato",
+      "roundCount": 35,
+      "status": "won"
+    },
+    {
+      "gameId": "b8fd482b-e3c3-45f0-8188-52ee2a9599bf",
+      "language": "en",
+      "matched": false,
+      "player1_first": "Sushi",
+      "player2_first": "Movie",
+      "roundCount": 36,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "01f85cea-1d95-4352-b4da-01cc7c52c7ec",
+      "language": "en",
+      "matched": true,
+      "player1_first": "metal",
+      "player2_first": "hot",
+      "roundCount": 10,
+      "status": "won"
+    },
+    {
+      "gameId": "fe4e1337-f18d-4897-ae56-25b9c84c6081",
+      "language": "en",
+      "matched": true,
+      "player1_first": "questions",
+      "player2_first": "SHOW",
+      "roundCount": 26,
+      "status": "won"
+    },
+    {
+      "gameId": "a2215548-f30b-429a-b4e5-ae9480352275",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Cold",
+      "player2_first": "shopping",
+      "roundCount": 6,
+      "status": "won"
+    },
+    {
+      "gameId": "c77e7ea2-cf48-4c59-ba03-c915d3a54571",
+      "language": "en",
+      "matched": true,
+      "player1_first": "feet",
+      "player2_first": "one",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "ae23b63a-d646-455c-9702-4ab5e2d786e3",
+      "language": "en",
+      "matched": true,
+      "player1_first": "beach",
+      "player2_first": "sun",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "73b891c6-078c-4c88-9e31-791695b253f7",
+      "language": "en",
+      "matched": true,
+      "player1_first": "icecream",
+      "player2_first": "hot",
+      "roundCount": 2,
+      "status": "won"
+    },
+    {
+      "gameId": "62b174ae-81c3-4dd2-b03c-ffeb69e70753",
+      "language": "en",
+      "matched": true,
+      "player1_first": "building",
+      "player2_first": "hello",
+      "roundCount": 9,
+      "status": "won"
+    },
+    {
+      "gameId": "ecd2b3a5-4c3d-40e2-bef2-997e509a7793",
+      "language": "en",
+      "matched": true,
+      "player1_first": "game",
+      "player2_first": "cat",
+      "roundCount": 5,
+      "status": "won"
+    },
+    {
+      "gameId": "148b26e9-55d8-4b6c-ac2e-668e125846c0",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Cake",
+      "player2_first": "dog",
+      "roundCount": 3,
+      "status": "won"
+    },
+    {
+      "gameId": "1ecbfec5-2aa8-48d9-acf9-e59e225bb18a",
+      "language": "en",
+      "matched": false,
+      "player1_first": "swan",
+      "player2_first": "book",
+      "roundCount": 8,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "4a7bc677-4617-4900-bf74-3de8ba1e95ae",
+      "language": "en",
+      "matched": true,
+      "player1_first": "happy",
+      "player2_first": "rebel",
+      "roundCount": 10,
+      "status": "won"
+    },
+    {
+      "gameId": "1eedc07e-2c63-4f4c-b530-21d9a03eb23b",
+      "language": "en",
+      "matched": false,
+      "player1_first": "pen",
+      "player2_first": "Good",
+      "roundCount": 3,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "f0b9ec29-e095-49cd-a94b-ae3acddb3e8a",
+      "language": "en",
+      "matched": true,
+      "player1_first": "Home",
+      "player2_first": "hello",
+      "roundCount": 38,
+      "status": "won"
+    },
+    {
+      "gameId": "19297458-6995-4f82-90de-f55db2139773",
+      "language": "en",
+      "matched": true,
+      "player1_first": "water",
+      "player2_first": "planet",
+      "roundCount": 8,
+      "status": "won"
+    },
+    {
+      "gameId": "68c56163-7bbb-4d76-9bf8-b77a4132f4e8",
+      "language": "en",
+      "matched": true,
+      "player1_first": "father",
+      "player2_first": "morning",
+      "roundCount": 7,
+      "status": "won"
+    },
+    {
+      "gameId": "dbd35ab2-3dd9-4a5d-a8d2-655de7e80fc2",
+      "language": "en",
+      "matched": false,
+      "player1_first": "TIRED",
+      "player2_first": "Star",
+      "roundCount": 1,
+      "status": "in_progress"
+    },
+    {
+      "gameId": "e376c096-a368-4759-bbdd-57c521238ed8",
+      "language": "en",
+      "matched": true,
+      "player1_first": "one",
+      "player2_first": "nose",
+      "roundCount": 3,
+      "status": "won"
+    }
+  ],
+  "source": "Cazalets et al. 2025, https://github.com/Finebouche/words_synch_challenge, benchmark/analysis/data/games.csv"
+}
