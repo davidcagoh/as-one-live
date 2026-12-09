@@ -23,11 +23,11 @@
       "unique_words": 845
     },
     "deepseek-sol": {
-      "games": 96,
+      "games": 249,
       "games_excluded_missing_words": 0,
-      "games_included": 96,
+      "games_included": 249,
       "missing_words": [],
-      "unique_words": 428
+      "unique_words": 909
     },
     "glm-deepseek": {
       "games": 261,
@@ -44,11 +44,11 @@
       "unique_words": 859
     },
     "sol-deepseek": {
-      "games": 96,
+      "games": 249,
       "games_excluded_missing_words": 0,
-      "games_included": 96,
+      "games_included": 249,
       "missing_words": [],
-      "unique_words": 410
+      "unique_words": 918
     },
     "sol-glm": {
       "games": 261,
@@ -78,5 +78,5 @@
   "round_cap": 16,
   "schema_version": 1,
   "seed": 20251205,
-  "unique_words": 2341
+  "unique_words": 2710
 }

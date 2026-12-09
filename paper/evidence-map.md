@@ -45,9 +45,9 @@ means `git show 215d9c903d8af0a8ae77506b19c4285440a5f864:<path>`.
 | `A24` | `experiments/cazalets-2025/analysis/semantic-dyads/word2vec/exact/trajectories.csv` | `f5824b23b9194d33219846f2620f96d5fa5f69896dcdef77b4985da0888526e8` |
 | `A25` | `experiments/cazalets-2025/analysis/semantic-dyads/glove/exact/trajectories.csv` | `a3c8f001b798afebee29ffe4c51ebb6665a91713df85f98026eb2fd24d3461a2` |
 | `A26` | `experiments/cazalets-2025/analysis/semantic-dyads/minilm/exact/trajectories.csv` | `3f6e2e52c94fa41cdaba7abaabd171cab500bd2017ba5a225fe11f8b8cfaaa51` |
-| `A27` | `experiments/cazalets-2025/analysis/trajectories-complete/word2vec/exact/trajectories.csv` | `ace5b74313936bfc810771fb454eea6f528a91710986e733c9d82afd687c3ac2` |
-| `A28` | `experiments/cazalets-2025/analysis/trajectories-complete/glove/exact/trajectories.csv` | `9ca3460645bf547ee8e03185bf5639a2052ce5ae6ee1eda2ff4e8e4f555c2102` |
-| `A29` | `experiments/cazalets-2025/analysis/trajectories-complete/minilm/exact/trajectories.csv` | `a6a48ae678912e8c38b5cf0eb016d5ac5418b4f77cb0fca55dd769c0ca016ec1` |
+| `A27` | `experiments/cazalets-2025/analysis/trajectories-complete/word2vec/exact/trajectories.csv` | `c34bebe12f48cf66b2205fec32ea545d9446d1e1dd463a0eeef199d0cdec83bd` |
+| `A28` | `experiments/cazalets-2025/analysis/trajectories-complete/glove/exact/trajectories.csv` | `890184206089480e85c49a9e6c46f7fd638897e1de3922fb1f542eaef8a7a14d` |
+| `A29` | `experiments/cazalets-2025/analysis/trajectories-complete/minilm/exact/trajectories.csv` | `4a7c4cb595eab8df5916a1e52a2bbafaf9c0677c427fee77a19d568a0e463263` |
 | `A30` | `experiments/cazalets-2025/analysis/trajectories-complete/wordnet-wup/exact/manifest.json` | `b2e38a403cfd54a25a7f2684879bd0fa67b484d3eb74a3efa18413d2c6ebc7d2` |
 | `A31` | `experiments/cazalets-2025/analysis/semantic-trajectories/report.md` | `88180f7bee8c724fd16fab6f13ab4f4a75a69f613dea3146790a8fa87da6613c` |
 | `A32` | `experiments/cazalets-2025/analysis/semantic-dyads/word2vec/exact/report.md` | `d6d21a03aab8a5ec74e9002a7fefa1764c6741ae2f424a52276a6a29e896df26` |
