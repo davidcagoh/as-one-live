@@ -9,7 +9,7 @@ without access to the live database.
 
 - [Machine-readable issue graph](issues.jsonl)
 - [Issue summary table](issues.csv)
-- 131 issues: 91 closed, 2 in progress, 38 open
+- 132 issues: 92 closed, 2 in progress, 38 open
 - Personal email addresses are replaced with the GitHub handle
 
 The JSONL file is generated from `bd export --scrub`, sorted by issue ID,
@@ -54,10 +54,11 @@ acceptance criteria, notes, labels, dependencies, and close reasons.
   preregistered embeddings. Coverage starts from 261 GLM input games;
   exact OOV lookup leaves 249 analyzable Word2Vec units, 252 GloVe
   units, and 261 MiniLM units. OOV words are recorded per manifest.
-- The complete eight-arm model trajectory artifact now covers Word2Vec,
-  GloVe, MiniLM, WordNet path, and WordNet Wu-Palmer. Exact WordNet
-  first-noun lookup retains 851 games for each WordNet measure; all
-  exclusions are recorded by population and reason.
+- The eight-arm embedding trajectory artifact now covers all 83
+  nonidentical starts for both Sol/DeepSeek orientations. Updated
+  MiniLM qualifying path efficiency is 0.644 [0.608, 0.679] for
+  Sol/DeepSeek and 0.636 [0.601, 0.672] for DeepSeek/Sol. WordNet
+  trajectories remain unchanged and retain 851 games per measure.
 - Path efficiency is the sole preregistered trajectory-shape primary
   and is narrowly supported for GLM-5.3 fixed-start self-play against
   the human baseline.
