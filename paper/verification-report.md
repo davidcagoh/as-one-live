@@ -107,7 +107,7 @@ python3 paper/latex/verification/test_workflow.py
 
 Results:
 
-- 105 unit tests passed;
+- 108 unit tests passed;
 - Ruff passed;
 - clean rebuild produced 13 pages and 21 citations;
 - source-hash manifest matched canonical Markdown, bibliography, assets,
@@ -121,11 +121,10 @@ no clipped text, overlap, missing glyphs, duplicated author-year citations, or
 missing section headings.
 
 A clean local clone at commit
-`b52a41874d07b7d18647bae00d7454d7d20033d2` passed all 105 tests, the paper
-build and workflow verifier, the three archived analysis regenerations, and the
-three figure generators. The regenerated archives and figures matched the
-committed hashes byte-for-byte, and the clean-clone PDF hash matched the
-workspace PDF.
+`9c318f7` passed all 108 tests, Ruff, the paper build and workflow verifier,
+the combined fixed-start analysis, and the updated convergence figure
+generator. The regenerated summary and PNG matched the committed hashes
+byte-for-byte, and the clean-clone PDF hash matched the workspace PDF.
 
 ## Residual open items
 

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Task | `aso-o32.9.4` |
-| Repository snapshot | `research/paper-workflow` at `215d9c903d8af0a8ae77506b19c4285440a5f864` |
+| Repository snapshot | `research/sol-deepseek-topup` through `9c318f7` |
 | Scope authority | `paper/claim-dag.md`, `docs/research-claims.md`, and `paper/paper-outline.md` |
 | Evidence order | Machine-readable output first, then committed report, then claim register |
 | Status terms | `locked`, `supported`, `exploratory`, `provisional`, `needs-reverification`, `open-gap`, `planned` |
