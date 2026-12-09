@@ -17,14 +17,14 @@ Paths are relative to the repository root. Hashes are SHA-256 at review time.
 | ID | Source | Locator | SHA-256 |
 |---|---|---|---|
 | `SRC-OUTLINE` | `paper/paper-outline.md` | All sections | `c2db843f8502cd5019207be1e34c2fa0b21402641323eff38ee20f5174108d28` |
-| `SRC-CLAIMS` | `docs/research-claims.md` | C1, C2, Interpretation Rules | `73266a0dd9facf9aebc773dc7087f3d5418cbb38657cbbbe1cbc96b3d53f83d5` |
+| `SRC-CLAIMS` | `docs/research-claims.md` | C1, C2, Interpretation Rules | `4b822f0affa72694422d275da37e88d92639fe89fe4721c7f3f6bd1247db9ca3` |
 | `SRC-PREREG` | `docs/preregistration-path-efficiency-glm.md` | Frozen C2 protocol | `f55e4df69e447b9c0a4396eca9961ca171844dc45eab748ee50c973f30a10e45` |
 | `SRC-C2-REPORT` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md` | Primary, advance gate, decision, limits | `b71bf563be7ab06838d3d5359bba50e49352cec16a32cf43cab3952554140f66` |
 | `SRC-C2-DECISION` | `experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json` | `primary_path_efficiency`, `advance_gate`, `decision` | `88fcec58f0f58243be626a9200e93558a06d746f630e9df6af4bd6a472e3d692` |
-| `SRC-GLM-REPORT` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report.md` | Panel outcomes, corrected fixed-start context | `f72bbce70525ff48954382cc566f51f387a4b75e11b38efd09887d96982b94fe` |
-| `SRC-GLM-SUMMARY` | `experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json` | `arms`, `baselines` | `0b4017c9876f22b23fdd7801b44c6ab55a3df655220c1d818c3f9c74c255ca8a` |
-| `SRC-FIXED-SUMMARY` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json` | `human`, `arms`, `paired` | `1046f3eed99f296d1012ec5cd84ad4ff02d83742c8a0acbc8ba01356797d4662` |
-| `SRC-FIXED-REPORT` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md` | Outcomes, paired comparisons, limits | `08a6bf57b906880c18906a0a90e24235259b095f4a8424fa2ba318db80177fee` |
+| `SRC-GLM-REPORT` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report.md` | Panel outcomes, corrected fixed-start context | `18824bf8e69221a89c34365097105340b126b2a6c0abef9d978485e6a5c0eaa3` |
+| `SRC-GLM-SUMMARY` | `experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json` | `arms`, `baselines` | `1612637173e0369e666e663ae517338562bc176e55763a24b8e712df40339049` |
+| `SRC-FIXED-SUMMARY` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json` | `human`, `arms`, `paired` | `ac6aad6ae963833b41c2025d74d2731d22143a334a3162b7c2992d3d5b25fecc` |
+| `SRC-FIXED-REPORT` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md` | Outcomes, paired comparisons, limits | `74b34d9904fcb154394ab4aed48aa4594431ef7e85bc1bf78de3739395e506bd` |
 | `SRC-FREE-SUMMARY` | `experiments/cazalets-2025/analysis/free-choice-comparison/summary.json` | `human`, `free_choice_arms`, paired contrasts | `2304cb3b3b007f114e5083db553e347b548951b1e883af8b314439425b04eea9` |
 | `SRC-FREE-REPORT` | `experiments/cazalets-2025/analysis/free-choice-comparison/report.md` | Outcomes, timing, limits | `51bf30b5118b0001392cc95df36e0bb0be422ebd6fc678db453aa419841fc830` |
 | `SRC-HUMAN-83` | `experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json` | `n_games`, `n_matched`, `pairs` | `45288f1b7d6e7a179a9c18eabd5ec41d68a3c5f8350c07c63bbdf46a1f2c9f9d` |
@@ -62,7 +62,7 @@ Paths are relative to the repository root. Hashes are SHA-256 at review time.
 | `def:match` | Definition | `p_match` is match within 16; timing is capped rounds, misses at 16. | `SRC-FREE-SUMMARY`; `SRC-CLAIMS` | locked | `def:as-one` | yes | Methods | Inline |
 | `evidence:human-fixed` | Empirical-claim | 61/83 nonidentical fixed starts match by round 16, 73.5%. | `SRC-FIXED-SUMMARY`; `SRC-HUMAN-83` | locked | `def:init` | yes | Results C1 | Inline; four identical starts excluded |
 | `evidence:sol-fixed` | Empirical-claim | Sol self-play matches 249/249 corrected fixed units; mean 2.2811 total rounds. | `SRC-FIXED-SUMMARY` | locked | `def:init`, `def:match` | yes | Results C1 | Inline; three repetitions per source pair |
-| `evidence:mixed-fixed` | Empirical-claim | Mixed Sol/DeepSeek takes 2.2333 more rounds; 95% CI 1.6667-2.8167. | `SRC-FIXED-SUMMARY`; `SRC-FIXED-REPORT` | locked | `evidence:sol-fixed` | yes | Results C1 | Inline; 30 pairs; exploratory |
+| `evidence:mixed-fixed` | Empirical-claim | Mixed Sol/DeepSeek takes 2.1627 more rounds; 95% CI 1.8112-2.5201. | `SRC-FIXED-SUMMARY`; `SRC-FIXED-REPORT` | locked | `evidence:sol-fixed` | yes | Results C1 | Inline; 83 pairs; exploratory |
 | `evidence:free-choice` | Empirical-claim | Humans match 65/87, 74.7%; model arms match 99.2-100%, mean 1.79-4.39. | `SRC-FREE-SUMMARY`; `SRC-FREE-REPORT` | locked | `def:match`, `def:init` | yes | Results C1 | Inline; protocol-aligned but exploratory |
 | `evidence:glm-fixed` | Empirical-claim | GLM self-play matches 249/249, mean 2.98; mixed GLM arms mean 3.71-4.44. | `SRC-GLM-REPORT`; `SRC-GLM-SUMMARY` | locked | `def:init`, `def:match` | yes | Results C1 | Inline; corrected nonidentical starts |
 | `claim:c1-speed` | Empirical-claim | Tested model dyads match more often and sooner than historical humans; exploratory. | `SRC-CLAIMS`; C1 evidence nodes | provisional | `evidence:human-fixed`, `evidence:sol-fixed`, `evidence:glm-fixed`, `evidence:free-choice` | yes | Results C1 | Needs-lock-before-submission; no general LLM superiority |
@@ -99,9 +99,9 @@ Paths are relative to the repository root. Hashes are SHA-256 at review time.
 |---|---|---|---|
 | Human fixed-start match rate | `61/83 = 73.5%` | `SRC-FIXED-SUMMARY` | Matched |
 | Sol fixed-start self-play | `249/249`, mean `2.2811245` rounds | `SRC-FIXED-SUMMARY` | Matched |
-| Sol-A fixed-start mixed | `90/90`, mean `4.6555556` rounds | `SRC-FIXED-SUMMARY` | Matched |
-| DeepSeek-A fixed-start mixed | `90/90`, mean `4.4111111` rounds | `SRC-FIXED-SUMMARY` | Matched |
-| Mixed minus Sol self | `+2.2333333` rounds, `[1.6666667, 2.8166667]` | `SRC-FIXED-SUMMARY` | 30 pairs; 27 slower, 3 equal, 0 faster |
+| Sol-A fixed-start mixed | `249/249`, mean `4.4859438` rounds | `SRC-FIXED-SUMMARY` | Matched |
+| DeepSeek-A fixed-start mixed | `249/249`, mean `4.4016064` rounds | `SRC-FIXED-SUMMARY` | Matched |
+| Mixed minus Sol self | `+2.1626506` rounds, `[1.8112450, 2.5200803]` | `SRC-FIXED-SUMMARY` | 83 pairs; 72 slower, 10 equal, 1 faster |
 | Human free choice | `65/87 = 74.7%`, capped mean `7.6436782` | `SRC-FREE-SUMMARY` | Matched |
 | Free-choice model range | match `99.2%-100%`, capped mean `1.7931034-4.3923077` | `SRC-FREE-SUMMARY` | Matched |
 | GLM corrected fixed-start self | `249/249 = 100%`, mean `2.9759036` rounds | `SRC-GLM-SUMMARY` | Matched |

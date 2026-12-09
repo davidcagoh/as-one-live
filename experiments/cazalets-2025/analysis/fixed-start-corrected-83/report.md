@@ -9,17 +9,17 @@ The fixed-start comparison excludes all four identical observed starts. The orig
 | Arm | Games | Units | Raw full-panel matches | Compatible matches | Mean total rounds |
 |---|---:|---:|---:|---:|---:|
 | sol_self | 83 | 249 | 261/261 | 249 | 2.2811 |
-| sol_a_mixed | 30 | 90 | 96/96 | 90 | 4.6556 |
-| deepseek_a_mixed | 30 | 90 | 95/96 | 90 | 4.4111 |
+| sol_a_mixed | 83 | 249 | 255/255 | 249 | 4.4859 |
+| deepseek_a_mixed | 83 | 249 | 254/255 | 249 | 4.4016 |
 
 ## Paired comparisons
 
 | Comparison | Pairs | Mean difference | 95% bootstrap CI |
 |---|---:|---:|---:|
-| Mixed minus Sol self | 30 | 2.2333 | [1.6667, 2.8167] |
-| Sol-A minus DeepSeek-A | 30 | 0.2444 | [-0.4667, 0.9444] |
+| Mixed minus Sol self | 83 | 2.1627 | [1.8112, 2.5201] |
+| Sol-A minus DeepSeek-A | 83 | 0.0843 | [-0.3655, 0.5462] |
 
-Mixed play was slower on 27 pairs, equal on 3, and faster on 0.
+Mixed play was slower on 72 pairs, equal on 10, and faster on 1.
 
 ## Human context
 

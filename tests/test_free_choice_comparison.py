@@ -76,7 +76,8 @@ class FamilyComparisonTests(TestCase):
         self.assertAlmostEqual(
             fixed["sol_self"]["compatible_mean_rounds"], 2.2811, places=4,
         )
-        self.assertEqual(fixed["sol_a_mixed"]["units"], 90)
+        self.assertEqual(fixed["sol_a_mixed"]["units"], 249)
+        self.assertEqual(fixed["sol_a_mixed"]["games"], 83)
         self.assertEqual(fixed["comparison_role"], "context_only")
 
     def test_report_regenerates_deterministically_offline(self) -> None:

@@ -121,9 +121,10 @@ error qualification; v4 was stopped before preregistration and
 allocation.
 
 The corrected fixed-start panel excludes all identical starts. Mixed
-Sol/DeepSeek play averaged 4.66 total rounds versus 2.28 for Sol
-self-play; the paired increase was 2.23 rounds with a bootstrap
-interval of 1.67 to 2.82.
+Sol/DeepSeek play averaged 4.49 total rounds with Sol in seat A and
+4.40 with DeepSeek in seat A versus 2.28 for Sol self-play. Across all
+83 nonidentical starts, the paired increase was 2.16 rounds with a
+bootstrap interval of 1.81 to 2.52.
 
 The free-choice panel aligns the initialization with the human
 protocol. Humans matched within 16 rounds in 65/87 games (74.7%) with

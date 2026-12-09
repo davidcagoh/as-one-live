@@ -160,16 +160,17 @@ The first public artifact includes four evidence layers:
 |---|---|---|
 | DeepSeek self-play | 87 pairs, one run each | 87/87 matched, mean 1.64 rounds |
 | Sol self-play replication | 87 pairs × 3 repetitions | 261/261 matched, mean 1.28 rounds |
-| Sol versus DeepSeek | 32 pairs × 3 repetitions × 2 seat orders | 191/192 matched, mean 3.50 rounds |
+| Sol versus DeepSeek | 83 nonidentical starts × 3 repetitions × 2 seat orders | 249/249 valid units per orientation, means 4.49 and 4.40 rounds |
 | GLM-5.3 panel | 5 dyads × 2 initializations × 87 × 3 | 2,602/2,610 matched; exploratory |
 
 Those are the archived raw-round values. The corrected source-compatible
 fixed-start report excludes all four identical starts: Sol self-play
 averages **2.28 total rounds** over 83 pairs, mixed play averages
-**4.66** with Sol in seat A, and mixed play is **2.23 rounds slower**
+**4.49** with Sol in seat A and **4.40** with DeepSeek in seat A. Mixed play is **2.16 rounds slower**
 than matched Sol self-play (pair-clustered bootstrap 95% interval
-`[1.67, 2.82]`). This remains exploratory evidence that breaking
-identical-player symmetry changes convergence speed.
+`[1.81, 2.52]`), slower on 72 starts, equal on 10, and faster on one.
+This remains exploratory evidence that breaking identical-player
+symmetry changes convergence speed.
 
 Regenerate the correction offline with:
 
@@ -205,8 +206,8 @@ See the
 [GLM-5.3 panel report](experiments/cazalets-2025/analysis/glm-5.3-panel/report.md).
 
 Seat orientation did not show a reliable aggregate advantage:
-Sol-A minus DeepSeek-A was `0.10` rounds with interval
-`[-0.60, 0.82]`.
+Sol-A minus DeepSeek-A was `0.08` rounds with interval
+`[-0.37, 0.55]` across all 83 starts.
 
 Detailed records:
 

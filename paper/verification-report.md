@@ -9,7 +9,7 @@ canonical-to-LaTeX build, tests, and rendered pages.
 Final inspection artifact:
 
 - PDF: `paper/latex/as-one-paper.pdf`
-- PDF SHA-256: `c445744612c8f7b6b84ef92de1ef4f79e6e4708d6e958017faf2937aa31173c5`
+- PDF SHA-256: `0ebe45c70df848b78d471d533f5bda6e728573a96a1fd1cd8aa8ff49cfafe96e`
 - Pages: 13
 - Citations: 21
 - LaTeX workflow status: pass
@@ -41,9 +41,9 @@ python3 Assets/writing-skills/paper-compression/scripts/check_claim_coverage.py 
 | Sol self-play: 249/249, mean 2.28 | `fixed-start-corrected-83/summary.json` | Verified: 2.2811 |
 | DeepSeek self-play: 83/83, mean 2.67 | Fixed-start figure source and summary | Verified: 2.67 |
 | GLM self-play: 249/249, mean 2.98 | `glm-5.3-panel/summary.json` | Verified: 2.9759 |
-| Sol/DeepSeek mixed fixed starts: 90/90, means 4.66 and 4.41 | `fixed-start-corrected-83/summary.json` | Verified |
-| Mixed minus Sol self-play: 2.23 [1.67, 2.82] | `fixed-start-corrected-83/summary.json` | Verified: 2.2333 [1.6667, 2.8167] |
-| Mixed timing direction: 27 slower, 3 equal, 0 faster | `fixed-start-corrected-83/summary.json` | Verified |
+| Sol/DeepSeek mixed fixed starts: 249/249, means 4.49 and 4.40 | `fixed-start-corrected-83/summary.json` | Verified: 4.4859 and 4.4016 |
+| Mixed minus Sol self-play: 2.16 [1.81, 2.52] | `fixed-start-corrected-83/summary.json` | Verified: 2.1627 [1.8112, 2.5201] |
+| Mixed timing direction: 72 slower, 10 equal, 1 faster | `fixed-start-corrected-83/summary.json` | Verified |
 | Human free choice: 65/87 = 74.7%, capped mean 7.64 | `free-choice-comparison/summary.json` | Verified: 74.71%, 7.6437 |
 | Free-choice model match range: 99.2%-100% | `free-choice-comparison/summary.json` | Verified |
 | Free-choice model capped mean range: 1.79-4.39 | `free-choice-comparison/summary.json` | Verified |

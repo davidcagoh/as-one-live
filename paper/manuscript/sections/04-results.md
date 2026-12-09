@@ -26,12 +26,14 @@ for DeepSeek, and 2.98 for GLM-5.3. Their timing concentrated in
 approximately the first three total rounds.
 
 These self-play summaries do not characterize every tested model dyad.
-In the fixed-start panel available for 30 starts, the ordered
-Sol/DeepSeek mixed arms each matched 90/90 repeated units but averaged
-4.66 and 4.41 rounds. Mixed minus Sol self-play, averaging the two mixed
-orderings within each start, was 2.23 rounds slower (95% bootstrap
-interval [1.67, 2.82]). It was slower on 27 starts, equal on three, and
-faster on none. GLM-containing mixed arms matched 98.8% to 100% and
+After combining the 30 nonidentical pilot starts with a 53-start
+top-up, all 83 nonidentical starts were available for both
+Sol/DeepSeek orientations. Each mixed arm matched 249/249 repeated
+units and averaged 4.49 rounds with Sol in seat A and 4.40 with
+DeepSeek in seat A. Mixed minus Sol self-play, averaging the two mixed
+orderings within each start, was 2.16 rounds slower (95% bootstrap
+interval [1.81, 2.52]). It was slower on 72 starts, equal on 10, and
+faster on one. GLM-containing mixed arms matched 98.8% to 100% and
 averaged 3.71 to 4.44 rounds across 249 repeated units per arm. The
 tested panels therefore show high match frequency with heterogeneous
 timing across model mixtures.

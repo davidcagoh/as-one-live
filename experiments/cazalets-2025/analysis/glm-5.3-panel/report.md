@@ -44,8 +44,8 @@ These rows exclude the four identical supplied starts and retain 83 games per re
 | DeepSeek / Sol free choice | 261 | 100.0% | 3.60 |
 | Sol / Sol corrected fixed start | 249 | 100.0% | 2.28 |
 | DeepSeek / DeepSeek corrected fixed start | 83 | 100.0% | 2.67 |
-| Sol / DeepSeek corrected fixed start | 90 | 100.0% | 4.66 |
-| DeepSeek / Sol corrected fixed start | 90 | 100.0% | 4.41 |
+| Sol / DeepSeek corrected fixed start | 249 | 100.0% | 4.49 |
+| DeepSeek / Sol corrected fixed start | 249 | 100.0% | 4.40 |
 | Human fixed start | 83 | 73.5% | 5.07 among wins |
 
 ## Free-choice timing versus human

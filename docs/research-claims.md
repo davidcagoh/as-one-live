@@ -35,10 +35,12 @@ state which factors were held fixed.
   [Sol versus DeepSeek exploratory panel](../experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/exploratory-results.md)
   compared 32 fixed starting pairs, three repetitions per pair, and
   both seat orientations. The corrected fixed-start report excludes
-  all four identical starts. Across the remaining 30 mixed pairs,
-  mixed-model play averaged 4.66 source-total rounds versus 2.28 for
-  matched Sol self-play; the pair-clustered bootstrap interval for the
-  2.23-round increase was 1.67 to 2.82.
+  all four identical starts and combines the 30 nonidentical pilot
+  pairs with a 53-pair top-up. Across all 83 mixed pairs, mixed-model
+  play averaged 4.49 source-total rounds with Sol in seat A and 4.40
+  with DeepSeek in seat A versus 2.28 for matched Sol self-play. The
+  pair-clustered bootstrap interval for the 2.16-round increase was
+  1.81 to 2.52.
 - **Free-choice evidence:** The
   [protocol-aligned comparison](../experiments/cazalets-2025/analysis/free-choice-comparison/report.md)
   used free first words, 87 slots, three repetitions, and four model

@@ -20,19 +20,19 @@ means `git show 215d9c903d8af0a8ae77506b19c4285440a5f864:<path>`.
 | ID | Immutable artifact and locator | SHA-256 |
 |---|---|---|
 | `A01` | `paper/paper-outline.md` | `c2db843f8502cd5019207be1e34c2fa0b21402641323eff38ee20f5174108d28` |
-| `A02` | `docs/research-claims.md` | `73266a0dd9facf9aebc773dc7087f3d5418cbb38657cbbbe1cbc96b3d53f83d5` |
+| `A02` | `docs/research-claims.md` | `4b822f0affa72694422d275da37e88d92639fe89fe4721c7f3f6bd1247db9ca3` |
 | `A03` | `docs/preregistration-path-efficiency-glm.md` | `f55e4df69e447b9c0a4396eca9961ca171844dc45eab748ee50c973f30a10e45` |
-| `A04` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json` | `1046f3eed99f296d1012ec5cd84ad4ff02d83742c8a0acbc8ba01356797d4662` |
-| `A05` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/arm_outcomes.csv` | `06b897235cc4236cf0f2442b0e531922cfb246590a4db4044227d0c4a82d044a` |
-| `A06` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/pair_differences.csv` | `c945465ea4319dd1d89d623778740c4641a40e67d383b29b8b8eb91abbb82c9c` |
-| `A07` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md` | `08a6bf57b906880c18906a0a90e24235259b095f4a8424fa2ba318db80177fee` |
+| `A04` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/summary.json` | `ac6aad6ae963833b41c2025d74d2731d22143a334a3162b7c2992d3d5b25fecc` |
+| `A05` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/arm_outcomes.csv` | `7d97d92f55005d874ff4f8cdbfcb2bb8ec474c3a702bf22614ece8e4a26c0520` |
+| `A06` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/pair_differences.csv` | `e3dd0e40f52b8376848e64ec72aed94f0315292a3856d10cd0a6d5853b95f316` |
+| `A07` | `experiments/cazalets-2025/analysis/fixed-start-corrected-83/report.md` | `74b34d9904fcb154394ab4aed48aa4594431ef7e85bc1bf78de3739395e506bd` |
 | `A08` | `experiments/cazalets-2025/analysis/free-choice-comparison/summary.json` | `2304cb3b3b007f114e5083db553e347b548951b1e883af8b314439425b04eea9` |
 | `A09` | `experiments/cazalets-2025/analysis/free-choice-comparison/arms.csv` | `c851fdc2b742b198392c533fad754cacf48ad9e8e73d0fe68255f8e645416ca8` |
 | `A10` | `experiments/cazalets-2025/analysis/free-choice-comparison/report.md` | `51bf30b5118b0001392cc95df36e0bb0be422ebd6fc678db453aa419841fc830` |
-| `A11` | `experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json` | `0b4017c9876f22b23fdd7801b44c6ab55a3df655220c1d818c3f9c74c255ca8a` |
+| `A11` | `experiments/cazalets-2025/analysis/glm-5.3-panel/summary.json` | `1612637173e0369e666e663ae517338562bc176e55763a24b8e712df40339049` |
 | `A12` | `experiments/cazalets-2025/analysis/glm-5.3-panel/arms.csv` | `63bfd017521f4a7020e87d4c422bc5f995475a72a3111dd3f8872a359fea136f` |
 | `A13` | `experiments/cazalets-2025/analysis/glm-5.3-panel/token_spend.csv` | `3150ecf32208fc3c43d355b8a34a8211ae5b8f845fe74dac07374e6c9804bf19` |
-| `A14` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report.md` | `f72bbce70525ff48954382cc566f51f387a4b75e11b38efd09887d96982b94fe` |
+| `A14` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report.md` | `18824bf8e69221a89c34365097105340b126b2a6c0abef9d978485e6a5c0eaa3` |
 | `A15` | `experiments/cazalets-2025/analysis/glm-5.3-panel/report-trajectory.md` | `b71bf563be7ab06838d3d5359bba50e49352cec16a32cf43cab3952554140f66` |
 | `A16` | `experiments/cazalets-2025/analysis/glm-5.3-panel/decision-record.json` | `88fcec58f0f58243be626a9200e93558a06d746f630e9df6af4bd6a472e3d692` |
 | `A17` | `experiments/cazalets-2025/human-baseline/data/derived/fixed-start-nonidentical-83.json` | `45288f1b7d6e7a179a9c18eabd5ec41d68a3c5f8350c07c63bbdf46a1f2c9f9d` |
@@ -56,7 +56,7 @@ means `git show 215d9c903d8af0a8ae77506b19c4285440a5f864:<path>`.
 | `A35` | `experiments/cazalets-2025/analysis/trajectory-shape-qualification/report.md` | `2357b4de247d56c5108f495c82e682e5df53dcb59232ba1497aa1befba501c47` |
 | `A36` | `experiments/cazalets-2025/analysis/reduction-timing-qualification/report.md` | `a51eee8a6e4e4d2193514bca3ab24b0d6524f44f605b662ed2d6b7959529a535` |
 | `A37` | `experiments/cazalets-2025/analysis/length-conditional-qualification/report.md` | `b63772b311f6c0d52dcff1692135ae5ff302bbcdec7ffcc68ec1c18302e0c377` |
-| `A38` | `paper/manuscript/assets/fig1-fixed-start-convergence.png` | `fe26aa42736232e54e3730353c054e19a05cc53252f69c778c7978562fe3473e` |
+| `A38` | `paper/manuscript/assets/fig1-fixed-start-convergence.png` | `debbc33d129e12b8e96491e58fb5519d4ff5f02c1116fe5570cd12e995907ded` |
 | `A39` | `paper/manuscript/assets/fig2-path-efficiency-explainer.png` | `35b7e0015a59fca31d188a883e5ea7486e22607f622f0441d52b2b977d5f8cf3` |
 | `A40` | `paper/manuscript/assets/fig3-path-efficiency-populations.png` | `ac203831a05d4cc49a2023b55cd2581dee88df2fad5f98c27a2f8c3ecef7e408` |
 
@@ -75,6 +75,8 @@ individually hashed by the repository.
 | `RUN-FIX-SOL` | `experiments/cazalets-2025/model-replications/gpt-6.2-sol-r16-reasoning-low/runs/cazalets-gpt-6-2-sol-r16-89ba163a-dc2fb485/manifest.json` | `f693ef4d6d9758c20d6b1878ac518171a3f3b8425c83a5befc9dc61bbc6b7b8b` | `A04` Sol self-play |
 | `RUN-FIX-SOL-MIX` | `experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-89ba163a-a5a28921/manifest.json` | `62fe45dd4fbc426bb1ae60735250f11c6f8cfb34936abe3e785ae3d0fcc57727` | `A04` Sol-A mixed |
 | `RUN-FIX-DS-MIX` | `experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-89ba163a-49b8b52b/manifest.json` | `13a48711c3854d0bcf63db3520797773c2f68fb8381aa8d641e5ecd823bc6a9d` | `A04` DeepSeek-A mixed |
+| `RUN-FIX-SOL-MIX-TOPUP` | `experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-ddb6307b-4d1df4c8/manifest.json` | `1d818fb9f0673e57ed9e4fee9cb56cfac272980ac95c40b7b4b8a70fb0013bfc` | `A04` Sol-A top-up |
+| `RUN-FIX-DS-MIX-TOPUP` | `experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-ddb6307b-a94c8ecd/manifest.json` | `c1f487c243772766583d3773fc38163274ab7ee88bbc479c3f3ea642238ccc2e` | `A04` DeepSeek-A top-up |
 | `RUN-FREE-SOL` | `experiments/cazalets-2025/free-choice/runs/sol-sol/free-choice-sol-sol-v1/manifest.json` | `a08eb6d230391ac91cff27d4efa77803502a36432629bead11b790ea58ca07e1` | `A08` Sol self |
 | `RUN-FREE-DS` | `experiments/cazalets-2025/free-choice/runs/deepseek-deepseek/free-choice-deepseek-deepseek-v1/manifest.json` | `a3d2ee82dce101bcaae49367bcced23ea4dacec8c79d6d87ba3b8667d1766920` | `A08` DeepSeek self |
 | `RUN-FREE-SOL-DS` | `experiments/cazalets-2025/free-choice/runs/sol-deepseek/free-choice-sol-deepseek-v1/manifest.json` | `0914141302fa13168a166e455ad0a66eba2d6526ff1118ec58e97a2b821d1150` | `A08` Sol/DeepSeek |
@@ -108,11 +110,11 @@ the accepted DAG, not that every upstream calculation has a committed generator.
 | `def:match` | locked | `A18` Game; `A08` `round_cap`, `primary_estimands.human` | Cap 16 total source rounds; nonmatch/error timing censored at 16 for timing estimates | `as-one-free-choice-comparison`; see command `R3` |
 | `evidence:human-fixed` | locked | `A04` `human`; `A17` `n_games`, `n_matched`, `pairs` | 61/83, 73.5%; four identical starts excluded from the 87 source games | `R1` then `R2`; source packet is atomic and hashed |
 | `evidence:sol-fixed` | locked | `A04` `arms.sol_self`; `A05` `sol_self` | 83 games x 3 repetitions = 249 corrected units; 249 matches; mean 2.2811245 total rounds; identical starts excluded | `R2`; archived checkpoints only |
-| `evidence:mixed-fixed` | locked | `A04` `paired.mixed_minus_self`; `A06`; `A07` | 30 source games; 90 units per mixed arm; repetitions averaged within game; 3 repetitions are not independent games | `R2`; archived checkpoints only |
+| `evidence:mixed-fixed` | locked | `A04` `paired.mixed_minus_self`; `A06`; `A07` | 83 source games; 249 units per mixed arm; repetitions averaged within game; 3 repetitions are not independent games | `R2`; archived checkpoints only |
 | `evidence:free-choice` | locked | `A08` `human`, `free_choice_arms`, `human_contrasts`, `paired_free_choice`; `A09`; `A10` | Human 87 games; each model arm 261 units = 87 slots x 3. Sol/DeepSeek has 1 protocol error and 260 valid units | `R3` |
 | `evidence:glm-fixed` | locked | `A11` `arms.*.corrected_83`, `baselines.human_fixed_nonidentical`; `A12`; `A14` | 83 games x 3 repetitions = 249 units per fixed arm; four identical starts excluded | `R4` regenerates panel summary/table/report, not C2 decision |
 | `claim:c1-speed` | provisional | `A02` C1; `A04`, `A08`, `A11` | Historical-human and LLM samples are not matched populations; C1 remains exploratory | No single generator; synthesis only. Narrow wording required below |
-| `claim:c1-mixed` | provisional | `A02` C1; `A04` paired; `A08` paired; `A11` corrected and free arms | Fixed pairs: 30 games. Free slots: 87; repetitions averaged within slot | No single generator; synthesis only. Do not generalize to all mixed dyads |
+| `claim:c1-mixed` | provisional | `A02` C1; `A04` paired; `A08` paired; `A11` corrected and free arms | Fixed pairs: 83 games. Free slots: 87; repetitions averaged within slot | No single generator; synthesis only. Do not generalize to all mixed dyads |
 | `def:path-eff` | locked | `A03` formula; `A20` `path_efficiency`; `tests/test_cazalets_semantic.py` | Per unit; initial-normalized net reduction divided by total variation | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_cazalets_semantic` |
 | `assume:qualify` | locked | `A03`; `A16` `qualifying_games` | Matched games with at least 4 total rounds | Exact implementation generator missing; see `G1` |
 | `assume:pairing` | locked | `A03`; `A16` `statistical_procedure`, `paired_pairs` | Canonical starting pair; GLM repetitions averaged before resampling; 10/10/13 paired starts | Exact implementation generator missing; see `G1` |
@@ -147,10 +149,10 @@ committed report/decision record and retains its rounding.
 | `Q01` | Protocol cap | 16 total source rounds; fixed pair is round 1; 15 submitted moves remain | `A18` Game; `A08` `round_cap` | All current C1/C2 comparisons |
 | `Q02` | Human fixed-start convergence | 61/83 = 73.5% | `A04` `human`; `A17` `n_games`, `n_matched` | Four identical starts excluded from 87 |
 | `Q03` | Sol fixed-start self-play | 249/249; mean 2.281124497991968 total rounds | `A04` `arms.sol_self` | 83 games x 3 repetitions |
-| `Q04` | Sol-A mixed fixed-start | 90/90; mean 4.655555555555556 | `A04` `arms.sol_a_mixed` | 30 nonidentical games x 3 repetitions |
-| `Q05` | DeepSeek-A mixed fixed-start | 90/90; mean 4.411111111111111 | `A04` `arms.deepseek_a_mixed` | 30 nonidentical games x 3 repetitions |
-| `Q06` | Mixed fixed minus Sol self | +2.2333333333333334 rounds; 95% CI [1.6666666666666667, 2.816666666666667] | `A04` `paired.mixed_minus_self` | 30 paired games; 27 slower, 3 equal, 0 faster |
-| `Q07` | Sol-A minus DeepSeek-A fixed | +0.24444444444444452; CI [-0.46666666666666656, 0.9444444444444446] | `A04` `paired.sol_a_minus_deepseek_a` | 30 paired games; supporting only |
+| `Q04` | Sol-A mixed fixed-start | 249/249; mean 4.485943775100401 | `A04` `arms.sol_a_mixed` | 83 nonidentical games x 3 repetitions |
+| `Q05` | DeepSeek-A mixed fixed-start | 249/249; mean 4.401606425702811 | `A04` `arms.deepseek_a_mixed` | 83 nonidentical games x 3 repetitions |
+| `Q06` | Mixed fixed minus Sol self | +2.1626506024096384 rounds; 95% CI [1.8112449799196788, 2.520080321285141] | `A04` `paired.mixed_minus_self` | 83 paired games; 72 slower, 10 equal, 1 faster |
+| `Q07` | Sol-A minus DeepSeek-A fixed | +0.08433734939759038; CI [-0.3654618473895583, 0.5461847389558233] | `A04` `paired.sol_a_minus_deepseek_a` | 83 paired games; supporting only |
 | `Q08` | Human free choice | 65/87 = 74.7126437%; capped mean 7.64367816091954; median 6 | `A08` `human` | All 87 source games |
 | `Q09` | Sol/Sol free choice | 261/261; capped mean 1.793103448275862 | `A08` `free_choice_arms.sol_self` | 87 slots x 3 repetitions |
 | `Q10` | DeepSeek/DeepSeek free choice | 261/261; capped mean 1.8544061302681993 | `A08` `free_choice_arms.deepseek_self` | 87 slots x 3 repetitions |

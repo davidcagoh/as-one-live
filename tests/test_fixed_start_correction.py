@@ -5,6 +5,8 @@ from pathlib import Path
 from unittest import TestCase
 
 from as_one.analysis.fixed_start_correction import (
+    SOL_A_RUN,
+    _load_arm,
     build_corrected_analysis,
     build_corrected_packet,
     write_corrected_analysis,
@@ -88,45 +90,49 @@ class CorrectedArchivedAnalysisTests(TestCase):
             arms["sol_self"]["compatible_mean_rounds"], 2.2811, places=4,
         )
         self.assertEqual(arms["sol_self"]["compatible_matches"], 249)
-        self.assertEqual(arms["sol_a_mixed"]["games"], 30)
-        self.assertEqual(arms["sol_a_mixed"]["units"], 90)
+        self.assertEqual(arms["sol_a_mixed"]["games"], 83)
+        self.assertEqual(arms["sol_a_mixed"]["units"], 249)
         self.assertAlmostEqual(
-            arms["sol_a_mixed"]["compatible_mean_rounds"], 4.6556, places=4,
+            arms["sol_a_mixed"]["compatible_mean_rounds"], 4.4859, places=4,
         )
-        self.assertEqual(arms["deepseek_a_mixed"]["units"], 90)
+        self.assertEqual(arms["deepseek_a_mixed"]["units"], 249)
         self.assertAlmostEqual(
             arms["deepseek_a_mixed"]["compatible_mean_rounds"],
-            4.4111,
+            4.4016,
             places=4,
         )
-        self.assertEqual(paired["mixed_minus_self"]["pairs"], 30)
+        self.assertEqual(paired["mixed_minus_self"]["pairs"], 83)
         self.assertAlmostEqual(
-            paired["mixed_minus_self"]["mean_difference"], 2.2333, places=4,
+            paired["mixed_minus_self"]["mean_difference"], 2.1627, places=4,
         )
         self.assertAlmostEqual(
-            paired["mixed_minus_self"]["ci_low"], 1.6667, places=4,
+            paired["mixed_minus_self"]["ci_low"], 1.8112, places=4,
         )
         self.assertAlmostEqual(
-            paired["mixed_minus_self"]["ci_high"], 2.8167, places=4,
+            paired["mixed_minus_self"]["ci_high"], 2.5201, places=4,
         )
         self.assertEqual(
             paired["mixed_minus_self"]["direction"],
-            {"slower": 27, "equal": 3, "faster": 0},
+            {"slower": 72, "equal": 10, "faster": 1},
         )
         self.assertAlmostEqual(
             paired["sol_a_minus_deepseek_a"]["mean_difference"],
-            0.2444,
+            0.0843,
             places=4,
         )
         self.assertAlmostEqual(
-            paired["sol_a_minus_deepseek_a"]["ci_low"], -0.4667, places=4,
+            paired["sol_a_minus_deepseek_a"]["ci_low"], -0.3655, places=4,
         )
         self.assertAlmostEqual(
-            paired["sol_a_minus_deepseek_a"]["ci_high"], 0.9444, places=4,
+            paired["sol_a_minus_deepseek_a"]["ci_high"], 0.5462, places=4,
         )
         self.assertEqual(analysis["human"]["nonidentical_games"], 83)
         self.assertEqual(analysis["human"]["won_within_16"], 61)
         self.assertEqual(analysis["model_calls"], 0)
+
+    def test_combined_analysis_rejects_duplicate_shards(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Duplicate game/repetition"):
+            _load_arm((SOL_A_RUN, SOL_A_RUN), set())
 
     def test_report_files_regenerate_deterministically_offline(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

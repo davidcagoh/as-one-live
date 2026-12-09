@@ -24,15 +24,15 @@ Sources (all paths relative to the repo root):
     experiments/cazalets-2025/model-replications/glm-5.3-panel/runs/fixed-start/glm-glm/glm53-fixed-start-glm-glm-v1/per_game.csv
   - Sol/DeepSeek and DeepSeek/Sol cross-play:
     experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/runs/<run-dir>/per_game.csv
-    (30 pairs x 3 reps = 90 units each; the run files hold 32 pairs
-    and the 83-pair filter leaves 30.)
+    The pilot and 53-pair top-up shards combine to 83 starts and
+    249 nonidentical units per orientation.
 
 Checkpoints the output must match:
   - Sol: 0.799 at round 2, 1.0 by round 5.
   - DeepSeek: 0.602 at round 2, 1.0 by round 9, mean total 2.67.
   - GLM: 0.518 at round 2, 1.0 by round 10.
-  - Cross-play: 1.0 by round 13 (Sol/DeepSeek; DeepSeek/Sol is 0.989
-    at 13 and reaches 1.0 at 15).
+  - Cross-play: both orientations are 0.988 at round 13 and reach 1.0
+    by round 15.
   - Humans: plateau 0.735 (61 of 83) at round 16.
 
 Note: the original figure plotted only the Sol/DeepSeek cross-play
@@ -81,6 +81,14 @@ SOL_DEEPSEEK_CSV = (
 DEEPSEEK_SOL_CSV = (
     XPLAY_DIR / "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-89ba163a-49b8b52b/per_game.csv"
 )
+TOPUP_SOL_DEEPSEEK_CSV = (
+    XPLAY_DIR
+    / "cazalets-gpt-6-2-sol-vs-deepseek-v4-1-flash-r16-ddb6307b-4d1df4c8/per_game.csv"
+)
+TOPUP_DEEPSEEK_SOL_CSV = (
+    XPLAY_DIR
+    / "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-ddb6307b-a94c8ecd/per_game.csv"
+)
 
 CAP = 16
 ROUNDS = list(range(1, CAP + 1))
@@ -102,7 +110,12 @@ def load_83_ids():
     return {p["gameId"] for p in packet["pairs"]}, packet["pairs"]
 
 
-def model_totals(path, ids83, rounds_col="model_rounds", total_is_played=True):
+def model_totals(
+    paths,
+    ids83,
+    rounds_col="model_rounds",
+    total_is_played=True,
+):
     """Return (matched total rounds, denominator) for a model arm.
 
     total_is_played=True means the rounds column counts played rounds
@@ -111,14 +124,17 @@ def model_totals(path, ids83, rounds_col="model_rounds", total_is_played=True):
     """
     totals = []
     denom = 0
-    with open(path) as f:
-        for row in csv.DictReader(f):
-            if row["game_id"] not in ids83:
-                continue
-            denom += 1
-            if row["model_status"] == "matched":
-                value = int(row[rounds_col])
-                totals.append(value + 1 if total_is_played else value)
+    if not isinstance(paths, tuple):
+        paths = (paths,)
+    for path in paths:
+        with open(path) as f:
+            for row in csv.DictReader(f):
+                if row["game_id"] not in ids83:
+                    continue
+                denom += 1
+                if row["model_status"] == "matched":
+                    value = int(row[rounds_col])
+                    totals.append(value + 1 if total_is_played else value)
     return totals, denom
 
 
@@ -130,8 +146,16 @@ def load_series(ids83, pairs):
     sol_totals, sol_n = model_totals(SOL_CSV, ids83, total_is_played=True)
     ds_totals, ds_n = model_totals(DEEPSEEK_CSV, ids83, total_is_played=True)
     glm_totals, glm_n = model_totals(GLM_CSV, ids83, total_is_played=False)
-    sd_totals, sd_n = model_totals(SOL_DEEPSEEK_CSV, ids83, total_is_played=True)
-    dso_totals, dso_n = model_totals(DEEPSEEK_SOL_CSV, ids83, total_is_played=True)
+    sd_totals, sd_n = model_totals(
+        (SOL_DEEPSEEK_CSV, TOPUP_SOL_DEEPSEEK_CSV),
+        ids83,
+        total_is_played=True,
+    )
+    dso_totals, dso_n = model_totals(
+        (DEEPSEEK_SOL_CSV, TOPUP_DEEPSEEK_SOL_CSV),
+        ids83,
+        total_is_played=True,
+    )
     human_totals = [p["roundCount"] for p in pairs if p["matched"]]
     human_n = len(pairs)
 

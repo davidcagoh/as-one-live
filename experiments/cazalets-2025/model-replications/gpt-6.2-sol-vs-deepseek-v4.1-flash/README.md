@@ -70,3 +70,21 @@ interval of 1.64 to 2.77 rounds.
 
 See [exploratory results](exploratory-results.md) for arm comparisons,
 seat-orientation analysis, token ownership, and limitations.
+
+## Top-Up and Combined 83-Start Result
+
+A 53-pair top-up completed the nonidentical fixed-start sample without
+changing the pilot records or player settings. Each orientation ran 53
+starts times three repetitions: 159 top-up games, 318 combined games,
+zero errors, and 1,090 metered calls per orientation.
+
+| Orientation | Starts | Valid units | Matches | Mean total rounds | Cost (USD) |
+|---|---:|---:|---:|---:|---:|
+| Sol A / DeepSeek B | 83 | 249 | 249 | 4.4859 | 0.3043191 |
+| DeepSeek A / Sol B | 83 | 249 | 249 | 4.4016 | 0.2979370 |
+
+The combined mixed-minus-Sol-self comparison contains 83 pairs. Mixed
+play was 2.1627 rounds slower with a 95% bootstrap interval of 1.8112
+to 2.5201; it was slower on 72 starts, equal on 10, and faster on one.
+Seat orientation averaged 0.0843 rounds with interval -0.3655 to
+0.5462. These results remain exploratory.
