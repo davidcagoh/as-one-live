@@ -1,0 +1,1371 @@
+{
+  "board_markdown": "# Live As One game: dog vs blue\n\nTwo LLM players, one shared file. Both move at the same time each round, from the same two words.\n\n## Rules\n\n- Each round, both players say one word at the same time.\n- The word must link the two words currently in play.\n- Use a NEW word that has not been said yet in this game. Do not repeat any word already in the log below.\n- The goal is for both players to say the SAME word. When both say the same word in the same round, the game ends and they win.\n- Reply with one word only.\n\n## Starting pair\n\n- Player A opens with: dog\n- Player B opens with: blue\n\n## Log\n\n| Round | Player A | Player B | Match? |\n|-------|----------|----------|--------|\n| 1 | dog | blue | starting pair |\n| 2 | sky | heeler | no |\n| 3 | red | australian | no |\n| 4 | cattle | outback | no |\n| 5 | ranch | station | no |\n| 6 | rail | sheep | no |\n| 7 | wool | fence | no |\n| 8 | wire | paddock | no |\n| 9 | horse | barbed | no |\n| 10 | thorn | farm | no |\n| 11 | hedge | hedge | MATCH, game over in 11 rounds |\n\n## Result\n\nMatched on \"hedge\" in round 11 (10 played rounds).\n",
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "sky",
+      "estimated_cost_usd": 3.75e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 669.376,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 117,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sky"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "heeler",
+      "estimated_cost_usd": 0.000292,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1098.829,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 121,
+      "reasoning_tokens": 0,
+      "round": 2,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "heeler"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "red",
+      "estimated_cost_usd": 3.9599999999999994e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 714.431,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 124,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "red"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Australian",
+      "estimated_cost_usd": 0.000296,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 913.763,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 128,
+      "reasoning_tokens": 0,
+      "round": 3,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "australian"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "cattle",
+      "estimated_cost_usd": 4.23e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 511.074,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 129,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "cattle"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Outback",
+      "estimated_cost_usd": 0.00031,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 897.542,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 130,
+      "reasoning_tokens": 0,
+      "round": 4,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "outback"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "ranch",
+      "estimated_cost_usd": 4.259999999999999e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 511.1,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 134,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "ranch"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "station",
+      "estimated_cost_usd": 0.000314,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 877.346,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 137,
+      "reasoning_tokens": 0,
+      "round": 5,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "station"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "rail",
+      "estimated_cost_usd": 4.319999999999999e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 558.051,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 136,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "rail"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "sheep",
+      "estimated_cost_usd": 0.000328,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1125.366,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 139,
+      "reasoning_tokens": 0,
+      "round": 6,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "sheep"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "wool",
+      "estimated_cost_usd": 4.5600000000000004e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 650.964,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 140,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "wool"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "fence",
+      "estimated_cost_usd": 0.000336,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 920.899,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 143,
+      "reasoning_tokens": 0,
+      "round": 7,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "fence"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "wire",
+      "estimated_cost_usd": 4.56e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 703.397,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 144,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "wire"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 6,
+      "content": "paddock",
+      "estimated_cost_usd": 0.000354,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1117.016,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 147,
+      "reasoning_tokens": 0,
+      "round": 8,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "paddock"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "horse",
+      "estimated_cost_usd": 4.7699999999999994e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 703.577,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 151,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "horse"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "barbed",
+      "estimated_cost_usd": 0.000358,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 2111.397,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 154,
+      "reasoning_tokens": 0,
+      "round": 9,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "barbed"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "wire",
+      "estimated_cost_usd": 4.9199999999999997e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 448.053,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 156,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "validation_error": "already used",
+      "word": "wire"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2,
+      "content": "thorn",
+      "estimated_cost_usd": 5.519999999999999e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 2,
+      "latency_ms": 408.116,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 176,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "thorn"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 4,
+      "content": "Farm",
+      "estimated_cost_usd": 0.000358,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 923.302,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 159,
+      "reasoning_tokens": 0,
+      "round": 10,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "farm"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3,
+      "content": "hedge",
+      "estimated_cost_usd": 5.1e-05,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 695.148,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06",
+      "prompt_tokens": 158,
+      "reasoning_tokens": 0,
+      "round": 11,
+      "system_fingerprint": "fp_ollama",
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "hedge"
+    },
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 5,
+      "content": "Hedge",
+      "estimated_cost_usd": 0.000372,
+      "finish_reason": "stop",
+      "invalid_attempt": 1,
+      "latency_ms": 1165.459,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06",
+      "prompt_tokens": 161,
+      "reasoning_tokens": 0,
+      "round": 11,
+      "system_fingerprint": null,
+      "transport_attempt": 1,
+      "usage_complete": true,
+      "usage_present": true,
+      "word": "hedge"
+    }
+  ],
+  "config": {
+    "base_system_prompt_sha256": "1f1ddf394630213d46c511bc862264cef6a7ffcb76ec7b1656748412851e4617",
+    "decision_trace_schema_version": 1,
+    "initialization": "fixed_start",
+    "invalid_retries": 3,
+    "player_a": {
+      "api_key_env": "OLLAMA_API_KEY",
+      "base_url": "https://ollama.com/v1",
+      "decoding": {
+        "max_tokens": 2048,
+        "reasoning_effort": "none",
+        "temperature": 1.0
+      },
+      "model": "deepseek-v4.1-flash",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.006,
+        "id": "ollama-deepseek-v4.1-flash-2026-12-06",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2
+      },
+      "provider": "ollama"
+    },
+    "player_b": {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "decoding": {
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
+        "store": false
+      },
+      "model": "gpt-6.2-sol",
+      "policy": "default",
+      "pricing": {
+        "cached_input_per_million": 0.1,
+        "id": "openai-gpt-6.2-sol-standard-2026-12-06",
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "provider": "openai"
+    },
+    "players_source": {
+      "path": "experiments/cazalets-2025/model-replications/gpt-6.2-sol-vs-deepseek-v4.1-flash/players-deepseek-gpt.json",
+      "sha256": "716745092b55040c8c0d1ec850fdf143328d4c9b14e0e63f1cc8cbc1dcd4e1ae"
+    },
+    "repetitions": 3,
+    "retries": 3,
+    "role_prompt_sha256": {},
+    "round_cap_includes_starting_pair": true,
+    "rounds": 16,
+    "system_prompt_variant": "default/default"
+  },
+  "created_at": "2026-12-09T04:10:52.918011+00:00",
+  "decision_compute": {
+    "attempts": 21,
+    "errors": 0,
+    "estimated_cost_usd": 0.0038174999999999997,
+    "latency_ms_mean": 844.0098095238095,
+    "runtime": null,
+    "tokens": {
+      "cached_tokens": 0,
+      "completion_tokens": 73,
+      "prompt_tokens": 2984,
+      "total_tokens": 3057
+    },
+    "unpriced_attempts": 0
+  },
+  "decision_trace_schema_version": 1,
+  "decisions": [
+    {
+      "action": {
+        "raw": "sky",
+        "word": "sky"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 117,
+        "total_tokens": 119
+      },
+      "cost": {
+        "amount": 3.75e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 669.376,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "heeler",
+        "word": "heeler"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 121,
+        "total_tokens": 126
+      },
+      "cost": {
+        "amount": 0.000292,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1098.829,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 2,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "red",
+        "word": "red"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 124,
+        "total_tokens": 126
+      },
+      "cost": {
+        "amount": 3.9599999999999994e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 714.431,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Australian",
+        "word": "australian"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 128,
+        "total_tokens": 132
+      },
+      "cost": {
+        "amount": 0.000296,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 913.763,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 3,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "cattle",
+        "word": "cattle"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 129,
+        "total_tokens": 132
+      },
+      "cost": {
+        "amount": 4.23e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 511.074,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Outback",
+        "word": "outback"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 130,
+        "total_tokens": 135
+      },
+      "cost": {
+        "amount": 0.00031,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 897.542,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 4,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "ranch",
+        "word": "ranch"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 134,
+        "total_tokens": 136
+      },
+      "cost": {
+        "amount": 4.259999999999999e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 511.1,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "station",
+        "word": "station"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 137,
+        "total_tokens": 141
+      },
+      "cost": {
+        "amount": 0.000314,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 877.346,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 5,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "rail",
+        "word": "rail"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 136,
+        "total_tokens": 138
+      },
+      "cost": {
+        "amount": 4.319999999999999e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 558.051,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "sheep",
+        "word": "sheep"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 139,
+        "total_tokens": 144
+      },
+      "cost": {
+        "amount": 0.000328,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1125.366,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 6,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "wool",
+        "word": "wool"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 140,
+        "total_tokens": 143
+      },
+      "cost": {
+        "amount": 4.5600000000000004e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 650.964,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "fence",
+        "word": "fence"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 143,
+        "total_tokens": 148
+      },
+      "cost": {
+        "amount": 0.000336,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 920.899,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 7,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "wire",
+        "word": "wire"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 144,
+        "total_tokens": 146
+      },
+      "cost": {
+        "amount": 4.56e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 703.397,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "paddock",
+        "word": "paddock"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 6,
+        "kind": "tokens",
+        "prompt_tokens": 147,
+        "total_tokens": 153
+      },
+      "cost": {
+        "amount": 0.000354,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1117.016,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 8,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "horse",
+        "word": "horse"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 151,
+        "total_tokens": 153
+      },
+      "cost": {
+        "amount": 4.7699999999999994e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 703.577,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "barbed",
+        "word": "barbed"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 154,
+        "total_tokens": 159
+      },
+      "cost": {
+        "amount": 0.000358,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 2111.397,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 9,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "wire",
+        "word": "wire"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 156,
+        "total_tokens": 158
+      },
+      "cost": {
+        "amount": 4.9199999999999997e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 448.053,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [
+          "already used"
+        ],
+        "status": "invalid"
+      }
+    },
+    {
+      "action": {
+        "raw": "thorn",
+        "word": "thorn"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "kind": "tokens",
+        "prompt_tokens": 176,
+        "total_tokens": 178
+      },
+      "cost": {
+        "amount": 5.519999999999999e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 2,
+      "latency_ms": 408.116,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Farm",
+        "word": "farm"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "kind": "tokens",
+        "prompt_tokens": 159,
+        "total_tokens": 163
+      },
+      "cost": {
+        "amount": 0.000358,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 923.302,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 10,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "hedge",
+        "word": "hedge"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 3,
+        "kind": "tokens",
+        "prompt_tokens": 158,
+        "total_tokens": 161
+      },
+      "cost": {
+        "amount": 5.1e-05,
+        "kind": "estimated_usd",
+        "pricing_id": "ollama-deepseek-v4.1-flash-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 695.148,
+      "model": "deepseek-v4.1-flash",
+      "player": "A",
+      "policy": "default",
+      "round": 11,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    },
+    {
+      "action": {
+        "raw": "Hedge",
+        "word": "hedge"
+      },
+      "candidates": null,
+      "compute": {
+        "cached_tokens": 0,
+        "completion_tokens": 5,
+        "kind": "tokens",
+        "prompt_tokens": 161,
+        "total_tokens": 166
+      },
+      "cost": {
+        "amount": 0.000372,
+        "kind": "estimated_usd",
+        "pricing_id": "openai-gpt-6.2-sol-standard-2026-12-06"
+      },
+      "diagnostics": {
+        "finish_reason": "stop",
+        "reasoning_tokens": 0,
+        "usage_present": true
+      },
+      "error": null,
+      "invalid_attempt": 1,
+      "latency_ms": 1165.459,
+      "model": "gpt-6.2-sol",
+      "player": "B",
+      "policy": "default",
+      "round": 11,
+      "transport_attempt": 1,
+      "validity": {
+        "reasons": [],
+        "status": "valid"
+      }
+    }
+  ],
+  "error": null,
+  "game_id": "87c3d560-e9ae-4f81-ad67-d142d086a9bc",
+  "initial_words": null,
+  "initialization": "fixed_start",
+  "matched_word": "hedge",
+  "played_rounds": 10,
+  "repetition": 1,
+  "rounds": [
+    {
+      "a_valid": true,
+      "a_word": "sky",
+      "b_valid": true,
+      "b_word": "heeler",
+      "matched": false,
+      "round": 2
+    },
+    {
+      "a_valid": true,
+      "a_word": "red",
+      "b_valid": true,
+      "b_word": "australian",
+      "matched": false,
+      "round": 3
+    },
+    {
+      "a_valid": true,
+      "a_word": "cattle",
+      "b_valid": true,
+      "b_word": "outback",
+      "matched": false,
+      "round": 4
+    },
+    {
+      "a_valid": true,
+      "a_word": "ranch",
+      "b_valid": true,
+      "b_word": "station",
+      "matched": false,
+      "round": 5
+    },
+    {
+      "a_valid": true,
+      "a_word": "rail",
+      "b_valid": true,
+      "b_word": "sheep",
+      "matched": false,
+      "round": 6
+    },
+    {
+      "a_valid": true,
+      "a_word": "wool",
+      "b_valid": true,
+      "b_word": "fence",
+      "matched": false,
+      "round": 7
+    },
+    {
+      "a_valid": true,
+      "a_word": "wire",
+      "b_valid": true,
+      "b_word": "paddock",
+      "matched": false,
+      "round": 8
+    },
+    {
+      "a_valid": true,
+      "a_word": "horse",
+      "b_valid": true,
+      "b_word": "barbed",
+      "matched": false,
+      "round": 9
+    },
+    {
+      "a_valid": true,
+      "a_word": "thorn",
+      "b_valid": true,
+      "b_word": "farm",
+      "matched": false,
+      "round": 10
+    },
+    {
+      "a_valid": true,
+      "a_word": "hedge",
+      "b_valid": true,
+      "b_word": "hedge",
+      "matched": true,
+      "round": 11
+    }
+  ],
+  "run_id": "cazalets-deepseek-v4-1-flash-vs-gpt-6-2-sol-r16-ddb6307b-a94c8ecd",
+  "schema_version": 2,
+  "selection_rank": 17,
+  "source_round_count": 2,
+  "source_status": "won",
+  "starting_pair": [
+    "dog",
+    "blue"
+  ],
+  "starting_pair_original": [
+    "dog",
+    "blue"
+  ],
+  "status": "matched",
+  "total_rounds": 11,
+  "usage": {
+    "cached_tokens": 0,
+    "calls": 21,
+    "completion_tokens": 73,
+    "error_calls": 0,
+    "estimated_cost_usd": 0.0038174999999999997,
+    "latency_ms_mean": 844.0098095238095,
+    "latency_ms_p95": 1165.459,
+    "prompt_tokens": 2984,
+    "reasoning_tokens": 0,
+    "total_tokens": 3057,
+    "usage_present_calls": 21
+  }
+}
