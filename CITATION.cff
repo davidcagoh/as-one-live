@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software or its archived results, cite this repository and the upstream Cazalets work."
+message: "If you use this software or its archived results, cite the As One paper, this repository, and the upstream Cazalets work."
 title: "As One Live: Comparing how agents play As One"
 type: software
 authors:
   - family-names: Goh
-    given-names: David
+    given-names: Cheng Arn David
 version: 0.1.0
 date-released: 2026-12-06
 url: "https://github.com/davidcagoh/as-one-live"
@@ -16,6 +16,15 @@ keywords:
   - word synchronization
   - large language models
   - agent evaluation
+preferred-citation:
+  type: article
+  title: "Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One"
+  authors:
+    - family-names: Goh
+      given-names: Cheng Arn David
+  year: 2026
+  doi: "10.48550/arXiv.2612.15785"
+  url: "https://arxiv.org/abs/2612.15785"
 references:
   - type: conference-paper
     title: "Human Alignment: How Much Do We Adapt to LLMs?"

@@ -3,6 +3,10 @@
 A reproducible research harness and archived evidence for studying how
 different kinds of agents play the cooperative word game **As One**.
 
+This repository accompanies [Running a Lap Until LLMs Output the Same
+Word: Language Models Converge Faster and More Directly Than Humans in
+As One](https://arxiv.org/abs/2612.15785), arXiv:2612.15785.
+
 The public artifact contains:
 
 - The Cazalets et al. 2025 human-human and human-GPT-4o data extraction
@@ -10,10 +14,11 @@ The public artifact contains:
 - Staged identical-model and cross-model LLM experiments
 - Archived raw runs, reports, token accounting, and stage-gate evidence
 - Analysis code for semantic trajectories and policy comparisons
+- The arXiv v1 paper source, Markdown sections, figures, and compiled PDF
 
-**Evidence status:** research artifact, not a peer-reviewed paper.
-Current model-panel results are exploratory. The project does not claim
-general LLM superiority or a universal model ranking.
+**Evidence status:** arXiv preprint, not peer reviewed. The findings
+apply to the tested models, prompts, and game conditions. The project
+does not claim general LLM superiority or a universal model ranking.
 
 ## Repository Map
 
@@ -51,8 +56,8 @@ docs/
   beads/               Sanitized public tracker snapshot
 
 paper/
-  manuscript/          Canonical Markdown sections, bibliography, assets
-  latex/               Generated-source build, layout, and verifier
+  redrafts/            Markdown paper sections and compiled PDF
+  latex/               arXiv v1 LaTeX source, bibliography, and figures
 
 .staged-eval/          Stage-gate evidence for expensive runs
 tests/                 Standard-library unit tests
@@ -68,6 +73,8 @@ without adding runtime dependencies.
 
 Start here:
 
+- [Paper on arXiv](https://arxiv.org/abs/2612.15785)
+- [Compiled paper PDF](paper/redrafts/as-one-full-paper.pdf)
 - [Research program](docs/research-program.md)
 - [Architecture](docs/architecture.md)
 - [Experiment conventions](docs/experiment-conventions.md)
@@ -219,22 +226,23 @@ Detailed records:
 
 ## Claims Ladder
 
-- **Supported within this artifact:** the harness executes valid,
-  fully traced games and self-play reproduces rapid convergence. The
-  preregistered GLM-5.3 fixed-start comparison also supports higher
-  path efficiency than the human baseline under its frozen
-  two-of-three-embedding rule.
-- **Exploratory:** mixed-model dyads converge more slowly than
-  identical-model dyads while retaining nearly all matches; other
-  dyads, initializations, and trajectory-shape measures remain
-  exploratory.
+- **Reported in the paper:** in the tested conditions, model pairs
+  matched in nearly every game and converged faster than the human
+  baseline. Cross-model pairs were slower than self-play pairs but
+  still faster than humans. Paired by starting pair, model trajectories
+  had higher path efficiency than human trajectories in 26 of 27
+  population-by-embedding comparisons.
+- **Open:** the causal mechanism, whether the result generalizes to
+  other model families or training objectives, and whether a
+  JEPA-trained player behaves differently.
 - **Not established:** LLMs are generally better than humans, one model
   is universally better, path efficiency generalizes to every model or
   initialization, there is one universal trajectory signature, or seat
   has a population-level advantage.
 
-The authoritative claim status and promotion rules are in the
-[research claim register](docs/research-claims.md).
+The paper is the authoritative statement of the current claims. Earlier
+analysis records and claim-status notes remain in the repository as
+project history.
 
 ## Reproduction
 
@@ -279,25 +287,26 @@ The suite covers environment loading, provider-key routing, dataset
 ordering, invalid-word feedback, token accounting, decision traces,
 result completeness, mixed-player configuration, and stage gates.
 
-## Inspection Paper
+## Paper
 
-Canonical paper prose lives in `paper/manuscript/`. Citations use
-Pandoc keys such as `[@cazalets2025human]`, footnotes use `[^name]`,
-and figures live in `paper/manuscript/assets/`.
+The paper is available on
+[arXiv](https://arxiv.org/abs/2612.15785). The Markdown sections and
+compiled PDF are in [`paper/redrafts/`](paper/redrafts/). The arXiv v1
+LaTeX source, bibliography, style files, and figures are in
+[`paper/latex/`](paper/latex/).
 
-Build and verify the PDF with:
+Build the PDF from the LaTeX source with:
 
 ```bash
-python3 paper/latex/build.py
-python3 paper/latex/verification/verify.py
+cd paper/latex
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
 ```
 
-The verifier rejects stale canonical sources, changed generated files,
-unknown citations, unmatched footnotes, broken local links, and LaTeX
-errors. The inspection PDF is `paper/latex/as-one-paper.pdf`. See
-[paper/README.md](paper/README.md), [paper/reproducibility.md](paper/reproducibility.md),
-and [paper/verification-report.md](paper/verification-report.md) for the
-workflow, data availability, and verification evidence.
+`acl.sty` already sets the bibliography style, so `main.tex` does not
+contain a separate `\bibliographystyle` command.
 
 ## Data, Licensing, and Secrets
 
@@ -322,12 +331,29 @@ workflow, data availability, and verification evidence.
   samples, initialization regimes, and provider controls.
 - Provider sampling defaults and reasoning controls differ by model and
   are frozen in each configuration.
-- Path-efficiency support is limited to GLM-5.3 fixed-start self-play
-  and the frozen qualifying-game rule. Other trajectory metrics remain
-  exploratory.
+- Path efficiency is measured on qualifying matched games with at
+  least four total rounds. The aggregate paired comparison is positive
+  in 26 of 27 population-by-embedding comparisons, with 18 of 27
+  intervals excluding zero. Cross-model differences are smaller than
+  self-play differences, and several self-play comparisons rest on few
+  paired starts.
 
 ## Citation
 
-Citation metadata is in [CITATION.cff](CITATION.cff). Cite the upstream
-Cazalets publications and source repository when reusing the human or
-human-bot data.
+Cite the paper as:
+
+```bibtex
+@misc{goh2026running,
+  title = {Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One},
+  author = {Cheng Arn David Goh},
+  year = {2026},
+  eprint = {2612.15785},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2612.15785}
+}
+```
+
+Repository citation metadata is in [CITATION.cff](CITATION.cff). Cite
+the upstream Cazalets publications and source repository when reusing
+the human or human-bot data.
