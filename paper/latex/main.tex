@@ -1,0 +1,229 @@
+% As One -- arXiv preprint version (v1), non-anonymized, full content
+% Sources (faithful conversion, no rewriting):
+%   title.md; abstract-redraft-v2.md; introduction-redraft-v2.md;
+%   related-work-redraft-v2.md; section-3-redraft.md (Methods);
+%   results-redraft.md; discussion-redraft.md; conclusion-redraft-v2.md
+%   in ~/workspace/as-one-pilot/
+% Style files: acl.sty, acl_natbib.bst from the official ACL style
+%   repository (github.com/acl-org/acl-style-files, master, Dec 2026).
+% This is the twin of submission/acl-arr/main.tex (the anonymized ARR
+%   version), with review mode off and the author line added. Content
+%   is identical. No page limit applies on arXiv; this is the full
+%   7-page two-column content as written.
+% Compile with: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%   (arXiv also compiles LaTeX source server-side on upload.)
+
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One}
+
+\author{Cheng Arn David Goh \\
+  Department of Computer Science, University of Toronto \\
+  \texttt{daveed@cs.toronto.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask whether language models live in the same semantic world as humans, a question As One makes observable, since two players must converge on the same word with no direct communication. We had three large language models, Sol, DeepSeek, and GLM-5.3, play against copies of themselves and against each other, in free-choice games and on the 83 nonidentical starting pairs from the Cazalets human baseline, and we measured convergence in rounds and directness with path efficiency in MiniLM, Word2Vec, and GloVe. Model pairs matched in nearly every game and in two to three rounds where humans took about eight, with cross-play slower than self-play but still faster than humans. Paired by starting pair, model trajectories were more efficient than human trajectories in 26 of 27 population-by-embedding comparisons. The results support the Platonic Representation Hypothesis as a behavioral finding and leave the causal mechanism open for a player trained with the Joint Embedding Predictive Architecture (JEPA) objective.
+\end{abstract}
+
+\section{Introduction}
+
+Two people who cannot communicate must say the same word at the same time. When they succeed, it feels like a small piece of telepathy, and when they fail, the misses show how differently two minds can carve up the same world. Language models live in yet a different kind of world, one where words are points in a continuous space. Hence, the question of whether they share our semantic world can be asked concretely, by putting two of them in a game and watching what they do.
+
+We pursue the following \textbf{Research Question}: Do language models live in the same semantic world as humans? We ask this in the As One word game, where two players must converge on the same word with no direct communication. By playing LLMs against each other, we probe the similarities between their semantic worlds, and explore a lens with which to analyse it.
+
+\textbf{Hypothesis 1.} Pairs of large language models will take fewer rounds to output matching words than human players in As One. The space of word embeddings is continuous, which should allow a model to determine ``middle words'' as good guesses. They should reach As One more quickly than humans, whose answers rely on word associations that can be highly personal. This advantage should be strongest when a large language model is playing against a copy of itself.
+
+\textbf{Hypothesis 2.} Distances in embedding space allow us to directly observe the convergence behavior of the output words of LLMs compared to the output words of humans. This would support our belief that LLMs receive an advantage from the fact that they see words in continuous embedding spaces. If the behavior remains pronounced when the players are two different LLMs, this offers support for the Platonic Representation Hypothesis that there exists a shared universal semantic world that LLMs learn.
+
+Language models converge on the same word far faster than humans do, and they take a more direct path to get there. On the same starting words, model pairs matched in two to three rounds where humans took about eight, and they matched in nearly every game where humans matched in three out of four. The advantage remained when two different models played each other, though it was smaller there than when a model played a copy of itself.
+
+As One is a party game by Clarendon Games (2025) that also became a viral TikTok trend in late 2026. It has also been documented as the improv exercise Convergence or Mind Meld (Hall, 2014) \citep{hall2014mindmeld} and used in academic literature as the Word Synchronization Challenge \citep{cazalets2025benchmark}, whose results we use to inform our human baseline. The idea that different models might learn the same semantic world is the Platonic Representation Hypothesis \citep{huh2024platonic}, which has so far been tested by comparing representations rather than by watching models behave. Cazalets and colleagues supply the human baseline and the prompted-model comparison. Our contribution is to run current model pairs on the game in both free-choice and fixed-start conditions against that baseline and measure how their words move toward the match.
+
+The argument runs in two steps. First, standard games show a clear advantage for LLMs, and fixed-start games on the human starting pairs control for the tendency of models to open with the same few words. Second, we measure how efficiently each pair's words move toward the match, paired by starting pair across three embeddings, so the comparison holds the opening words fixed. The test that matters most in this case is cross-play (between different models), since two different models share no weights.
+
+Section 2 positions this study against prior work, covering representations and the Platonic Representation Hypothesis, the game itself, tacit coordination, and word-association norms. Section 3 specifies the game setup, the human baseline, and the model conditions, including how path efficiency is measured. Section 4 reports the results, first convergence and then directness, and Section 5 examines the limitations and the competing explanations for the self-play advantage. Section 6 concludes with the claims these analyses license and the next step: a player trained with the Joint Embedding Predictive Architecture (JEPA) objective.
+
+\section{Related Work}
+
+In this section, we outline a few threads of related academic work.
+
+\paragraph{Representations and the Platonic Representation Hypothesis (PRH).}
+The PRH is a machine learning idea suggesting that as AI models grow larger and more capable, their internal ways of representing information converge toward a shared, underlying ``map'' of reality, across different models and modalities \citep{huh2024platonic}. \citet{lecun2022path} proposed joint-embedding predictive architectures (JEPA) as world models that predict target representations in latent space, with the proposed advantage that it directly learns representations corresponding to a universally shared statistical model of reality. JEPA has been adapted to language training as an early preprint \citep{huang2025llm-jepa}.
+
+We argue that word-association behaviors help us test support for the PRH in the language realm, which has been debated of late: while \citet{grand2022semantic} showed that semantic projection over word embeddings recovers rich human feature judgments, \citet{groger2026aristotelian} show that after permutation-based null calibration, global spectral convergence largely disappears and only local neighbourhood similarity survives. (They propose an Aristotelian view where networks converge to shared local neighbourhood relationships rather than global geometry.) Complicating the picture, \citet{koepke2026plato} find that cross-modal alignment is coarse and saturates with model strength, while \citet{herbst2026alignment} reply that alignment persists with clean captions and peaks in later layers.
+
+Back to JEPAs, \citet{balestriero2026platonic} prove that JEPAs trained on different modalities learn the same representation up to one rotation when positive pairs are good views of one scene. They argue that next-token prediction is a JEPA with bad views. (This directly motivates a JEPA player as a natural follow-up for this paper.) We leave a more focused investigation of JEPA players and PRH alignment as follow-ups for this study. Unlike this thread, our work tests the hypothesis behaviourally rather than representationally, through the words players output over rounds instead of a direct comparison of internal representations.
+
+\paragraph{The board game As One.}
+Earlier described as the improv comedy exercise Convergence or Mind Meld (Hall, 2014) \citep{hall2014mindmeld}, Clarendon Games published As One as a party game in 2025, where players choose a word from five random word cards, play them simultaneously, and must shout a word ``linking them'', getting up to three tries to shout the same word to score a point. This was popularized in the TikTok trend ``Running a lap until we say the same word'' in late 2026.
+
+\paragraph{LLMs in games of tacit coordination.}
+As One is an example of a tacit coordination problem, specifically Schelling's focal-point problem, where picks are expected to be focal, salient, or obvious \citep{schelling1960strategy}. \citet{aharon2026tacit} give the first large-scale focal-point evaluation of LLMs, testing more than twenty models on cooperative and competitive games with human baselines. They find that LLMs often match or outperform humans while failing on numerical and culturally nuanced salience. Unlike their focus on games that are single-shot with multiple-choice focal points, we test iterative word convergence in As One.
+
+In the word association space, \citet{dedeyne2019swow} established large-scale human association norms, while \citet{xiao2025mental} found that LLM lexicons reproduce semantic relatedness, finding that the same lexicons compress association entropy while missing some human demographic variation. Our work naturally extends this line of questioning.
+
+\paragraph{Word synchronization and convention-forming behaviors by LLMs.}
+Baselines for human-and-LLM-comparison arise from Cazalets and Dambre \citep{cazalets2025benchmark} (revised in January 2026), who work with an adaptation of As One they call the Word Synchronization Challenge. Cazalets and colleagues \citep{cazalets2025human} further compare human-human and human-GPT-4o play, where human-LLM games converged less often and saw LLM players choose words more similar to the partner's previous word. In some coordination games, LLMs do worse than humans, as \citet{gevers2026concept} demonstrate on the board game Concept, and in other cases, they outperform humans as a trainable skill, as \citet{deshpande2026codenames} show in the game Codenames. Unlike this thread, our work pertains to the trajectories of the words output over the rounds of the game. This illuminates the round-wise dynamics of human and LLM As One players beyond the fact of convergence itself.
+
+\paragraph{Null models and confounds.}
+\citet{parikh2026oneword} supplies the null model to our experiment, finding that across 105 models on single-turn ``pick a word'' prompts, one answer takes 80 percent or more in 28 of 96 categories. That is, shared modal priors alone can produce convergence without any mutual adjustment. \citet{rodriguez2026lexicon} show that LLM word associations mirror human frequency and concreteness trends across temperatures, while larger models emulate a single prototypical human and higher temperature increases variability. Hence, temperature settings must be reported alongside claims of convergence.
+
+The naming-game literature shows the same coordination logic at population scale, since \citet{ashery2025conventions} find that LLM populations spontaneously converge on conventions, while \citet{barrie2025leakage} object that such emergent behaviours are observationally equivalent to data leakage. (This objection applies to our emergent-convergence claim as well; we thus report our result as a behavioral finding.) Unlike this thread, our work tests coordination iteratively rather than in a single shot, and we control for initial convergence with fixed-pair experiments.
+
+\section{Protocol and Methods}
+
+\subsection{Setup and Conventions of the As One word game}
+
+As One is a party game by Clarendon Games similar to the viral TikTok trend ``Running a lap until we say the same word''. Two players try to say the same word at the same time. In our setup, aligned with the Cazalets dataset \citep{cazalets2025benchmark}, both players receive the same pre-round snapshot with the rules of the game and a list of words that have been used, including the most recent pair of words. Both players submit a word (validated as a new lowercased alphabetic token with three tries for invalid submissions), which is revealed simultaneously. A pair of players wins only when both submit the same valid, new word in that round.
+
+We cap the total number of rounds at 16 as in the Cazalets dataset. We first allow players to choose any starting words for the first round. We then run a second experiment where the LLM players are given fixed words for round 1, matched to an observed human game in the Cazalets dataset. This allows us to isolate the effect of LLM-moves in As One beyond choices that are simply most likely in distribution; under free choice, we found that models tend to output the same few frequent starters.
+
+\subsection{Measurements}
+
+The study has two parts. The first part compares how quickly pairs converge over both free-word games and fixed-starting-word games. The second part compares how ``directly'' the words converge. To do this, we measure the cosine embedding distances between each pair of words submitted by the players each round. This forms a trajectory of embedding distances from the starting words to the end of the game (frequently ending in a match---where embedding distance is zero). We compute a metric we call ``path efficiency'': the net reduction in embedding distance divided by the total variation along the trajectory, such that a value of 1 means monotone movement toward the match. We then compare the LLM-played games to a human baseline derived from Cazalets and colleagues \citep{cazalets2025human}. To keep the effects measurable, we only consider games of at least four rounds. (Games won on the second round, for example, have a path efficiency that is trivially 1.)
+
+\subsubsection{Path efficiency}
+
+We embed each matched game's simultaneous word sequence and compute cosine distance at every round. We use three embeddings so the result does not rest on one representation. Word2Vec \citep{mikolov2013wordvec} and GloVe \citep{pennington2014glove} use exact, lowercased lookup. MiniLM (\texttt{all-MiniLM-L6-v2}) uses the pinned revision \texttt{1110a243fdf4706b3f48f1d95db1a4f5529b4d41} \citep{sentence_transformers_minilm}. MiniLM covers every word in the data; a game with any out-of-vocabulary word for GloVe and Word2Vec is excluded.
+
+Let $d_t$ be the distance at round $t$, with $d_0$ the opening words and $d_T$ the match. Path efficiency is
+\begin{equation}
+\mathrm{PE}
+= \frac{\lvert d_0-d_T\rvert}
+{\sum_{t=0}^{T-1}\lvert d_{t+1}-d_t\rvert}.
+\label{eq:pe}
+\end{equation}
+The numerator is net reduction, the distance covered from the opening words to the match. The denominator is total variation, the sum of every round-to-round distance change. A value of 1 denotes monotone movement. Lower values indicate wandering relative to net progress. Embedding scale has no effect, because the ratio cancels the initial distance.
+
+\subsection{Human baseline}
+
+Human evaluation uses the public English human-human games from the Word Synchronization Challenge \citep{cazalets2025human}. The baseline contains 87 games' words and round counts, including 78 wins and 9 in-progress records. Humans chose first words freely before playing simultaneously, and we similarly run 87 free-choice games where the LLMs can choose any starting word.
+
+In our fixed-starting-word games, we start LLM players with words that the humans started with in their first round. After removing 4 cases where humans started with the same word, this left 83 nonidentical starts as our control.
+
+\subsection{Model conditions and repeated units}
+
+We tested three model families, where we got them to play against a copy of themselves, and play against each other.
+\begin{itemize}
+\item Sol (\texttt{gpt-6.2-sol}, OpenAI API) used low reasoning effort, \texttt{max\_completion\_tokens=2048}, and \texttt{store=false}.
+\item DeepSeek (\texttt{deepseek-v4.1-flash}, Ollama Cloud) used no reasoning effort, and 2048 maximum tokens.
+\item GLM (\texttt{glm-5.3}, Ollama Cloud) used low reasoning effort, and 2048 maximum tokens.
+\end{itemize}
+All use the default prompt policy and temperature settings (1.0 where applicable). Manifests record exact prompts, settings, and dataset hashes.
+
+Each model unit is repeated thrice to average out sampling noise: for instance, 83 games with fixed starting pairs times three repetitions is 249 units, whereas we play a total of 87 times three is 261 units of free-choice games. We average the results within source starting words or free slot, before bootstrap resampling. (In this way, one hard starting word cannot dominate the result through its repetitions.)
+
+We compared each of the nine model populations with matched historical human-human play, subtracting the human value from the model value and averaging repetitions within canonical starting pair before resampling. Paired differences use bootstrap resampling, with 5,000 replicates, seed 20251205, and two-sided 95\% percentile intervals on the mean.
+
+One free-choice Sol/DeepSeek unit had a protocol failure. We kept the record but excluded it from the valid count. That leaves 260 units.
+
+\subsection{Exclusions and limitations}
+
+As earlier mentioned, we excluded four fixed-start pairs because both words were identical, and one Sol/DeepSeek free-choice game had a protocol failure leaving 260 of 261 units. We consider the path efficiency of a trajectory when the game matched and lasted at least four rounds. We accept that length may be confounded with path efficiency.
+
+We acknowledge that the harness used to play the LLM games differs from the historical interface and population used for our human baseline. We also acknowledge that path efficiency is a descriptive behavioral summary under a chosen embedding, leaving investigations into internal representation and causal mechanism for future work.
+
+\section{Results}
+
+We find support for both hypotheses: compared to pairs of humans playing As One, pairs of LLM players converged more often and more rapidly within the 16-round cap. Moreover, the embedding distances between words chosen by LLMs shrank along more direct trajectories. These results were strongest when the LLMs played against copies of themselves, as opposed to playing against different models.
+
+\subsection{Convergence Results}
+
+\textbf{Hypothesis 1.} Pairs of large language models will take fewer rounds to output matching words than human players in As One. The space of word embeddings is continuous, which should allow a model to determine ``middle words'' as good guesses. They should reach As One more quickly than humans, whose answers rely on word associations that can be highly personal. This advantage should be strongest when a large language model is playing against a copy of itself.
+
+From Cazalets and colleagues' dataset, our baseline of human games reports 65 matches in 87 games (74.7\%, capped mean 7.64 rounds). In contrast, our experiment with LLM players matched 99.2\% to 100\% with capped means from 1.79 to 4.39 rounds.
+
+As in \citet{parikh2026oneword} (see Section 2), we find that LLM players' first-round outputs concentrated on a small set of frequent words, suggesting a peaked-prior confound to the superior convergence behavior.
+
+This leads us to the findings of our fixed-start experiments, where the LLM-player games are initialized with fixed words identical to the human games in Cazalets' benchmark. After removing the games where the first-round words are already identical, humans matched in 61 of 83 cases (73.5\%), with a round-16 censored mean of 7.96 total rounds. On the same 83 starts, 100\% of LLM games converged within the 16-round cap.
+
+Games where both players were run by the same model: the censored means were 2.28 rounds for GPT 6.2 Sol, 2.67 for DeepSeek 4.1 Flash, and 2.98 for GLM-5.3, after averaging repetitions within each start and giving the 83 starts equal weight.
+
+Games where different LLMs played on either side were slower than self-play but remained faster than human play. Going off all 83 starts, Sol/DeepSeek games averaged 4.49 and 4.40 rounds (since games were repeated swapping the models in Player A and Player B designations). This is an average of 2.16 rounds slower (95\% bootstrap interval [1.81, 2.52]) than Sol-Sol games, slower on 72 starts, equal on 10, and faster on 1. Swapping the models between seats made little difference (0.08 rounds on average, interval crossing zero). Games with GLM 5.3 matched 98.8\% to 100\% and averaged 3.71 to 4.44 rounds across 249 repeated units per arm.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{act1-cumulative-convergence-v4.png}
+\caption{Cumulative convergence on fixed starts. Across the 83 nonidentical human starting pairs, each curve shows the fraction matched by each total round. Human games matched in 61 of 83 cases (73.5\%). Sol, DeepSeek, and GLM-5.3 self-play all reached 100\% within the cap. Cross-play reached 100\% more gradually, both orientations by round 15.}
+\label{fig:convergence}
+\end{figure}
+
+\subsection{Path efficiency results}
+
+\textbf{Hypothesis 2.} Distances in embedding space allow us to directly observe the convergence behavior of the output words of LLMs compared to the output words of humans. This would support our belief that LLMs receive an advantage from the fact that they see words in continuous embedding spaces. If the behavior remains pronounced when the players are two different LLMs, this offers support for the Platonic Representation Hypothesis that there exists a shared universal semantic world that LLMs learn.
+
+As in Section 3, we compute path efficiency as the net reduction from the opening pair to the terminal match, divided by total variation along the path. In this manner, higher values indicate less backtracking for the same net progress.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{path-efficiency-explainer-labeled.png}
+\caption{Path efficiency explainer. Two real MiniLM trajectories. The left panel shows a GLM-5.3 self-play game moving from one/apple to jam/jam with total variation 0.70 and path efficiency 1.00. The right panel shows a human game moving from dog/cat to foot/foot, with total variation 1.58 and path efficiency 0.21. A higher path efficiency means more of the observed distance reduction proceeds with fewer reversals.}
+\label{fig:explainer}
+\end{figure}
+
+For this computation, we excluded games with words that did not exist in the vocabularies of Word2Vec and GloVe. 74 of 87 human and 249 of 261 GLM games qualified for Word2Vec, 79 of 87 human and 252 of 261 GLM games qualified for GloVe, while MiniLM had embeddings for all games' words.
+
+We also ruled that games had to have at least four rounds for our calculation to avoid short games contributing trivial path efficiency measurements to our analysis. Across our 9 game configurations (3 self-play and 6 cross-model play), qualifying games numbered from 10 to 130 per configuration on MiniLM.
+
+Our experiments find that model trajectories are more direct than human trajectories. Pairing each model population against the human baseline by starting pair, after averaging repetitions within a pair and resampling, the paired difference was positive for 26 of the 27 population-by-embedding comparisons, ranging from +0.012 to +0.493, with 18 of the 27 intervals excluding zero. The difference was largest in self-play, reaching +0.493 for Sol-Sol on MiniLM, though the largest differences rest on only 2 to 4 paired starts, since few self-play games run long enough to qualify. Cross-play differences were smaller, from +0.012 to +0.172, and their intervals often crossed zero.
+
+Figure 3 shows the same comparison descriptively across all ten populations, with humans lowest in every embedding and the self-play advantage clearest in MiniLM and Word2Vec. Human-human play has the lowest mean in every embedding (MiniLM 0.555, n=34; Word2Vec 0.577, n=28; GloVe 0.467, n=30). Self-play means are highest in MiniLM (0.726 to 0.750) and nearly so in Word2Vec (0.753 to 0.844, against a mixed range of 0.682 to 0.755). In GloVe the ordering is less clean, since GLM self-play falls inside the mixed range at 0.573 and Sol/DeepSeek cross-play is lowest among the models at 0.527 to 0.533.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{path-efficiency-dotplot-three-embedding-v3.png}
+\caption{Path efficiency across ten populations, in MiniLM, Word2Vec, and GloVe. Each point shows mean path efficiency over qualifying matched games, with a 95\% bootstrap confidence interval, and rows share the MiniLM order. Human-human play has the lowest mean in every panel (MiniLM 0.555, n=34; Word2Vec 0.577, n=28; GloVe 0.467, n=30). Self-play means are highest in MiniLM and Word2Vec, while in GloVe GLM self-play falls inside the mixed range. Denominators differ across panels because Word2Vec and GloVe exclude games with words missing from their vocabularies.}
+\label{fig:dotplot}
+\end{figure}
+
+\section{Discussion}
+
+We find that As One games where LLMs played against copies of themselves matched more often and sooner than the human baseline. Performance-wise, games played by two different LLMs fell between self-play and human-play. The same pattern is true of path-efficiency, the metric we define for whether LLMs take direct paths to a convergent answer compared to humans.
+
+The results suggest that different LLMs might have different internal representations for the same words, or different search/convergence policies for this word synchronization game. Perhaps when both players are the same LLM, they have immediate access to a salient bridge word, more stable successive guesses due to correlated distributions, or simply require less exploratory movement before coordination. More cynically, if both players sample under the same prompt and snapshot, correlated outputs or prompt-conditioned preferences can make agreement and direct paths more likely. Further work could measure internal states or investigate the effect of search/reasoning budgets with the goal of identifying a causal mechanism. This would complement our computed metric of path efficiency, which describes movement in an external, embedding-defined space rather than an internal activations or states.
+
+\subsection{Limitations}
+
+The experimental harness held constant the prompt and configurations for LLM calls in our experiment. We also ensured that fixed-start games had models starting off with the Round-1 words as the human baselines. That said, broader interaction conditions retain their original differences, such as the precise interface and instructions the humans received. Our Model players receive an explicit instruction to choose a new linking word and allow for a different retry and error environment for entries that cannot be parsed. Given these differences in task delivery, we may not declare a general superiority of LLMs to humans in the As One game.
+
+As discussed in Section 4, the fact that some games are played by a model against a copy of itself presents a source of confounding in the form of prompt and decoding correlation. The shared conditions received by two model instances (game progress and default prompt, temperature, and generation settings) can produce similar lexical preferences and early agreement even when a common human-like semantic geometry is absent. The design has no neutral-prompt condition, temperature series, seed manipulation, or response-distribution control that would separate semantic similarity from correlated policy output. We run mixed-model games as useful context but do not yet isolate causal mechanisms for the high path-efficiency of self-play games.
+
+We also acknowledge that the path efficiency result is constrained by the need for games with at least four total rounds, and thus may be confounded by the length of the game.
+
+Finally, in selecting three different embeddings (Word2Vec, GloVe and MiniLM), we provide support for the robustness of our result; however, some games had words absent from Word2Vec or GloVe and so we could not include those in our path efficiency computations. Moreover, Word2Vec's 95\% interval crossed zero.
+
+\subsection{Future work}
+
+Further work investigating causal mechanisms with rigor should separate policy from representation. A controlled program could vary prompt neutrality, decoding temperature, seeds, candidate access, and exploration instructions while holding fixed starts and response constraints constant. A new human baseline can also be rerun with a precise matching interface identical to how we presented the game to LLMs.
+
+At the representation level, the current scores are only a bridge to stronger questions. A future study could compare As One behavior with measures of cross-model representational alignment in word tokens (such as Procrustes) or on common stimuli and test whether either entails the other. Studying internal representations strengthens interrogation of The Platonic Representation Hypothesis, which posits increasing alignment toward a shared statistical model of reality \citep{huh2024platonic} beyond the behaviors we describe.
+
+JEPA offers another future comparison \citep{assran2023ijepa}. A defensible test could implement a JEPA-based player with a fixed predictor, latent target, action rule, vocabulary, prompt, and search budget, then compare it with next-token LLMs under the same interface. This can test whether the JEPA learning objective indeed impacts As One convergence behavior as would be expected of a model with a good-view advantage. Measuring the alignment of internal representations and prospectively linking them to behavioral trajectories would be an even stronger test for the PRH.
+
+\section{Conclusion}
+
+We asked whether language models live in the same semantic world as humans, and we asked it concretely in As One, where two players must converge on the same word with no direct communication. The game turns an abstract question about shared meaning into something observable: pairs either find the same word, and their words either move directly toward each other or wander.
+
+We had three large language models, Sol, DeepSeek, and GLM-5.3, play against copies of themselves and against each other, in free-choice games and on the 83 nonidentical starting pairs from the Cazalets human baseline. We measured convergence in rounds and directness with path efficiency, the net reduction in embedding distance divided by total variation along the trajectory, in MiniLM, Word2Vec, and GloVe.
+
+Model pairs converged more often and faster than humans, and their trajectories were more direct. In free-choice games, model means ranged from 1.79 to 4.39 rounds against 7.64 for humans. Given the peaked first-word prior, we also ran fixed-start games, where model populations matched 98.8\% to 100\% of their games, with self-play means from 2.28 to 2.98 rounds and cross-play means from 3.71 to 4.49, again beating out humans who matched in 61 of 83 games with a censored mean of 7.96 rounds. Model trajectories were more efficient than human trajectories in 26 of 27 population-by-embedding comparisons.
+
+Two different models still converge more directly than humans, which is what a shared semantic world would predict, while the self-play advantage is the largest and the least clean, since two copies of one model share a prompt and a decoding policy as well as a representation. This paper thus supports the Platonic Representation Hypothesis as a behavioral finding and leaves the question of causal mechanism/internal representations open.
+
+A next possible step is a JEPA player, to test whether the good-view advantage behind the Platonic Representation Theorem shows up in convergence behavior. Representation alignment should be measured alongside it, so that behavior and geometry are tested separately rather than one standing in for the other. A controlled program should also vary prompt neutrality, temperature, seeds, and candidate access, and rerun the human baseline under the same interface the models receive.
+
+% NOTE: ACL requires a standalone section titled "Limitations" here,
+% after the conclusion and before the references. It is not included
+% because the redrafts do not contain one; add it before submitting.
+
+\bibliography{references}
+
+\end{document}
