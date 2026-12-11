@@ -1,0 +1,15 @@
+# Conclusion (redraft v2)
+
+> Notes for David. Drafted from Alpcan's Template 5 (arXiv:1907.12204): a mini paper condensing the work, then future directions. Four moves: background and problem, model and methods, verbal summary of results with implications, future directions. Supersedes the 8 December draft in two places: the path-efficiency finding is now the aggregate paired result across all nine populations, not the GLM-only comparison, and the JEPA player is stated without preregistration apparatus, per your 8 December framing call. "Pair" throughout, no "dyad".
+
+## Conclusion
+
+We asked whether language models live in the same semantic world as humans, and we asked it concretely in As One, where two players must converge on the same word with no direct communication. The game turns an abstract question about shared meaning into something observable: pairs either find the same word, and their words either move directly toward each other or wander.
+
+We had three large language models, Sol, DeepSeek, and GLM-5.3, play against copies of themselves and against each other, in free-choice games and on the 83 nonidentical starting pairs from the Cazalets human baseline. We measured convergence in rounds and directness with path efficiency, the net reduction in embedding distance divided by total variation along the trajectory, in MiniLM, Word2Vec, and GloVe.
+
+Model pairs converged more often and faster than humans, and their trajectories were more direct. In free-choice games, model means ranged from 1.79 to 4.39 rounds against 7.64 for humans. Given the peaked first-word prior, we also ran fixed-start games, where model populations matched 98.8% to 100% of their games, with self-play means from 2.28 to 2.98 rounds and cross-play means from 3.71 to 4.49, again beating out humans who matched in 61 of 83 games with a censored mean of 7.96 rounds. Model trajectories were more efficient than human trajectories in 26 of 27 population-by-embedding comparisons.
+
+Two different models still converge more directly than humans, which is what a shared semantic world would predict, while the self-play advantage is the largest and the least clean, since two copies of one model share a prompt and a decoding policy as well as a representation. This paper thus supports the Platonic Representation Hypothesis as a behavioral finding and leaves the question of causal mechanism/internal representations open.
+
+A next possible step is a JEPA player, to test whether the good-view advantage behind the Platonic Representation Theorem shows up in convergence behavior. Representation alignment should be measured alongside it, so that behavior and geometry are tested separately rather than one standing in for the other. A controlled program should also vary prompt neutrality, temperature, seeds, and candidate access, and rerun the human baseline under the same interface the models receive.

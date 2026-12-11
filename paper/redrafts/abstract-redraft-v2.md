@@ -1,0 +1,7 @@
+# Abstract (redraft v2)
+
+> Notes for David. Drafted from Beck's four-sentence formula via ABSTRACT_WRITING_GUIDE.md, one sentence per headline result, with Landes' rule applied: state the findings with numbers, no outline sentences, no withholding the result. The one ping is the third sentence. Supersedes the 8 December draft, which reported only the GLM-only paired result and hedged by negation. Self-contained: no citations, no section references. "Pair" throughout, no "dyad".
+
+## Abstract
+
+We ask whether language models live in the same semantic world as humans, a question As One makes observable, since two players must converge on the same word with no direct communication. We had three large language models, Sol, DeepSeek, and GLM-5.3, play against copies of themselves and against each other, in free-choice games and on the 83 nonidentical starting pairs from the Cazalets human baseline, and we measured convergence in rounds and directness with path efficiency in MiniLM, Word2Vec, and GloVe. Model pairs matched in nearly every game and in two to three rounds where humans took about eight, with cross-play slower than self-play but still faster than humans. Paired by starting pair, model trajectories were more efficient than human trajectories in 26 of 27 population-by-embedding comparisons. The results support the Platonic Representation Hypothesis as a behavioral finding and leave the causal mechanism open for a player trained with the Joint Embedding Predictive Architecture (JEPA) objective.
